@@ -10,7 +10,7 @@ package net.codecrete.qrbill.generator;
 /**
  * Helper function for processing strings.
  */
-public class Strings {
+class Strings {
 
     private Strings() {
         // Do not create instances
@@ -47,14 +47,14 @@ public class Strings {
     /**
      * Tests if a string is null or empty
      * <p>
-     * A string consisting of all whitespace is considered empty.
+     * A string consisting of whitespace only (see {@link String#isBlank()}) is considered empty.
      * </p>
      *
      * @param value string to test
      * @return boolean indicating if string is null or empty
      */
     public static boolean isNullOrEmpty(String value) {
-        return value == null || value.trim().isEmpty();
+        return value == null || value.isBlank();
     }
 
     /**

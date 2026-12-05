@@ -11,7 +11,6 @@ import net.codecrete.qrbill.generator.ValidationMessage.Type;
 import net.codecrete.qrbill.testhelper.SampleData;
 import org.junit.jupiter.api.Test;
 
-import java.util.Collections;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -25,7 +24,7 @@ class ValidationResultTest {
         assertFalse(result.hasMessages());
         assertFalse(result.hasWarnings());
         assertFalse(result.hasErrors());
-        assertEquals(Collections.<ValidationMessage>emptyList(), result.getValidationMessages());
+        assertEquals(List.of(), result.getValidationMessages());
         assertNull(result.getCleanedBill());
     }
 

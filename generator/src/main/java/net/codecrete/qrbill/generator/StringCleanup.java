@@ -87,12 +87,14 @@ class StringCleanup {
     };
 
     // additional replacements, not covered by Unicode decomposition
-    private static final Map<Integer, String> additionalReplacements = new HashMap<>();
+    private static final Map<Integer, String> additionalReplacements = createAdditionalReplacements();
 
-    static {
+    private static Map<Integer, String> createAdditionalReplacements() {
+        Map<Integer, String> map = new HashMap<>();
         for (int i = 0; i < ADDITIONAL_REPLACEMENT_PAIRS.length; i += 2) {
-            additionalReplacements.put(ADDITIONAL_REPLACEMENT_PAIRS[i].codePointAt(0), ADDITIONAL_REPLACEMENT_PAIRS[i + 1]);
+            map.put(ADDITIONAL_REPLACEMENT_PAIRS[i].codePointAt(0), ADDITIONAL_REPLACEMENT_PAIRS[i + 1]);
         }
+        return Map.copyOf(map);
     }
 
     /**

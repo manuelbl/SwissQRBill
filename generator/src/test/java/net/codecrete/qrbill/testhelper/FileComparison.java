@@ -11,6 +11,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardOpenOption;
+import java.util.Arrays;
 
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 
@@ -80,29 +81,20 @@ public class FileComparison {
         try (InputStream is = FileComparison.class.getResourceAsStream("/" + filename)) {
             if (is == null)
                 throw new FileNotFoundException(filename);
-            ByteArrayOutputStream buffer = new ByteArrayOutputStream();
-            byte[] chunk = new byte[8192];
-            while (true) {
-                int len = is.read(chunk);
-                if (len == -1)
-                    break;
-                if (doRemoveCR)
-                    len = removeCR(chunk, len);
-                buffer.write(chunk, 0, len);
-            }
-            return buffer.toByteArray();
+            byte[] data = is.readAllBytes();
+            return doRemoveCR ? removeCR(data) : data;
         }
     }
 
-    private static int removeCR(byte[] data, int len) {
+    private static byte[] removeCR(byte[] data) {
         int tgt = 0;
-        for (int i = 0; i < len; i++) {
-            if (data[i] != '\r') {
-                data[tgt] = data[i];
+        for (byte b : data) {
+            if (b != '\r') {
+                data[tgt] = b;
                 tgt++;
             }
         }
-        return tgt;
+        return Arrays.copyOf(data, tgt);
     }
 
     private static void saveActualFile(byte[] data, String expectedFileName) {

@@ -12,8 +12,7 @@ import net.codecrete.qrbill.generator.SwicoBillInformation.RateDetail;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
-import java.util.Arrays;
-import java.util.Collections;
+import java.util.List;
 
 class SwicoExamples {
 
@@ -28,7 +27,7 @@ class SwicoExamples {
         info.setVatNumber("106017086");
         info.setVatDate(LocalDate.of(2018, 5, 8));
         info.setVatRate(BigDecimal.valueOf(7.7));
-        info.setPaymentConditions(Arrays.asList(
+        info.setPaymentConditions(List.of(
                 new PaymentCondition(BigDecimal.valueOf(2), 10),
                 new PaymentCondition(BigDecimal.ZERO, 30)));
         return info;
@@ -44,12 +43,12 @@ class SwicoExamples {
         info.setVatNumber("395856455");
         info.setVatStartDate(LocalDate.of(2018, 2, 26));
         info.setVatEndDate(LocalDate.of(2018, 2, 27));
-        info.setVatRateDetails(Arrays.asList(
+        info.setVatRateDetails(List.of(
                 new RateDetail(BigDecimal.valueOf(3.7), BigDecimal.valueOf(400.19)),
                 new RateDetail(BigDecimal.valueOf(7.7), BigDecimal.valueOf(553.39)),
                 new RateDetail(BigDecimal.valueOf(0), BigDecimal.valueOf(14))
         ));
-        info.setPaymentConditions(Collections.singletonList(
+        info.setPaymentConditions(List.of(
                 new PaymentCondition(BigDecimal.ZERO, 30)));
         return info;
     }
@@ -63,13 +62,13 @@ class SwicoExamples {
         info.setInvoiceDate(LocalDate.of(2018, 1, 7));
         info.setCustomerReference("61257233.4");
         info.setVatNumber("105493567");
-        info.setVatRateDetails(Collections.singletonList(
+        info.setVatRateDetails(List.of(
                 new RateDetail(BigDecimal.valueOf(8), BigDecimal.valueOf(49.82))
         ));
-        info.setVatImportTaxes(Collections.singletonList(
+        info.setVatImportTaxes(List.of(
                 new RateDetail(BigDecimal.valueOf(2.5), BigDecimal.valueOf(14.85))
         ));
-        info.setPaymentConditions(Collections.singletonList(
+        info.setPaymentConditions(List.of(
                 new PaymentCondition(BigDecimal.ZERO, 30)));
         return info;
     }
@@ -83,10 +82,10 @@ class SwicoExamples {
         info.setInvoiceDate(LocalDate.of(2020, 7, 12));
         info.setCustomerReference("MW-2020-04");
         info.setVatNumber("107978798");
-        info.setVatRateDetails(Collections.singletonList(
+        info.setVatRateDetails(List.of(
                 new RateDetail(BigDecimal.valueOf(2.5), BigDecimal.valueOf(117.22))
         ));
-        info.setPaymentConditions(Arrays.asList(
+        info.setPaymentConditions(List.of(
                 new PaymentCondition(BigDecimal.valueOf(3), 5),
                 new PaymentCondition(BigDecimal.valueOf(1.5), 20),
                 new PaymentCondition(BigDecimal.valueOf(1), 40),
@@ -105,7 +104,7 @@ class SwicoExamples {
         info.setCustomerReference("66359");
         info.setVatNumber("109532551");
         info.setVatRate(BigDecimal.valueOf(7.7));
-        info.setPaymentConditions(Collections.singletonList(
+        info.setPaymentConditions(List.of(
                 new PaymentCondition(BigDecimal.ZERO, 30))
         );
         return info;
@@ -121,7 +120,7 @@ class SwicoExamples {
         info.setCustomerReference("55878");
         info.setVatNumber("109532551");
         info.setVatRate(BigDecimal.valueOf(7.7));
-        info.setPaymentConditions(Collections.singletonList(
+        info.setPaymentConditions(List.of(
                 new PaymentCondition(BigDecimal.ZERO, 30))
         );
         return info;

@@ -46,7 +46,7 @@ class QRBillErrorsTest {
     void throwsValidationError2() {
         Bill bill = SampleData.getExample1();
         bill.setUnstructuredMessage(null);
-        bill.setBillInformation("//" + new String(new char[150]).replace('\0', 'X'));
+        bill.setBillInformation("//" + "X".repeat(150));
         bill.getFormat().setOutputSize(OutputSize.QR_BILL_ONLY);
         bill.getFormat().setGraphicsFormat(GraphicsFormat.PDF);
         QRBillValidationError error = assertThrows(QRBillValidationError.class, () -> QRBill.generate(bill));

@@ -15,8 +15,7 @@ import org.junit.jupiter.api.Test;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -113,7 +112,7 @@ class SwicoBillInformationTest {
     @Test
     void setVatRateDetails() {
         SwicoBillInformation billInformation = new SwicoBillInformation();
-        billInformation.setVatRateDetails(Arrays.asList(
+        billInformation.setVatRateDetails(List.of(
                 new RateDetail(BigDecimal.valueOf(8, 0), BigDecimal.valueOf(1000, 0)),
                 new RateDetail(BigDecimal.valueOf(25, 1), BigDecimal.valueOf(400, 0))
         ));
@@ -125,7 +124,7 @@ class SwicoBillInformationTest {
     @Test
     void setVatImportTaxes() {
         SwicoBillInformation billInformation = new SwicoBillInformation();
-        billInformation.setVatImportTaxes(Arrays.asList(
+        billInformation.setVatImportTaxes(List.of(
                 new RateDetail(BigDecimal.valueOf(77, 1), BigDecimal.valueOf(4812, 2)),
                 new RateDetail(BigDecimal.valueOf(25, 1), BigDecimal.valueOf(1723, 2))
         ));
@@ -168,7 +167,7 @@ class SwicoBillInformationTest {
     @Test
     void setPaymentConditions() {
         SwicoBillInformation billInformation = new SwicoBillInformation();
-        billInformation.setPaymentConditions(Arrays.asList(
+        billInformation.setPaymentConditions(List.of(
                 new PaymentCondition(BigDecimal.valueOf(2.0), 10),
                 new PaymentCondition(BigDecimal.ZERO, 30)
         ));
@@ -181,7 +180,7 @@ class SwicoBillInformationTest {
     void dueDate_isValid() {
         SwicoBillInformation billInformation = new SwicoBillInformation();
         billInformation.setInvoiceDate(LocalDate.of(2020, 6, 30));
-        billInformation.setPaymentConditions(Arrays.asList(
+        billInformation.setPaymentConditions(List.of(
                 new PaymentCondition(BigDecimal.valueOf(2.0), 10),
                 new PaymentCondition(BigDecimal.ZERO, 30)
         ));
@@ -205,7 +204,7 @@ class SwicoBillInformationTest {
         billInformation.setInvoiceDate(LocalDate.of(2020, 6, 30));
         assertNull(billInformation.getDueDate());
 
-        billInformation.setPaymentConditions(Collections.singletonList(
+        billInformation.setPaymentConditions(List.of(
                 new PaymentCondition(BigDecimal.valueOf(2.0), 10)
         ));
         assertNull(billInformation.getDueDate());
@@ -256,11 +255,11 @@ class SwicoBillInformationTest {
         info.setVatStartDate(LocalDate.of(2019, 11, 1));
         info.setVatEndDate(LocalDate.of(2020, 4, 30));
         info.setVatRate(BigDecimal.valueOf(8));
-        info.setVatImportTaxes(Arrays.asList(
+        info.setVatImportTaxes(List.of(
                 new RateDetail(BigDecimal.valueOf(8.0), BigDecimal.valueOf(48.12)),
                 new RateDetail(BigDecimal.valueOf(2.5), BigDecimal.valueOf(17.23))
         ));
-        info.setPaymentConditions(Collections.singletonList(
+        info.setPaymentConditions(List.of(
                 new PaymentCondition(BigDecimal.ZERO, 30)
         ));
         return info;

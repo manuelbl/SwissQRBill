@@ -17,8 +17,7 @@ import org.junit.jupiter.params.provider.ValueSource;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
+import java.util.List;
 import java.util.Locale;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -62,10 +61,10 @@ class SwicoS1EncodingTest {
         info.setInvoiceDate(LocalDate.of(2020, 7, 12));
         info.setCustomerReference("MW-2020\\04");
         info.setVatNumber("107978798");
-        info.setVatRateDetails(Collections.singletonList(
+        info.setVatRateDetails(List.of(
                 new RateDetail(BigDecimal.valueOf(2.5), BigDecimal.valueOf(117.22))
         ));
-        info.setPaymentConditions(Arrays.asList(
+        info.setPaymentConditions(List.of(
                 new PaymentCondition(BigDecimal.valueOf(3), 5),
                 new PaymentCondition(BigDecimal.valueOf(1.5), 20),
                 new PaymentCondition(BigDecimal.valueOf(1), 40),
@@ -96,7 +95,7 @@ class SwicoS1EncodingTest {
         info.setVatDate(LocalDate.of(2018, 5, 8));
         info.setVatRate(BigDecimal.valueOf(7.7));
         info.setVatImportTaxes(new ArrayList<>());
-        info.setPaymentConditions(Arrays.asList(
+        info.setPaymentConditions(List.of(
                 new PaymentCondition(BigDecimal.valueOf(2), 10),
                 new PaymentCondition(BigDecimal.ZERO, 30)));
 

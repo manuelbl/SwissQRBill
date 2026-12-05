@@ -9,6 +9,7 @@ package net.codecrete.qrbill.generator;
 import java.io.Serializable;
 import java.util.*;
 
+import static java.util.Map.entry;
 import static net.codecrete.qrbill.generator.ValidationMessage.Type;
 
 /**
@@ -17,7 +18,6 @@ import static net.codecrete.qrbill.generator.ValidationMessage.Type;
 public class ValidationResult implements Serializable {
 
     private static final long serialVersionUID = -791181851684443602L;
-    private static final List<ValidationMessage> EMPTY_LIST = Collections.emptyList();
 
     /** Validation messages */
     private List<ValidationMessage> validationMessages;
@@ -38,7 +38,7 @@ public class ValidationResult implements Serializable {
      */
     public List<ValidationMessage> getValidationMessages() {
         if (validationMessages == null)
-            return EMPTY_LIST;
+            return List.of();
         return validationMessages;
     }
 
@@ -147,13 +147,11 @@ public class ValidationResult implements Serializable {
         if (!hasErrors())
             return "Valid bill data";
 
-        StringBuilder sb = new StringBuilder();
+        StringJoiner joiner = new StringJoiner("; ");
 
         for (ValidationMessage message : getValidationMessages()) {
             if (message.getType() != Type.ERROR)
                 continue;
-            if (sb.length() > 0)
-                sb.append("; ");
 
             String desc = ERROR_MESSAGES.getOrDefault(message.getMessageKey(), "Unknown error");
             if (message.getMessageKey().equals(ValidationConstants.KEY_FIELD_VALUE_MISSING)
@@ -163,37 +161,30 @@ public class ValidationResult implements Serializable {
                     || message.getMessageKey().equals(ValidationConstants.KEY_FIELD_VALUE_CLIPPED))
                 desc = String.format(desc, message.getField(), message.getMessageParameters()[0]);
 
-            sb.append(desc);
-            sb.append(" (");
-            sb.append(message.getMessageKey());
-            sb.append(")");
+            joiner.add(desc + " (" + message.getMessageKey() + ")");
         }
 
-        return sb.toString();
+        return joiner.toString();
     }
 
-    private static final Map<String, String> ERROR_MESSAGES;
-
-    static {
-        Map<String, String> errorMessages = new HashMap<>();
-        errorMessages.put(ValidationConstants.KEY_CURRENCY_NOT_CHF_OR_EUR, "currency should be \"CHF\" or \"EUR\"");
-        errorMessages.put(ValidationConstants.KEY_AMOUNT_OUTSIDE_VALID_RANGE, "amount should be between 0.01 and 999 999 999.99");
-        errorMessages.put(ValidationConstants.KEY_ACCOUNT_IBAN_NOT_FROM_CH_OR_LI, "account number should start with \"CH\" or \"LI\"");
-        errorMessages.put(ValidationConstants.KEY_ACCOUNT_IBAN_INVALID, "account number is not a valid IBAN (invalid format or checksum)");
-        errorMessages.put(ValidationConstants.KEY_REF_INVALID, "reference is invalid; it is neither a valid QR reference nor a valid ISO 11649 reference");
-        errorMessages.put(ValidationConstants.KEY_QR_REF_MISSING, "QR reference is missing; it is mandatory for payments to a QR-IBAN account");
-        errorMessages.put(ValidationConstants.KEY_CRED_REF_INVALID_USE_FOR_QR_IBAN, "for payments to a QR-IBAN account, a QR reference is required (an ISO 11649 reference may not be used)");
-        errorMessages.put(ValidationConstants.KEY_QR_REF_INVALID_USE_FOR_NON_QR_IBAN, "a QR reference is only allowed for payments to a QR-IBAN account");
-        errorMessages.put(ValidationConstants.KEY_REF_TYPE_INVALID, "reference type should be one of \"QRR\", \"SCOR\" and \"NON\" and match the reference");
-        errorMessages.put(ValidationConstants.KEY_FIELD_VALUE_MISSING, "field \"%s\" may not be empty");
-        errorMessages.put(ValidationConstants.KEY_ADDRESS_TYPE_CONFLICT, "fields for either structured address or combined elements address may be filled but not both");
-        errorMessages.put(ValidationConstants.KEY_COUNTRY_CODE_INVALID, "country code is invalid; it should consist of two letters");
-        errorMessages.put(ValidationConstants.KEY_FIELD_VALUE_CLIPPED, "the value for field \"%s\" has been clipped to not exceed the maximum length of %s characters");
-        errorMessages.put(ValidationConstants.KEY_FIELD_VALUE_TOO_LONG, "the value for field \"%s\" should not exceed a length of %s characters");
-        errorMessages.put(ValidationConstants.KEY_ADDITIONAL_INFO_TOO_LONG, "the additional information and the structured bill information combined should not exceed 140 characters");
-        errorMessages.put(ValidationConstants.KEY_REPLACED_UNSUPPORTED_CHARACTERS, "unsupported characters have been replaced in field \"%s\"");
-        errorMessages.put(ValidationConstants.KEY_ALT_SCHEME_MAX_EXCEEDED, "no more than two alternative schemes may be used");
-        errorMessages.put(ValidationConstants.KEY_BILL_INFO_INVALID, "structured bill information must start with \"//\"");
-        ERROR_MESSAGES = Collections.unmodifiableMap(errorMessages);
-    }
+    private static final Map<String, String> ERROR_MESSAGES = Map.ofEntries(
+            entry(ValidationConstants.KEY_CURRENCY_NOT_CHF_OR_EUR, "currency should be \"CHF\" or \"EUR\""),
+            entry(ValidationConstants.KEY_AMOUNT_OUTSIDE_VALID_RANGE, "amount should be between 0.01 and 999 999 999.99"),
+            entry(ValidationConstants.KEY_ACCOUNT_IBAN_NOT_FROM_CH_OR_LI, "account number should start with \"CH\" or \"LI\""),
+            entry(ValidationConstants.KEY_ACCOUNT_IBAN_INVALID, "account number is not a valid IBAN (invalid format or checksum)"),
+            entry(ValidationConstants.KEY_REF_INVALID, "reference is invalid; it is neither a valid QR reference nor a valid ISO 11649 reference"),
+            entry(ValidationConstants.KEY_QR_REF_MISSING, "QR reference is missing; it is mandatory for payments to a QR-IBAN account"),
+            entry(ValidationConstants.KEY_CRED_REF_INVALID_USE_FOR_QR_IBAN, "for payments to a QR-IBAN account, a QR reference is required (an ISO 11649 reference may not be used)"),
+            entry(ValidationConstants.KEY_QR_REF_INVALID_USE_FOR_NON_QR_IBAN, "a QR reference is only allowed for payments to a QR-IBAN account"),
+            entry(ValidationConstants.KEY_REF_TYPE_INVALID, "reference type should be one of \"QRR\", \"SCOR\" and \"NON\" and match the reference"),
+            entry(ValidationConstants.KEY_FIELD_VALUE_MISSING, "field \"%s\" may not be empty"),
+            entry(ValidationConstants.KEY_ADDRESS_TYPE_CONFLICT, "fields for either structured address or combined elements address may be filled but not both"),
+            entry(ValidationConstants.KEY_COUNTRY_CODE_INVALID, "country code is invalid; it should consist of two letters"),
+            entry(ValidationConstants.KEY_FIELD_VALUE_CLIPPED, "the value for field \"%s\" has been clipped to not exceed the maximum length of %s characters"),
+            entry(ValidationConstants.KEY_FIELD_VALUE_TOO_LONG, "the value for field \"%s\" should not exceed a length of %s characters"),
+            entry(ValidationConstants.KEY_ADDITIONAL_INFO_TOO_LONG, "the additional information and the structured bill information combined should not exceed 140 characters"),
+            entry(ValidationConstants.KEY_REPLACED_UNSUPPORTED_CHARACTERS, "unsupported characters have been replaced in field \"%s\""),
+            entry(ValidationConstants.KEY_ALT_SCHEME_MAX_EXCEEDED, "no more than two alternative schemes may be used"),
+            entry(ValidationConstants.KEY_BILL_INFO_INVALID, "structured bill information must start with \"//\"")
+    );
 }

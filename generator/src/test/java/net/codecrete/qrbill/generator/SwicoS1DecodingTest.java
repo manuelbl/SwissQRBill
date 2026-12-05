@@ -14,7 +14,7 @@ import org.junit.jupiter.params.provider.ValueSource;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
-import java.util.Collections;
+import java.util.List;
 import java.util.Locale;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -138,7 +138,7 @@ class SwicoS1DecodingTest {
         SwicoBillInformation expected = new SwicoBillInformation();
         expected.setInvoiceNumber("X.66711");
         expected.setCustomerReference(customerReference);
-        expected.setPaymentConditions(Collections.singletonList(
+        expected.setPaymentConditions(List.of(
                 new SwicoBillInformation.PaymentCondition(BigDecimal.ZERO, 30)));
         assertEquals(expected, billInformation);
     }
@@ -210,7 +210,7 @@ class SwicoS1DecodingTest {
         SwicoBillInformation expected = new SwicoBillInformation();
         expected.setInvoiceNumber("329348709");
         expected.setInvoiceDate(LocalDate.of(2020, 6, 29));
-        expected.setPaymentConditions(Collections.singletonList(
+        expected.setPaymentConditions(List.of(
                 new SwicoBillInformation.PaymentCondition(BigDecimal.ZERO, 30)));
         assertEquals(expected, billInformation);
     }
@@ -226,7 +226,7 @@ class SwicoS1DecodingTest {
         SwicoBillInformation expected = new SwicoBillInformation();
         expected.setInvoiceNumber("10201409");
         expected.setInvoiceDate(LocalDate.of(2020, 6, 29));
-        expected.setPaymentConditions(Collections.singletonList(
+        expected.setPaymentConditions(List.of(
                 new SwicoBillInformation.PaymentCondition(BigDecimal.ZERO, 30)));
         assertEquals(expected, billInformation);
     }
@@ -242,10 +242,10 @@ class SwicoS1DecodingTest {
         SwicoBillInformation expected = new SwicoBillInformation();
         expected.setInvoiceNumber("10201409");
         expected.setInvoiceDate(LocalDate.of(2020, 6, 29));
-        expected.setVatRateDetails(Collections.singletonList(
+        expected.setVatRateDetails(List.of(
                 new SwicoBillInformation.RateDetail(BigDecimal.valueOf(8), BigDecimal.valueOf(500))
         ));
-        expected.setPaymentConditions(Collections.singletonList(
+        expected.setPaymentConditions(List.of(
                 new SwicoBillInformation.PaymentCondition(BigDecimal.ZERO, 30)));
         assertEquals(expected, billInformation);
     }
@@ -260,7 +260,7 @@ class SwicoS1DecodingTest {
         SwicoBillInformation expected = new SwicoBillInformation();
         expected.setInvoiceNumber("10201409");
         expected.setInvoiceDate(LocalDate.of(2020, 6, 29));
-        expected.setPaymentConditions(Collections.singletonList(
+        expected.setPaymentConditions(List.of(
                 new SwicoBillInformation.PaymentCondition(BigDecimal.ZERO, 30)));
         assertEquals(expected, billInformation);
     }
@@ -276,10 +276,10 @@ class SwicoS1DecodingTest {
         SwicoBillInformation expected = new SwicoBillInformation();
         expected.setInvoiceNumber("10201409");
         expected.setInvoiceDate(LocalDate.of(2020, 6, 29));
-        expected.setVatImportTaxes(Collections.singletonList(
+        expected.setVatImportTaxes(List.of(
                 new SwicoBillInformation.RateDetail(BigDecimal.valueOf(8), BigDecimal.valueOf(24.50))
         ));
-        expected.setPaymentConditions(Collections.singletonList(
+        expected.setPaymentConditions(List.of(
                 new SwicoBillInformation.PaymentCondition(BigDecimal.ZERO, 30)));
         assertEquals(expected, billInformation);
     }
@@ -309,7 +309,7 @@ class SwicoS1DecodingTest {
         SwicoBillInformation expected = new SwicoBillInformation();
         expected.setInvoiceNumber("10201409");
         expected.setInvoiceDate(LocalDate.of(2020, 6, 29));
-        expected.setPaymentConditions(Collections.singletonList(
+        expected.setPaymentConditions(List.of(
                 new SwicoBillInformation.PaymentCondition(BigDecimal.ZERO, 30)));
         assertEquals(expected, billInformation);
     }
