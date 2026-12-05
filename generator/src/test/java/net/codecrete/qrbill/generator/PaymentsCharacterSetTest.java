@@ -12,7 +12,6 @@ import java.util.stream.Stream;
 import static net.codecrete.qrbill.generator.SPSCharacterSet.EXTENDED_LATIN;
 import static net.codecrete.qrbill.generator.SPSCharacterSet.LATIN_1_SUBSET;
 import static org.junit.jupiter.api.Assertions.*;
-import static org.junit.jupiter.api.Assertions.assertEquals;
 
 @DisplayName("Character set validation and replacement")
 class PaymentsCharacterSetTest {

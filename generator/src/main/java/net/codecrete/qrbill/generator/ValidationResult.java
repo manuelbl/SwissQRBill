@@ -7,7 +7,10 @@
 package net.codecrete.qrbill.generator;
 
 import java.io.Serializable;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.StringJoiner;
 
 import static java.util.Map.entry;
 import static net.codecrete.qrbill.generator.ValidationMessage.Type;
