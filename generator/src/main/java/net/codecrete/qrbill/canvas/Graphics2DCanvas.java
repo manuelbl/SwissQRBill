@@ -240,19 +240,13 @@ public class Graphics2DCanvas extends AbstractCanvas {
     @Override
     public void strokePath(double strokeWidth, int color, LineStyle lineStyle, boolean smoothing) {
         graphics.setColor(new Color(color));
-        BasicStroke stroke;
-        switch (lineStyle) {
-            case Dashed:
-                stroke = new BasicStroke((float) (strokeWidth * fontScale), BasicStroke.CAP_BUTT, BasicStroke.JOIN_MITER,
-                        10, new float[] { 4 * (float) strokeWidth * fontScale }, 0);
-                break;
-            case Dotted:
-                stroke = new BasicStroke((float) (strokeWidth * fontScale), BasicStroke.CAP_ROUND, BasicStroke.JOIN_MITER,
-                        10, new float[] { 0, 3 * (float) strokeWidth * fontScale }, 0);
-                break;
-            default:
-                stroke = new BasicStroke((float) (strokeWidth * fontScale), BasicStroke.CAP_BUTT, BasicStroke.JOIN_MITER);
-        }
+        BasicStroke stroke = switch (lineStyle) {
+            case Solid -> new BasicStroke((float) (strokeWidth * fontScale), BasicStroke.CAP_BUTT, BasicStroke.JOIN_MITER);
+            case Dashed -> new BasicStroke((float) (strokeWidth * fontScale), BasicStroke.CAP_BUTT, BasicStroke.JOIN_MITER,
+                    10, new float[] { 4 * (float) strokeWidth * fontScale }, 0);
+            case Dotted -> new BasicStroke((float) (strokeWidth * fontScale), BasicStroke.CAP_ROUND, BasicStroke.JOIN_MITER,
+                    10, new float[] { 0, 3 * (float) strokeWidth * fontScale }, 0);
+        };
         graphics.setStroke(stroke);
         if (!smoothing) {
             graphics.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_OFF);

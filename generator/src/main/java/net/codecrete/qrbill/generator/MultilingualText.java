@@ -60,11 +60,6 @@ public class MultilingualText {
     public static final String KEY_DO_NOT_USE_FOR_PAYMENT = "do_not_use_for_payment";
 
 
-    private static final String[] languageCodes = { "de", "fr", "it", "rm", "en" };
-
-    private static final ResourceBundle[] messageBundles = new ResourceBundle[5];
-
-
     private MultilingualText() {
         // Do not create instances
     }
@@ -77,38 +72,9 @@ public class MultilingualText {
      * @return text
      */
     public static String getText(String key, Language language) {
-
-        int index = getLanguageIndex(language);
-        ResourceBundle bundle = messageBundles[index];
-
-        if (bundle == null) {
-            Locale locale = new Locale(languageCodes[index], "CH");
-            bundle = ResourceBundle.getBundle("qrbill", locale, MultilingualText.class.getClassLoader());
-            messageBundles[index] = bundle;
-        }
-
+        // The enum constant names are ISO 639-1 language codes; ResourceBundle caches the bundles.
+        Locale locale = Locale.forLanguageTag(language.name().toLowerCase(Locale.ROOT) + "-CH");
+        ResourceBundle bundle = ResourceBundle.getBundle("qrbill", locale, MultilingualText.class.getClassLoader());
         return bundle.getString(key);
-    }
-
-    private static int getLanguageIndex(Language language) {
-        int index;
-        switch (language) {
-            case DE:
-                index = 0;
-                break;
-            case FR:
-                index = 1;
-                break;
-            case IT:
-                index = 2;
-                break;
-            case RM:
-                index = 3;
-                break;
-            default:
-                index = 4;
-        }
-
-        return index;
     }
 }

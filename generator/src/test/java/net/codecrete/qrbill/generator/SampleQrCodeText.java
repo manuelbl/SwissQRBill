@@ -324,24 +324,13 @@ class SampleQrCodeText {
     }
 
     static Bill getBillData(int sample) {
-        Bill bill = null;
-        switch (sample) {
-            case 1:
-                bill = getBillData1();
-                break;
-            case 2:
-                bill = getBillData2();
-                break;
-            case 3:
-                bill = getBillData3();
-                break;
-            case 4:
-                bill = getBillData4();
-                break;
-            case 5:
-                bill = getBillData5();
-                break;
-        }
-        return bill;
+        return switch (sample) {
+            case 1 -> getBillData1();
+            case 2 -> getBillData2();
+            case 3 -> getBillData3();
+            case 4 -> getBillData4();
+            case 5 -> getBillData5();
+            default -> throw new IllegalArgumentException("Invalid sample number: " + sample);
+        };
     }
 }

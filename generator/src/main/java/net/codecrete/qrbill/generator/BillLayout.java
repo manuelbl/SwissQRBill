@@ -395,19 +395,19 @@ class BillLayout {
         Canvas.LineStyle lineStyle;
         double lineWidth;
         switch (separatorType) {
-            case DASHED_LINE:
-            case DASHED_LINE_WITH_SCISSORS:
+            case DASHED_LINE, DASHED_LINE_WITH_SCISSORS -> {
                 lineStyle = Canvas.LineStyle.Dashed;
                 lineWidth = 0.6;
-                break;
-            case DOTTED_LINE:
-            case DOTTED_LINE_WITH_SCISSORS:
+            }
+            case DOTTED_LINE, DOTTED_LINE_WITH_SCISSORS -> {
                 lineStyle = Canvas.LineStyle.Dotted;
                 lineWidth = 0.75;
-                break;
-            default:
+            }
+            // NONE, SOLID_LINE, SOLID_LINE_WITH_SCISSORS (default required for definite assignment)
+            default -> {
                 lineStyle = Canvas.LineStyle.Solid;
                 lineWidth = 0.5;
+            }
         }
 
         graphics.setTransformation(0, 0, 0, 1, 1);

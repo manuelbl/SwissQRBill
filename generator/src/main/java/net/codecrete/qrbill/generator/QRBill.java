@@ -299,50 +299,40 @@ public class QRBill {
 
         // define page size
         switch (format.getOutputSize()) {
-            case QR_BILL_ONLY:
+            case QR_BILL_ONLY -> {
                 drawingWidth = QR_BILL_WIDTH;
                 drawingHeight = QR_BILL_HEIGHT;
-                break;
-            case QR_BILL_EXTRA_SPACE:
+            }
+            case QR_BILL_EXTRA_SPACE -> {
                 drawingWidth = QR_BILL_WITH_HORI_LINE_WIDTH;
                 drawingHeight = QR_BILL_WITH_HORI_LINE_HEIGHT;
-                break;
-            case PAYMENT_PART_ONLY:
+            }
+            case PAYMENT_PART_ONLY -> {
                 drawingWidth = PAYMENT_PART_WDITH;
                 drawingHeight = PAYMENT_PART_HEIGHT;
-                break;
-            case QR_CODE_ONLY:
+            }
+            case QR_CODE_ONLY -> {
                 drawingWidth = QR_CODE_WIDTH;
                 drawingHeight = QR_CODE_HEIGHT;
-                break;
-            case QR_CODE_WITH_QUIET_ZONE:
+            }
+            case QR_CODE_WITH_QUIET_ZONE -> {
                 drawingWidth = QR_CODE_WITH_QUIET_ZONE_WIDTH;
                 drawingHeight = QR_CODE_WITH_QUIET_ZONE_HEIGHT;
-                break;
-            case A4_PORTRAIT_SHEET:
-            default:
+            }
+            // A4_PORTRAIT_SHEET (default required for definite assignment)
+            default -> {
                 drawingWidth = A4_PORTRAIT_WIDTH;
                 drawingHeight = A4_PORTRAIT_HEIGHT;
-                break;
+            }
         }
 
-        Canvas canvas;
-        switch (format.getGraphicsFormat()) {
-            case SVG:
-                canvas = new SVGCanvas(drawingWidth, drawingHeight, format.getFontFamily());
-                break;
-            case PDF:
-                canvas = new PDFCanvas(drawingWidth, drawingHeight,
-                        bill.getCharacterSet() != SPSCharacterSet.LATIN_1_SUBSET
-                                ? PDFFontSettings.embeddedLiberationSans()
-                                : PDFFontSettings.standardHelvetica());
-                break;
-            case PNG:
-                canvas = new PNGCanvas(drawingWidth, drawingHeight, format.getResolution(), format.getFontFamily());
-                break;
-            default:
-                throw new QRBillGenerationException("Invalid graphics format specified");
-        }
-        return canvas;
+        return switch (format.getGraphicsFormat()) {
+            case SVG -> new SVGCanvas(drawingWidth, drawingHeight, format.getFontFamily());
+            case PDF -> new PDFCanvas(drawingWidth, drawingHeight,
+                    bill.getCharacterSet() != SPSCharacterSet.LATIN_1_SUBSET
+                            ? PDFFontSettings.embeddedLiberationSans()
+                            : PDFFontSettings.standardHelvetica());
+            case PNG -> new PNGCanvas(drawingWidth, drawingHeight, format.getResolution(), format.getFontFamily());
+        };
     }
 }

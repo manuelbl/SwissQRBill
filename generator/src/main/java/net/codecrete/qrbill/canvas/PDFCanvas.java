@@ -340,18 +340,18 @@ public class PDFCanvas extends AbstractCanvas implements ByteArrayResult {
         setupFontMetrics(fontSettings.getFontFamily());
 
         switch (fontSettings.getFontEmbedding()) {
-            case STANDARD_HELVETICA:
+            case STANDARD_HELVETICA -> {
                 regularFont = new PDType1Font(Standard14Fonts.FontName.HELVETICA);
                 boldFont = new PDType1Font(Standard14Fonts.FontName.HELVETICA_BOLD);
-                break;
-            case EMBEDDED_LIBERATION_SANS:
+            }
+            case EMBEDDED_LIBERATION_SANS -> {
                 regularFont = PDType0Font.load(doc, PDFCanvas.class.getResource("/fonts/LiberationSans-Regular.ttf").openStream());
                 boldFont = PDType0Font.load(doc, PDFCanvas.class.getResource("/fonts/LiberationSans-Bold.ttf").openStream());
-                break;
-            case EMBEDDED_CUSTOM:
+            }
+            case EMBEDDED_CUSTOM -> {
                 regularFont = PDType0Font.load(doc, Files.newInputStream(fontSettings.getRegularFontPath()));
                 boldFont = PDType0Font.load(doc, Files.newInputStream(fontSettings.getBoldFontPath()));
-                break;
+            }
         }
     }
 
@@ -502,17 +502,11 @@ public class PDFCanvas extends AbstractCanvas implements ByteArrayResult {
         }
         if (lineStyle != lastLineStyle || (lineStyle != LineStyle.Solid && strokeWidth != lastLineWidth)) {
             lastLineStyle = lineStyle;
-            float[] pattern;
-            switch (lineStyle) {
-                case Dashed:
-                    pattern = new float[]{4 * (float) strokeWidth};
-                    break;
-                case Dotted:
-                    pattern = new float[]{0, 3 * (float) strokeWidth};
-                    break;
-                default:
-                    pattern = new float[]{};
-            }
+            float[] pattern = switch (lineStyle) {
+                case Solid -> new float[]{};
+                case Dashed -> new float[]{4 * (float) strokeWidth};
+                case Dotted -> new float[]{0, 3 * (float) strokeWidth};
+            };
             contentStream.setLineCapStyle(lineStyle == LineStyle.Dotted ? 1 : 0);
             contentStream.setLineDashPattern(pattern, 0);
         }

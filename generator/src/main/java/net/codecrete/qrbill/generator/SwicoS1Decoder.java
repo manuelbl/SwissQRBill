@@ -76,22 +76,18 @@ public class SwicoS1Decoder {
         // Split text at slashes
         String[] parts = split(billInfoText.substring(5));
 
-        // Create a list of tuples (tag, value)
-        List<InfoTuple> tuples = new ArrayList<>();
+        // Process the pairs (tag, value) and assign them to bill information
+        SwicoBillInformation billInformation = new SwicoBillInformation();
         int len = parts.length;
         for (int i = 0; i < len - 1; i += 2) {
+            int tag;
             try {
-                int tag = Integer.parseInt(parts[i]);
-                tuples.add(new InfoTuple(tag, parts[i + 1]));
+                tag = Integer.parseInt(parts[i]);
             } catch (NumberFormatException e) {
-                // ignore
+                continue; // ignore invalid tags
             }
+            decodeElement(billInformation, tag, parts[i + 1]);
         }
-
-        // Process the tuples and assign them to bill information
-        SwicoBillInformation billInformation = new SwicoBillInformation();
-        for (InfoTuple tuple : tuples)
-            decodeElement(billInformation, tuple.tag, tuple.value);
 
         return billInformation;
     }
@@ -101,32 +97,17 @@ public class SwicoS1Decoder {
             return;
 
         switch (tag) {
-            case INVOICE_NUMBER_TAG:
-                billInformation.setInvoiceNumber(value);
-                break;
-            case INVOICE_DATE_TAG:
-                billInformation.setInvoiceDate(getDateValue(value));
-                break;
-            case CUSTOMER_REFERENCE_TAG:
-                billInformation.setCustomerReference(value);
-                break;
-            case VAT_NUMBER_TAG:
-                billInformation.setVatNumber(value);
-                break;
-            case VAT_DATE_TAG:
-                setVatDates(billInformation, value);
-                break;
-            case VAT_RATE_DETAILS_TAG:
-                setVatRateDetails(billInformation, value);
-                break;
-            case VAT_IMPORT_TAXES_TAG:
-                billInformation.setVatImportTaxes(parseDetailList(value));
-                break;
-            case PAYMENT_CONDITIONS_TAG:
-                setPaymentConditions(billInformation, value);
-                break;
-            default:
+            case INVOICE_NUMBER_TAG -> billInformation.setInvoiceNumber(value);
+            case INVOICE_DATE_TAG -> billInformation.setInvoiceDate(getDateValue(value));
+            case CUSTOMER_REFERENCE_TAG -> billInformation.setCustomerReference(value);
+            case VAT_NUMBER_TAG -> billInformation.setVatNumber(value);
+            case VAT_DATE_TAG -> setVatDates(billInformation, value);
+            case VAT_RATE_DETAILS_TAG -> setVatRateDetails(billInformation, value);
+            case VAT_IMPORT_TAXES_TAG -> billInformation.setVatImportTaxes(parseDetailList(value));
+            case PAYMENT_CONDITIONS_TAG -> setPaymentConditions(billInformation, value);
+            default -> {
                 // ignore unknown tags
+            }
         }
     }
 
@@ -278,15 +259,5 @@ public class SwicoS1Decoder {
         }
 
         return parts;
-    }
-
-    static class InfoTuple {
-        final int tag;
-        final String value;
-
-        InfoTuple(int tag, String value) {
-            this.tag = tag;
-            this.value = value;
-        }
     }
 }

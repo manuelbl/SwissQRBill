@@ -306,23 +306,13 @@ public class SVGCanvas extends AbstractCanvas implements ByteArrayResult {
                     result = new StringBuilder(length + 10);
                 if (i > lastCopiedPosition)
                     result.append(text, lastCopiedPosition, i);
-                String entity;
-                switch (ch) {
-                    case '<':
-                        entity = "&lt;";
-                        break;
-                    case '>':
-                        entity = "&gt;";
-                        break;
-                    case '&':
-                        entity = "&amp;";
-                        break;
-                    case '\'':
-                        entity = "&apos;";
-                        break;
-                    default:
-                        entity = "&quot;";
-                }
+                String entity = switch (ch) {
+                    case '<' -> "&lt;";
+                    case '>' -> "&gt;";
+                    case '&' -> "&amp;";
+                    case '\'' -> "&apos;";
+                    default -> "&quot;";
+                };
                 result.append(entity);
                 lastCopiedPosition = i + 1;
             }
