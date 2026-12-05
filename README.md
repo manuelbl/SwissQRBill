@@ -39,6 +39,7 @@ The Swiss QR bill library:
 - is free – even for commercial use (MIT License)
 - has only two dependencies (PDFBox and Nayuki's QR code generator)
 - is available on Maven Central
+- requires Java 17 or later
 
 ## Getting started
 

@@ -2,6 +2,10 @@ plugins {
     id 'application'
 }
 
+tasks.withType(JavaCompile).configureEach {
+    options.release = 17
+}
+
 repositories {
     mavenLocal()
     mavenCentral()

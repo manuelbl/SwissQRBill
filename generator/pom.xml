@@ -6,10 +6,10 @@
 
     <groupId>net.codecrete.qrbill</groupId>
     <artifactId>qrbill-generator</artifactId>
-    <version>3.4.1-SNAPSHOT</version>
+    <version>4.0.0-SNAPSHOT</version>
 
     <properties>
-        <maven.compiler.release>8</maven.compiler.release>
+        <maven.compiler.release>17</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <sonatype-central-publishing.version>0.9.0</sonatype-central-publishing.version>
         <sonar.projectName>Swiss QR Bill Generator (Java)</sonar.projectName>

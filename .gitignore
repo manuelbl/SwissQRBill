@@ -53,6 +53,7 @@ fabric.properties
 
 #Visual Studio Code
 **/bin/
+.vscode/
 
 # IDEs and editors
 /.idea
