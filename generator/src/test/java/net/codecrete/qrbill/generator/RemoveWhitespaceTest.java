@@ -94,6 +94,7 @@ class RemoveWhitespaceTest {
         assertSame(value, Strings.whiteSpaceRemoved(value));
     }
 
+    @SuppressWarnings("DataFlowIssue")
     @Test
     void nullString() {
         assertThrows(NullPointerException.class, () -> Strings.whiteSpaceRemoved(null));

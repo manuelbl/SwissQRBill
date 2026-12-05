@@ -185,7 +185,7 @@ class DecodedTextTest {
 
     private static Stream<Arguments> provideNewLineCombinations() {
         Stream.Builder<Arguments> builder = Stream.builder();
-        String[] newLines = new String[] { "\n", "\r\n", "\r" };
+        String[] newLines = { "\n", "\r\n", "\r" };
         for (int sample = 1; sample <= 5; sample++) {
             for (String newLine : newLines) {
                 builder.add(Arguments.of(sample, newLine, false));

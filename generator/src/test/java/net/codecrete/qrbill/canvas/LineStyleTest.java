@@ -7,7 +7,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 /**
- * Unit tests for teting the different line styles (solid, dashed, dotted)
+ * Unit tests for testing the different line styles (solid, dashed, dotted)
  * <p>
  * Resulting output is compared byte by byte.
  * </p>

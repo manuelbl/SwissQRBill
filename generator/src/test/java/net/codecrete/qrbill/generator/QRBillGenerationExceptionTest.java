@@ -29,14 +29,17 @@ class QRBillGenerationExceptionTest {
 
     @Test
     void messageAndCause() {
-        QRBillGenerationException e = assertThrows(QRBillGenerationException.class, () -> {
-            try {
-                ((String) null).length();
-            } catch (Exception npe) {
-                throw new QRBillGenerationException("QRS", npe);
-            }
-        });
+        QRBillGenerationException e = assertThrows(QRBillGenerationException.class, QRBillGenerationExceptionTest::triggerNPE);
         assertEquals("QRS", e.getMessage());
         assertSame(NullPointerException.class, e.getCause().getClass());
+    }
+
+    @SuppressWarnings({"DataFlowIssue", "ResultOfMethodCallIgnored"})
+    private static void triggerNPE() {
+        try {
+            ((String) null).length();
+        } catch (Exception npe) {
+            throw new QRBillGenerationException("QRS", npe);
+        }
     }
 }

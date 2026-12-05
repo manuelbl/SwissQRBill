@@ -70,7 +70,7 @@ public class PNGCanvas extends Graphics2DCanvas implements ByteArrayResult {
         graphics.setColor(new Color(0xffffff));
         graphics.fillRect(0, 0, w, h);
 
-        setOffset(0, h);
+        setOffset(0, (float) h);
         initGraphics(graphics, false, scale);
     }
 

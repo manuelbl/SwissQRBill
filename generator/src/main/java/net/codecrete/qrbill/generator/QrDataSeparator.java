@@ -12,11 +12,11 @@ package net.codecrete.qrbill.generator;
  */
 public enum QrDataSeparator {
     /**
-     * Separate lines with the line feed (␊) character, i.e. unicode U+000A.
+     * Separate lines with the line feed (␊) character, i.e. Unicode U+000A.
      */
     LF,
     /**
-     * Separate lines with the carriage return (␍) character and line feed (␊) characters, i.e. unicode U+000D and U+000A.
+     * Separate lines with the carriage return (␍) character and line feed (␊) characters, i.e. Unicode U+000D and U+000A.
      */
     CR_LF
 }

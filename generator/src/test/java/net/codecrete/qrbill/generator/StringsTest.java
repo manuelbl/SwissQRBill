@@ -18,6 +18,7 @@ import static org.junit.jupiter.api.Assertions.*;
 @DisplayName("Null or empty strings")
 class StringsTest {
 
+    @SuppressWarnings("ConstantValue")
     @Test
     void nullValue() {
         assertTrue(Strings.isNullOrEmpty(null));

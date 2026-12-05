@@ -169,7 +169,7 @@ public class FontMetrics {
     /**
      * Splits the text into lines.
      * <p>
-     * If a line would exceed the specified maximum length, line breaks are
+     * If a line exceeds the specified maximum length, line breaks are
      * inserted. Newlines are treated as fixed line breaks.
      * </p>
      *

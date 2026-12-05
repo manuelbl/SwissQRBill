@@ -30,6 +30,7 @@ class AppendToPdfTest {
 
     private Path invoicePath;
 
+    @SuppressWarnings("DataFlowIssue")
     @BeforeEach
     void init() throws URISyntaxException {
         invoicePath = Paths.get(AppendToPdfTest.class.getResource("/invoice.pdf").toURI());

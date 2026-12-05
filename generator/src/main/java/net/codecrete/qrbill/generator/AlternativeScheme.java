@@ -7,6 +7,7 @@
 
 package net.codecrete.qrbill.generator;
 
+import java.io.Serial;
 import java.io.Serializable;
 import java.util.Objects;
 import java.util.regex.Matcher;
@@ -20,6 +21,7 @@ import java.util.regex.Pattern;
  */
 public class AlternativeScheme implements Serializable {
 
+    @Serial
     private static final long serialVersionUID = -8304082204378228870L;
 
     /** Scheme name length */

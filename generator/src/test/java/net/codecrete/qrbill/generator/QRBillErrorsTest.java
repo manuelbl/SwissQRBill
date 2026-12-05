@@ -23,6 +23,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 @DisplayName("QR bill generation exception")
 class QRBillErrorsTest {
 
+    @SuppressWarnings("resource")
     @Test
     void throwsRuntimeException() {
         Bill bill = SampleData.getExample1();

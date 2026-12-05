@@ -6,11 +6,14 @@
 //
 package net.codecrete.qrbill.generator;
 
+import java.io.Serial;
+
 /**
  * Exception thrown if the bill data is not valid.
  */
 public class QRBillValidationError extends RuntimeException {
 
+    @Serial
     private static final long serialVersionUID = -959460901342010774L;
 
     /** Validation result */

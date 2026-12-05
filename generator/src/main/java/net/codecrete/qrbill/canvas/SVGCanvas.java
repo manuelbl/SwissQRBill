@@ -47,9 +47,10 @@ public class SVGCanvas extends AbstractCanvas implements ByteArrayResult {
 
         buffer = new ByteArrayOutputStream();
         stream = new OutputStreamWriter(buffer, StandardCharsets.UTF_8);
-        stream.write("<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\"?>\n"
-                + "<!DOCTYPE svg PUBLIC \"-//W3C//DTD SVG 1.1//EN\" \"http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd\">\n"
-                + "<svg width=\"");
+        stream.write("""
+                <?xml version="1.0" encoding="UTF-8" standalone="no"?>
+                <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+                <svg width=\"""");
         stream.write(formatNumber(width));
         stream.write("mm\" height=\"");
         stream.write(formatNumber(height));
@@ -193,10 +194,10 @@ public class SVGCanvas extends AbstractCanvas implements ByteArrayResult {
             stream.write("\" stroke-width=\"");
             stream.write(formatNumber(strokeWidth));
         }
-        if (lineStyle == LineStyle.Dashed) {
+        if (lineStyle == LineStyle.DASHED) {
             stream.write("\" stroke-dasharray=\"");
             stream.write(formatNumber(strokeWidth * 4));
-        } else if (lineStyle == LineStyle.Dotted) {
+        } else if (lineStyle == LineStyle.DOTTED) {
             stream.write("\" stroke-linecap=\"round\" stroke-dasharray=\"0 ");
             stream.write(formatNumber(strokeWidth * 3));
         }

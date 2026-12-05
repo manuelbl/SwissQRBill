@@ -25,6 +25,7 @@ class AddSeparatorLinesTest {
 
     private Path qrBillPath;
 
+    @SuppressWarnings("DataFlowIssue")
     @BeforeEach
     void init() throws URISyntaxException {
         qrBillPath = Paths.get(getClass().getResource("/bill_no_lines.pdf").toURI());

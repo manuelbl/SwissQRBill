@@ -240,7 +240,7 @@ class BillLayout {
         // information section
         drawReceiptInformationSection();
 
-        /// amount section
+        // amount section
         drawReceiptAmountSection();
 
         // acceptance point
@@ -396,16 +396,16 @@ class BillLayout {
         double lineWidth;
         switch (separatorType) {
             case DASHED_LINE, DASHED_LINE_WITH_SCISSORS -> {
-                lineStyle = Canvas.LineStyle.Dashed;
+                lineStyle = Canvas.LineStyle.DASHED;
                 lineWidth = 0.6;
             }
             case DOTTED_LINE, DOTTED_LINE_WITH_SCISSORS -> {
-                lineStyle = Canvas.LineStyle.Dotted;
+                lineStyle = Canvas.LineStyle.DOTTED;
                 lineWidth = 0.75;
             }
             // NONE, SOLID_LINE, SOLID_LINE_WITH_SCISSORS (default required for definite assignment)
             default -> {
-                lineStyle = Canvas.LineStyle.Solid;
+                lineStyle = Canvas.LineStyle.SOLID;
                 lineWidth = 0.5;
             }
         }
@@ -553,7 +553,7 @@ class BillLayout {
         graphics.lineTo(x + lwh, y + height - lwh);
         graphics.lineTo(x + lwh, y + height - s);
 
-        graphics.strokePath(CORNER_STROKE_WIDTH, 0, Canvas.LineStyle.Solid, false);
+        graphics.strokePath(CORNER_STROKE_WIDTH, 0, Canvas.LineStyle.SOLID, false);
     }
 
     @SuppressWarnings("SameParameterValue")

@@ -63,7 +63,7 @@ public class ImageComparison {
             }
         }
 
-        diff = (long) Math.sqrt(diff);
+        diff = (long) Math.sqrt((double) diff);
 
         assertTrue(diff <= maxDiff, "Pixel value difference " + diff);
     }

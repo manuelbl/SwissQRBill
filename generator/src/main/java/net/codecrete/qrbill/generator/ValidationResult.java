@@ -6,6 +6,7 @@
 //
 package net.codecrete.qrbill.generator;
 
+import java.io.Serial;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
@@ -20,6 +21,7 @@ import static net.codecrete.qrbill.generator.ValidationMessage.Type;
  */
 public class ValidationResult implements Serializable {
 
+    @Serial
     private static final long serialVersionUID = -791181851684443602L;
 
     /** Validation messages */

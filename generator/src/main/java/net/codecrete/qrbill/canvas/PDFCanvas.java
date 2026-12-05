@@ -51,7 +51,7 @@ public class PDFCanvas extends AbstractCanvas implements ByteArrayResult {
     private int lastStrokingColor = 0;
     private int lastNonStrokingColor = 0;
     private double lastLineWidth = 1;
-    private LineStyle lastLineStyle = LineStyle.Solid;
+    private LineStyle lastLineStyle = LineStyle.SOLID;
 
     /**
      * Creates a new instance using the specified page size.
@@ -411,7 +411,7 @@ public class PDFCanvas extends AbstractCanvas implements ByteArrayResult {
     public void putText(String text, double x, double y, int fontSize, boolean isBold) throws IOException {
         x *= MM_TO_PT;
         y *= MM_TO_PT;
-        contentStream.setFont(isBold ? boldFont : regularFont, fontSize);
+        contentStream.setFont(isBold ? boldFont : regularFont, (float) fontSize);
         contentStream.beginText();
         contentStream.newLineAtOffset((float) x, (float) y);
         contentStream.showText(text);
@@ -423,7 +423,7 @@ public class PDFCanvas extends AbstractCanvas implements ByteArrayResult {
         x *= MM_TO_PT;
         y *= MM_TO_PT;
         float lineHeight = (float) ((fontMetrics.getLineHeight(fontSize) + leading) * MM_TO_PT);
-        contentStream.setFont(regularFont, fontSize);
+        contentStream.setFont(regularFont, (float) fontSize);
         contentStream.beginText();
         contentStream.newLineAtOffset((float) x, (float) y);
         boolean isFirstLine = true;
@@ -503,14 +503,14 @@ public class PDFCanvas extends AbstractCanvas implements ByteArrayResult {
             int b = color & 0xff;
             contentStream.setStrokingColor(r / 255f, g / 255f, b / 255f);
         }
-        if (lineStyle != lastLineStyle || (lineStyle != LineStyle.Solid && strokeWidth != lastLineWidth)) {
+        if (lineStyle != lastLineStyle || (lineStyle != LineStyle.SOLID && strokeWidth != lastLineWidth)) {
             lastLineStyle = lineStyle;
             float[] pattern = switch (lineStyle) {
-                case Solid -> new float[]{};
-                case Dashed -> new float[]{4 * (float) strokeWidth};
-                case Dotted -> new float[]{0, 3 * (float) strokeWidth};
+                case SOLID -> new float[]{};
+                case DASHED -> new float[]{4 * (float) strokeWidth};
+                case DOTTED -> new float[]{0, 3 * (float) strokeWidth};
             };
-            contentStream.setLineCapStyle(lineStyle == LineStyle.Dotted ? 1 : 0);
+            contentStream.setLineCapStyle(lineStyle == LineStyle.DOTTED ? 1 : 0);
             contentStream.setLineDashPattern(pattern, 0);
         }
         if (strokeWidth != lastLineWidth) {

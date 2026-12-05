@@ -28,7 +28,7 @@ class StringCleanup {
 
     // additional replacements, not covered by Unicode decomposition
     // (from a single character to possibly multiple characters)
-    private static final String[] ADDITIONAL_REPLACEMENT_PAIRS = new String[] {
+    private static final String[] ADDITIONAL_REPLACEMENT_PAIRS = {
             "Œ", "OE",
             "œ", "oe",
             "Æ", "AE",

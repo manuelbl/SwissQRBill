@@ -6,6 +6,8 @@
 //
 package net.codecrete.qrbill.generator;
 
+import java.io.Serial;
+
 /**
  * Exception thrown if the bill could not be generated.
  * <p>
@@ -14,6 +16,7 @@ package net.codecrete.qrbill.generator;
  */
 public class QRBillGenerationException extends RuntimeException {
 
+    @Serial
     private static final long serialVersionUID = 6512029854952325813L;
 
     /**

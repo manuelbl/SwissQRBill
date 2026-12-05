@@ -16,8 +16,7 @@ import java.io.IOException;
  * The y-axis extends from the bottom to the top.
  * </p>
  * <p>
- * The graphics model is similar to the one used by PDF, in particular with
- * regards to the orientation of the y axis, the concept of a current path,
+ * The graphics model is similar to the one used by PDF, in particular regarding *  the orientation of the y-axis, the concept of a current path,
  * and using the baseline for positioning text.
  * </p>
  * <p>
@@ -34,21 +33,21 @@ public interface Canvas extends Closeable {
         /**
          * Solid line
          */
-        Solid,
+        SOLID,
         /** 
          * Dashed line (dashes are about 4 times the line width long and apart)
          */
-        Dashed,
+        DASHED,
         /**
          * Dotted line (dots are spaced 3 times the line width apart)
          */
-        Dotted
+        DOTTED
     }
 
     /**
      * Sets a translation, rotation and scaling for the subsequent operations
      * <p>
-     * Before a new translation is applied, the coordinate system is reset to it's
+     * Before a new translation is applied, the coordinate system is reset to its
      * original state.
      * </p>
      * <p>
@@ -212,7 +211,7 @@ public interface Canvas extends Closeable {
     /**
      * Splits the text into lines.
      * <p>
-     * If a line would exceed the specified maximum length, line breaks are
+     * If a line exceeds the specified maximum length, line breaks are
      * inserted. Newlines are treated as fixed line breaks.
      * </p>
      *

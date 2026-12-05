@@ -6,6 +6,7 @@
 //
 package net.codecrete.qrbill.generator;
 
+import java.io.Serial;
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
@@ -17,6 +18,7 @@ import java.util.Objects;
  */
 public class Bill implements Serializable {
 
+    @Serial
     private static final long serialVersionUID = -8104086304378262190L;
 
 

@@ -329,9 +329,9 @@ public class QRBill {
         return switch (format.getGraphicsFormat()) {
             case SVG -> new SVGCanvas(drawingWidth, drawingHeight, format.getFontFamily());
             case PDF -> new PDFCanvas(drawingWidth, drawingHeight,
-                    bill.getCharacterSet() != SPSCharacterSet.LATIN_1_SUBSET
-                            ? PDFFontSettings.embeddedLiberationSans()
-                            : PDFFontSettings.standardHelvetica());
+                    bill.getCharacterSet() == SPSCharacterSet.LATIN_1_SUBSET
+                            ? PDFFontSettings.standardHelvetica()
+                            : PDFFontSettings.embeddedLiberationSans());
             case PNG -> new PNGCanvas(drawingWidth, drawingHeight, format.getResolution(), format.getFontFamily());
         };
     }

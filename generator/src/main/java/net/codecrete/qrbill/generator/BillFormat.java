@@ -7,6 +7,7 @@
 
 package net.codecrete.qrbill.generator;
 
+import java.io.Serial;
 import java.io.Serializable;
 import java.util.Objects;
 
@@ -20,6 +21,7 @@ public class BillFormat implements Serializable {
      */
     public static final double DEFAULT_MARGIN_WIDTH = 5.0;
 
+    @Serial
     private static final long serialVersionUID = -2874086922578292745L;
 
     /** Output size */

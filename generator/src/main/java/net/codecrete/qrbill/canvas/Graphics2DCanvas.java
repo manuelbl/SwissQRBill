@@ -241,10 +241,10 @@ public class Graphics2DCanvas extends AbstractCanvas {
     public void strokePath(double strokeWidth, int color, LineStyle lineStyle, boolean smoothing) {
         graphics.setColor(new Color(color));
         BasicStroke stroke = switch (lineStyle) {
-            case Solid -> new BasicStroke((float) (strokeWidth * fontScale), BasicStroke.CAP_BUTT, BasicStroke.JOIN_MITER);
-            case Dashed -> new BasicStroke((float) (strokeWidth * fontScale), BasicStroke.CAP_BUTT, BasicStroke.JOIN_MITER,
+            case SOLID -> new BasicStroke((float) (strokeWidth * fontScale), BasicStroke.CAP_BUTT, BasicStroke.JOIN_MITER);
+            case DASHED -> new BasicStroke((float) (strokeWidth * fontScale), BasicStroke.CAP_BUTT, BasicStroke.JOIN_MITER,
                     10, new float[] { 4 * (float) strokeWidth * fontScale }, 0);
-            case Dotted -> new BasicStroke((float) (strokeWidth * fontScale), BasicStroke.CAP_ROUND, BasicStroke.JOIN_MITER,
+            case DOTTED -> new BasicStroke((float) (strokeWidth * fontScale), BasicStroke.CAP_ROUND, BasicStroke.JOIN_MITER,
                     10, new float[] { 0, 3 * (float) strokeWidth * fontScale }, 0);
         };
         graphics.setStroke(stroke);

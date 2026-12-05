@@ -11,7 +11,7 @@ import java.math.BigDecimal;
 
 class SampleQrCodeText {
 
-    private static final String[] QR_CODE_TEXT_1 = new String[]{
+    private static final String[] QR_CODE_TEXT_1 = {
             "SPC",
             "0200",
             "1",
@@ -71,7 +71,7 @@ class SampleQrCodeText {
         return bill;
     }
 
-    private static final String[] QR_CODE_TEXT_2 = new String[]{
+    private static final String[] QR_CODE_TEXT_2 = {
             "SPC",
             "0200",
             "1",
@@ -140,7 +140,7 @@ class SampleQrCodeText {
         return bill;
     }
 
-    private static final String[] QR_CODE_TEXT_3 = new String[]{
+    private static final String[] QR_CODE_TEXT_3 = {
             "SPC",
             "0200",
             "1",
@@ -189,7 +189,7 @@ class SampleQrCodeText {
         return bill;
     }
 
-    private static final String[] QR_CODE_TEXT_4 = new String[]{
+    private static final String[] QR_CODE_TEXT_4 = {
             "SPC",
             "0200",
             "1",
@@ -248,7 +248,7 @@ class SampleQrCodeText {
         return bill;
     }
 
-    private static final String[] QR_CODE_TEXT_5 = new String[]{
+    private static final String[] QR_CODE_TEXT_5 = {
             "SPC",
             "0200",
             "1",
@@ -307,7 +307,7 @@ class SampleQrCodeText {
         return bill;
     }
 
-    private static final String[][] QR_CODE_TEXTS = new String[][]{
+    private static final String[][] QR_CODE_TEXTS = {
             QR_CODE_TEXT_1,
             QR_CODE_TEXT_2,
             QR_CODE_TEXT_3,

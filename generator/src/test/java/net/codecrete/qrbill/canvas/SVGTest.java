@@ -26,7 +26,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * Unit tests with characters challening for SVG (XML relevant characters)
+ * Unit tests with characters challenging for SVG (XML relevant characters)
  */
 @DisplayName("SVG special tests")
 class SVGTest {

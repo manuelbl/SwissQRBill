@@ -100,7 +100,7 @@ class PdfCanvasTest {
         try (PDFCanvas canvas = new PDFCanvas(100, 100)) {
             canvas.moveTo(10, 10);
             canvas.lineTo(90, 90);
-            canvas.strokePath(2, 0xFF00FF, Canvas.LineStyle.Dashed, true);
+            canvas.strokePath(2, 0xFF00FF, Canvas.LineStyle.DASHED, true);
             canvas.saveAs(path);
 
             compareResult(path, "pdfcanvas-colored-line.pdf");
@@ -148,14 +148,12 @@ class PdfCanvasTest {
     void customFonts() throws IOException {
         Path regularFontPath = unpackFont("/fonts/LiberationSans-Regular.ttf");
         Path boldFontPath = unpackFont("/fonts/LiberationSans-Bold.ttf");
-        try {
-            Bill bill = SampleData.getExample1();
-            ByteArrayOutputStream os = new ByteArrayOutputStream();
-            try (PDFCanvas canvas = new PDFCanvas(QRBill.A4_PORTRAIT_WIDTH, QRBill.A4_PORTRAIT_HEIGHT,
-                    PDFFontSettings.embeddedCustomFont("Liberation Sans", regularFontPath, boldFontPath))) {
-                QRBill.draw(bill, canvas);
-                canvas.writeTo(os);
-            }
+        Bill bill = SampleData.getExample1();
+        try (ByteArrayOutputStream os = new ByteArrayOutputStream();
+             PDFCanvas canvas = new PDFCanvas(QRBill.A4_PORTRAIT_WIDTH, QRBill.A4_PORTRAIT_HEIGHT,
+                     PDFFontSettings.embeddedCustomFont("Liberation Sans", regularFontPath, boldFontPath))) {
+            QRBill.draw(bill, canvas);
+            canvas.writeTo(os);
             byte[] data = os.toByteArray();
             compareResult(data, "pdfcanvas-custom-font.pdf");
 
@@ -163,7 +161,6 @@ class PdfCanvasTest {
             Files.delete(regularFontPath);
             Files.delete(boldFontPath);
         }
-
     }
 
     @SuppressWarnings("DataFlowIssue")

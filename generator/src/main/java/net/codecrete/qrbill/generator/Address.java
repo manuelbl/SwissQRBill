@@ -6,6 +6,7 @@
 //
 package net.codecrete.qrbill.generator;
 
+import java.io.Serial;
 import java.io.Serializable;
 import java.util.Objects;
 
@@ -59,6 +60,7 @@ public class Address implements Serializable {
         CONFLICTING
     }
 
+    @Serial
     private static final long serialVersionUID = -8833174154173397772L;
 
     /** Address type */
