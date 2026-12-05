@@ -134,9 +134,9 @@
             <version>3.0.8</version>
         </dependency>
         <dependency>
-            <groupId>io.nayuki</groupId>
-            <artifactId>qrcodegen</artifactId>
-            <version>1.8.0</version>
+            <groupId>net.codecrete.qrcodepress</groupId>
+            <artifactId>qr-code-press</artifactId>
+            <version>0.10.0</version>
         </dependency>
         <dependency>
             <groupId>org.junit.platform</groupId>

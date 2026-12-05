@@ -6,8 +6,11 @@
 //
 package net.codecrete.qrbill.generator;
 
-import io.nayuki.qrcodegen.QrCode;
 import net.codecrete.qrbill.canvas.Canvas;
+import net.codecrete.qrcodepress.Ecc;
+import net.codecrete.qrcodepress.Eci;
+import net.codecrete.qrcodepress.QrCode;
+import net.codecrete.qrcodepress.QrRectangle;
 
 import java.io.IOException;
 
@@ -46,15 +49,36 @@ class QRCode {
      * @throws IOException exception thrown in case of error in graphics context
      */
     void draw(Canvas graphics, double offsetX, double offsetY) throws IOException {
-        QrCode qrCode = QrCode.encodeText(embeddedText, QrCode.Ecc.MEDIUM);
+        QrCode qrCode = QrCode.builder()
+                .text(embeddedText)
+                .errorCorrection(Ecc.MEDIUM)
+                .boostErrorCorrection(false)
+                .eci(Eci.UTF_8)
+                .build();
+        int size = qrCode.getSize();
 
-        boolean[][] modules = copyModules(qrCode);
-        clearSwissCrossArea(modules);
+        // Scale the coordinate system such that a module has the size of one point (1/72 inch).
+        // As canvases internally convert mm to points, the module coordinates become integers,
+        // resulting in compact SVG and PDF output.
+        final double unit = 25.4 / 72;
+        double scale = SIZE / size / unit;
+        graphics.setTransformation(offsetX, offsetY, 0, scale, scale);
 
-        graphics.setTransformation(offsetX, offsetY, 0, SIZE / modules.length / 25.4 * 72, SIZE / modules.length / 25.4 * 72);
+        // QR code modules (the canvas y-axis points up, the rectangles' y-axis points down)
         graphics.startPath();
-        drawModulesPath(graphics, modules);
+        for (QrRectangle rect : qrCode.toRectangles())
+            graphics.addRectangle(rect.x() * unit, (size - rect.y() - rect.height()) * unit,
+                    rect.width() * unit, rect.height() * unit);
         graphics.fillPath(0, false);
+
+        // White square in the center to make room for the Swiss cross.
+        // It covers at least 6.8 by 6.8 mm and is aligned with the modules.
+        int start = (int) Math.floor((SIZE - 6.8) / 2 * size / SIZE);
+        graphics.startPath();
+        graphics.addRectangle(start * unit, start * unit, (size - 2 * start) * unit, (size - 2 * start) * unit);
+        graphics.fillPath(0xffffff, false);
+
+        // Use mm units
         graphics.setTransformation(offsetX, offsetY, 0, 1, 1);
 
         // Swiss cross
@@ -114,71 +138,4 @@ class QRCode {
 
         graphics.fillPath(0xffffff, false);
     }
-
-    private void drawModulesPath(Canvas graphics, boolean[][] modules) throws IOException {
-        // Simple algorithm to reduce the number of drawn rectangles
-        int size = modules.length;
-        for (int y = 0; y < size; y++) {
-            for (int x = 0; x < size; x++) {
-                if (modules[y][x]) {
-                    drawLargestRectangle(graphics, modules, x, y);
-                }
-            }
-        }
-    }
-
-    // Simple algorithms to reduce the number of rectangles for drawing the QR code
-    // and reduce SVG size
-    private void drawLargestRectangle(Canvas graphics, boolean[][] modules, int x, int y) throws IOException {
-        int size = modules.length;
-
-        int bestW = 1;
-        int bestH = 1;
-        int maxArea = 1;
-
-        int xLimit = size;
-        int iy = y;
-        while (iy < size && modules[iy][x]) {
-            int w = 0;
-            while (x + w < xLimit && modules[iy][x + w])
-                w++;
-            int area = w * (iy - y + 1);
-            if (area > maxArea) {
-                maxArea = area;
-                bestW = w;
-                bestH = iy - y + 1;
-            }
-            xLimit = x + w;
-            iy++;
-        }
-
-        final double unit = 25.4 / 72;
-        graphics.addRectangle(x * unit, (size - y - bestH) * unit, bestW * unit, bestH * unit);
-        clearRectangle(modules, x, y, bestW, bestH);
-    }
-
-    private static void clearSwissCrossArea(boolean[][] modules) {
-        // The Swiss cross area is supposed to be 7 by 7 mm in the center of
-        // the QR code, which is 46 by 46 mm.
-        // We clear sufficient modules to make room for the cross.
-        int size = modules.length;
-        int start = (int) Math.floor((46 - 6.8) / 2 * size / 46);
-        clearRectangle(modules, start, start, size - 2 * start, size - 2 * start);
-    }
-
-    private static boolean[][] copyModules(QrCode qrCode) {
-        int size = qrCode.size;
-        boolean[][] modules = new boolean[size][size];
-        for (int y = 0; y < size; y++)
-            for (int x = 0; x < size; x++)
-                modules[y][x] = qrCode.getModule(x, y);
-        return modules;
-    }
-
-    private static void clearRectangle(boolean[][] modules, int x, int y, int width, int height) {
-        for (int iy = y; iy < y + height; iy++)
-            for (int ix = x; ix < x + width; ix++)
-                modules[iy][ix] = false;
-    }
-
 }
