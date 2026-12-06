@@ -13,6 +13,8 @@ import net.codecrete.qrcodepress.QrCode;
 import net.codecrete.qrcodepress.QrRectangle;
 
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * Generates the QR code for the Swiss QR bill.
@@ -64,19 +66,19 @@ class QRCode {
         double scale = SIZE / size / unit;
         graphics.setTransformation(offsetX, offsetY, 0, scale, scale);
 
-        // QR code modules (the canvas y-axis points up, the rectangles' y-axis points down)
-        graphics.startPath();
-        for (QrRectangle rect : qrCode.toRectangles())
-            graphics.addRectangle(rect.x() * unit, (size - rect.y() - rect.height()) * unit,
-                    rect.width() * unit, rect.height() * unit);
-        graphics.fillPath(0, false);
-
-        // White square in the center to make room for the Swiss cross.
+        // Square in the center left free of modules to make room for the Swiss cross.
         // It covers at least 6.8 by 6.8 mm and is aligned with the modules.
         int start = (int) Math.floor((SIZE - 6.8) / 2 * size / SIZE);
+        int end = size - start;
+
+        // QR code modules (the canvas y-axis points up, the rectangles' y-axis points down)
         graphics.startPath();
-        graphics.addRectangle(start * unit, start * unit, (size - 2 * start) * unit, (size - 2 * start) * unit);
-        graphics.fillPath(0xffffff, false);
+        for (QrRectangle rect : qrCode.toRectangles()) {
+            for (QrRectangle piece : subtractSquare(rect, start, end))
+                graphics.addRectangle(piece.x() * unit, (size - piece.y() - piece.height()) * unit,
+                        piece.width() * unit, piece.height() * unit);
+        }
+        graphics.fillPath(0, false);
 
         // Use mm units
         graphics.setTransformation(offsetX, offsetY, 0, 1, 1);
@@ -137,5 +139,42 @@ class QRCode {
         graphics.lineTo(23 - BAR_WIDTH / 2, 23 - BAR_WIDTH / 2);
 
         graphics.fillPath(0xffffff, false);
+    }
+
+    /**
+     * Subtracts a square from a rectangle.
+     * <p>
+     * The square spans from {@code start} (inclusive) to {@code end} (exclusive)
+     * on both axes. The result consists of up to four non-overlapping rectangles:
+     * the parts above and below the square at the rectangle's full width, and the
+     * parts left and right of the square limited to the rows the square covers.
+     * </p>
+     *
+     * @param rect  rectangle
+     * @param start start of square (x and y)
+     * @param end   end of square (x and y)
+     * @return remaining parts of the rectangle (empty if it lies within the square)
+     */
+    static List<QrRectangle> subtractSquare(QrRectangle rect, int start, int end) {
+        int left = rect.x();
+        int right = left + rect.width();
+        int top = rect.y();
+        int bottom = top + rect.height();
+
+        if (right <= start || left >= end || bottom <= start || top >= end)
+            return List.of(rect);
+
+        var pieces = new ArrayList<QrRectangle>(4);
+        int midTop = Math.max(top, start);
+        int midBottom = Math.min(bottom, end);
+        if (top < start)
+            pieces.add(new QrRectangle(left, top, rect.width(), start - top));
+        if (bottom > end)
+            pieces.add(new QrRectangle(left, end, rect.width(), bottom - end));
+        if (left < start)
+            pieces.add(new QrRectangle(left, midTop, start - left, midBottom - midTop));
+        if (right > end)
+            pieces.add(new QrRectangle(end, midTop, right - end, midBottom - midTop));
+        return pieces;
     }
 }
