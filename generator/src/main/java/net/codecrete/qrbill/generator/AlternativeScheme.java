@@ -46,44 +46,12 @@ public class AlternativeScheme implements Serializable {
     }
 
     /**
-     * Creates an instance and sets the instruction.
-     * <p>
-     * The parameter name is ignored.
-     * </p>
-     *
-     * @deprecated Use {@link #AlternativeScheme(String)} instead.
-     *
-     * @param name        scheme name (ignored)
-     * @param instruction payment instruction
-     */
-    @Deprecated
-    public AlternativeScheme(String name, String instruction) {
-        this(instruction);
-    }
-
-    /**
      * Gets the payment scheme name
      *
      * @return scheme name
      */
     public String getName() {
         return instruction != null ? instruction.substring(0, nameLength) : null;
-    }
-
-    /**
-     * Sets the payment scheme name
-     * <p>
-     * This method has no effect anymore as the scheme name
-     * is derived from the instruction.
-     * </p>
-     *
-     * @deprecated The scheme name can no longer be set. It is derived from the instruction.
-     *
-     * @param name scheme name
-     */
-    @Deprecated
-    public void setName(String name) {
-        // not implemented anymore
     }
 
     /**
@@ -106,7 +74,7 @@ public class AlternativeScheme implements Serializable {
      * and a sequence of parameters (separated by the character at index 2).
      * </p>
      *
-     * @param instruction instruction
+     * @param instruction instruction, or {@code null} for none
      */
     public void setInstruction(String instruction) {
         this.instruction = instruction;
@@ -125,6 +93,8 @@ public class AlternativeScheme implements Serializable {
     private static final Pattern FIRST_WORD_PATTERN = Pattern.compile("^\\w+");
 
     private static int findSeparatorIndex(String instruction) {
+        if (instruction == null)
+            return 0;
         Matcher matcher = FIRST_WORD_PATTERN.matcher(instruction);
         return matcher.find() ? matcher.end() : 0;
     }

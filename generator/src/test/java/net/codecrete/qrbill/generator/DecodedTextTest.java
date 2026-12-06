@@ -106,10 +106,6 @@ class DecodedTextTest {
             bill.setUnstructuredMessage(""); // replace null with empty string
         if (bill.getBillInformation() == null)
             bill.setBillInformation(""); // replace null with empty string
-        if (bill.getAlternativeSchemes() != null) {
-            for (AlternativeScheme scheme : bill.getAlternativeSchemes())
-                scheme.setName(null);
-        }
     }
 
     static void normalizeDecodedBill(Bill bill) {

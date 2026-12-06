@@ -257,8 +257,8 @@ class BillTest {
 
     private AlternativeScheme[] createAlternativeSchemes() {
         return new AlternativeScheme[] {
-                new AlternativeScheme("Ultraviolet", "UV;UltraPay005;12345"),
-                new AlternativeScheme("Xing Yong", "XY;XYService;54321")
+                new AlternativeScheme("UV;UltraPay005;12345"),
+                new AlternativeScheme("XY;XYService;54321")
         };
     }
 }

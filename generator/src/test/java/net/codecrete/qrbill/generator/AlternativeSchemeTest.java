@@ -29,13 +29,6 @@ class AlternativeSchemeTest {
     }
 
     @Test
-    void deprecatedConstructorTest() {
-        AlternativeScheme scheme = new AlternativeScheme("Paymit", "PM,12341234,1241234");
-        assertEquals("PM", scheme.getName());
-        assertEquals("PM,12341234,1241234", scheme.getInstruction());
-    }
-
-    @Test
     void setInstructionTest() {
         AlternativeScheme scheme = new AlternativeScheme();
         scheme.setInstruction("!@#%#$%");

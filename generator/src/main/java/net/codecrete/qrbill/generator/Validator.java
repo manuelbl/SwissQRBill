@@ -226,9 +226,8 @@ class Validator {
         for (AlternativeScheme schemeIn : billIn.getAlternativeSchemes()) {
 
             AlternativeScheme schemeOut = new AlternativeScheme();
-            schemeOut.setName(Strings.trimmed(schemeIn.getName()));
             schemeOut.setInstruction(Strings.trimmed(schemeIn.getInstruction()));
-            if ((schemeOut.getName() != null || schemeOut.getInstruction() != null)
+            if (schemeOut.getInstruction() != null
                     && validateLength(schemeOut.getInstruction(), 100, ValidationConstants.FIELD_ALTERNATIVE_SCHEMES)) {
                 schemeList.add(schemeOut);
             }

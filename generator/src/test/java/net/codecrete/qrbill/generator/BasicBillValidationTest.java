@@ -213,9 +213,9 @@ class BasicBillValidationTest extends BillDataValidationBase {
     void tooManyAltSchemes() {
         bill = SampleData.getExample1();
         bill.setAlternativeSchemes(new AlternativeScheme[] {
-                new AlternativeScheme("Ultraviolet", "UV;UltraPay005;12345"),
-                new AlternativeScheme("Xing Yong", "XY;XYService;54321"),
-                new AlternativeScheme("Too Much", "TM/asdfa/asdfa/")
+                new AlternativeScheme("UV;UltraPay005;12345"),
+                new AlternativeScheme("XY;XYService;54321"),
+                new AlternativeScheme("TM/asdfa/asdfa/")
         });
         validate();
         assertSingleErrorMessage(ValidationConstants.FIELD_ALTERNATIVE_SCHEMES, ValidationConstants.KEY_ALT_SCHEME_MAX_EXCEEDED);
@@ -225,11 +225,35 @@ class BasicBillValidationTest extends BillDataValidationBase {
     void tooLongAltSchemeInstructions() {
         bill = SampleData.getExample1();
         bill.setAlternativeSchemes(new AlternativeScheme[] {
-                new AlternativeScheme("Ultraviolet",
-                        "UV;UltraPay005;12345;xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"),
-                new AlternativeScheme("Xing Yong", "XY;XYService;54321")
+                new AlternativeScheme("UV;UltraPay005;12345;xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"),
+                new AlternativeScheme("XY;XYService;54321")
         });
         validate();
         assertSingleErrorMessage(ValidationConstants.FIELD_ALTERNATIVE_SCHEMES, ValidationConstants.KEY_FIELD_VALUE_TOO_LONG);
+    }
+
+    @Test
+    void blankAltSchemes_removed() {
+        bill = SampleData.getExample1();
+        bill.setAlternativeSchemes(new AlternativeScheme[] {
+                new AlternativeScheme("  "),
+                new AlternativeScheme()
+        });
+        validate();
+        assertNoMessages();
+        assertNull(validatedBill.getAlternativeSchemes());
+    }
+
+    @Test
+    void blankAltScheme_removedFromList() {
+        bill = SampleData.getExample1();
+        bill.setAlternativeSchemes(new AlternativeScheme[] {
+                new AlternativeScheme(""),
+                new AlternativeScheme("UV;UltraPay005;12345")
+        });
+        validate();
+        assertNoMessages();
+        assertArrayEquals(new AlternativeScheme[] { new AlternativeScheme("UV;UltraPay005;12345") },
+                validatedBill.getAlternativeSchemes());
     }
 }
