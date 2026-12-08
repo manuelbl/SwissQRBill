@@ -151,7 +151,7 @@ public class Payments {
      * @return formatted IBAN or creditor reference
      */
     public static String formatIBAN(String iban) {
-        StringBuilder sb = new StringBuilder(25);
+        var sb = new StringBuilder(25);
         int len = iban.length();
 
         for (int pos = 0; pos < len; pos += 4) {
@@ -334,7 +334,7 @@ public class Payments {
      */
     public static String formatQRReferenceNumber(String refNo) {
         int len = refNo.length();
-        StringBuilder sb = new StringBuilder();
+        var sb = new StringBuilder();
         int t = 0;
         while (t < len) {
             int n = t + (len - t - 1) % 5 + 1;

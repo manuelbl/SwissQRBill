@@ -39,8 +39,8 @@ class PdfCanvasTest {
     @Test
     void pdfWriteTo() throws IOException {
         Bill bill = SampleData.getExample3();
-        ByteArrayOutputStream os = new ByteArrayOutputStream();
-        try (PDFCanvas canvas = new PDFCanvas(QRBill.A4_PORTRAIT_WIDTH, QRBill.A4_PORTRAIT_HEIGHT)) {
+        var os = new ByteArrayOutputStream();
+        try (var canvas = new PDFCanvas(QRBill.A4_PORTRAIT_WIDTH, QRBill.A4_PORTRAIT_HEIGHT)) {
             QRBill.draw(bill, canvas);
             canvas.writeTo(os);
         }
@@ -54,7 +54,7 @@ class PdfCanvasTest {
         Bill bill = SampleData.getExample4();
         Path path = Files.createTempFile("pdfcanvas-", ".pdf");
         try {
-            try (PDFCanvas canvas = new PDFCanvas(QRBill.A4_PORTRAIT_WIDTH, QRBill.A4_PORTRAIT_HEIGHT)) {
+            try (var canvas = new PDFCanvas(QRBill.A4_PORTRAIT_WIDTH, QRBill.A4_PORTRAIT_HEIGHT)) {
                 QRBill.draw(bill, canvas);
                 canvas.saveAs(path);
             }
@@ -67,10 +67,10 @@ class PdfCanvasTest {
 
     @Test
     void addPageToOpenPdfDocument() throws IOException {
-        try (PDDocument document = new PDDocument()) {
-            PDPage page = new PDPage(new PDRectangle(210 * MM_TO_PT, 297 * MM_TO_PT));
+        try (var document = new PDDocument()) {
+            var page = new PDPage(new PDRectangle(210 * MM_TO_PT, 297 * MM_TO_PT));
             document.addPage(page);
-            try (PDPageContentStream stream = new PDPageContentStream(document, page, PDPageContentStream.AppendMode.OVERWRITE, true)) {
+            try (var stream = new PDPageContentStream(document, page, PDPageContentStream.AppendMode.OVERWRITE, true)) {
                 stream.setFont(new PDType1Font(Standard14Fonts.FontName.HELVETICA_BOLD), 18);
                 stream.beginText();
                 stream.newLineAtOffset(20 * MM_TO_PT, 220 * MM_TO_PT);
@@ -80,7 +80,7 @@ class PdfCanvasTest {
 
             Bill bill = SampleData.getExample1();
             bill.getFormat().setOutputSize(OutputSize.QR_BILL_EXTRA_SPACE);
-            try (PDFCanvas canvas = new PDFCanvas(document, PDFCanvas.NEW_PAGE_AT_END)) {
+            try (var canvas = new PDFCanvas(document, PDFCanvas.NEW_PAGE_AT_END)) {
                 QRBill.draw(bill, canvas);
             }
 
@@ -97,7 +97,7 @@ class PdfCanvasTest {
     @Test
     void coloredLines() throws IOException {
         Path path = Files.createTempFile("pdfcanvas-", ".pdf");
-        try (PDFCanvas canvas = new PDFCanvas(100, 100)) {
+        try (var canvas = new PDFCanvas(100, 100)) {
             canvas.moveTo(10, 10);
             canvas.lineTo(90, 90);
             canvas.strokePath(2, 0xFF00FF, Canvas.LineStyle.DASHED, true);
@@ -111,17 +111,17 @@ class PdfCanvasTest {
 
     @Test
     void addPageToOpenContentStream() throws IOException {
-        try (PDDocument document = new PDDocument()) {
-            PDPage page = new PDPage(new PDRectangle(210 * MM_TO_PT, 297 * MM_TO_PT));
+        try (var document = new PDDocument()) {
+            var page = new PDPage(new PDRectangle(210 * MM_TO_PT, 297 * MM_TO_PT));
             document.addPage(page);
-            try (PDPageContentStream stream = new PDPageContentStream(document, page, PDPageContentStream.AppendMode.OVERWRITE, true)) {
+            try (var stream = new PDPageContentStream(document, page, PDPageContentStream.AppendMode.OVERWRITE, true)) {
                 // offset from bottom
                 stream.saveGraphicsState();
                 stream.transform(Matrix.getTranslateInstance(0, 20 * MM_TO_PT));
 
                 Bill bill = SampleData.getExample1();
                 bill.getFormat().setOutputSize(OutputSize.QR_BILL_EXTRA_SPACE);
-                try (PDFCanvas canvas = new PDFCanvas(stream)) {
+                try (var canvas = new PDFCanvas(stream)) {
                     QRBill.draw(bill, canvas);
                 }
 
@@ -149,8 +149,8 @@ class PdfCanvasTest {
         Path regularFontPath = unpackFont("/fonts/LiberationSans-Regular.ttf");
         Path boldFontPath = unpackFont("/fonts/LiberationSans-Bold.ttf");
         Bill bill = SampleData.getExample1();
-        try (ByteArrayOutputStream os = new ByteArrayOutputStream();
-             PDFCanvas canvas = new PDFCanvas(QRBill.A4_PORTRAIT_WIDTH, QRBill.A4_PORTRAIT_HEIGHT,
+        try (var os = new ByteArrayOutputStream();
+             var canvas = new PDFCanvas(QRBill.A4_PORTRAIT_WIDTH, QRBill.A4_PORTRAIT_HEIGHT,
                      PDFFontSettings.embeddedCustomFont("Liberation Sans", regularFontPath, boldFontPath))) {
             QRBill.draw(bill, canvas);
             canvas.writeTo(os);

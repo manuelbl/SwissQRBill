@@ -20,7 +20,7 @@ class SwicoExamples {
             "//S1/10/10201409/11/190512/20/1400.000-53/30/106017086/31/180508/32/7.7/40/2:10;0:30";
 
     static SwicoBillInformation createExample1() {
-        SwicoBillInformation info = new SwicoBillInformation();
+        var info = new SwicoBillInformation();
         info.setInvoiceNumber("10201409");
         info.setInvoiceDate(LocalDate.of(2019, 5, 12));
         info.setCustomerReference("1400.000-53");
@@ -37,7 +37,7 @@ class SwicoExamples {
             "//S1/10/10104/11/180228/30/395856455/31/180226180227/32/3.7:400.19;7.7:553.39;0:14/40/0:30";
 
     static SwicoBillInformation createExample2() {
-        SwicoBillInformation info = new SwicoBillInformation();
+        var info = new SwicoBillInformation();
         info.setInvoiceNumber("10104");
         info.setInvoiceDate(LocalDate.of(2018, 2, 28));
         info.setVatNumber("395856455");
@@ -57,7 +57,7 @@ class SwicoExamples {
             "//S1/10/4031202511/11/180107/20/61257233.4/30/105493567/32/8:49.82/33/2.5:14.85/40/0:30";
 
     static SwicoBillInformation createExample3() {
-        SwicoBillInformation info = new SwicoBillInformation();
+        var info = new SwicoBillInformation();
         info.setInvoiceNumber("4031202511");
         info.setInvoiceDate(LocalDate.of(2018, 1, 7));
         info.setCustomerReference("61257233.4");
@@ -77,7 +77,7 @@ class SwicoExamples {
             "//S1/10/X.66711\\/8824/11/200712/20/MW-2020-04/30/107978798/32/2.5:117.22/40/3:5;1.5:20;1:40;0:60";
 
     static SwicoBillInformation createExample4() {
-        SwicoBillInformation info = new SwicoBillInformation();
+        var info = new SwicoBillInformation();
         info.setInvoiceNumber("X.66711/8824");
         info.setInvoiceDate(LocalDate.of(2020, 7, 12));
         info.setCustomerReference("MW-2020-04");
@@ -98,7 +98,7 @@ class SwicoExamples {
             "//S1/10/79269/11/200714210713/20/66359/30/109532551/32/7.7/40/0:30";
 
     static SwicoBillInformation createExample5() {
-        SwicoBillInformation info = new SwicoBillInformation();
+        var info = new SwicoBillInformation();
         info.setInvoiceNumber("79269");
         info.setInvoiceDate(LocalDate.of(2020, 7, 14));
         info.setCustomerReference("66359");
@@ -114,7 +114,7 @@ class SwicoExamples {
             "//S1/10/802277/11/2007012107/20/55878/30/109532551/32/7.7/40/0:30";
 
     static SwicoBillInformation createExample6() {
-        SwicoBillInformation info = new SwicoBillInformation();
+        var info = new SwicoBillInformation();
         info.setInvoiceNumber("802277");
         info.setInvoiceDate(LocalDate.of(2020, 7, 1));
         info.setCustomerReference("55878");

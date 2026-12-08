@@ -22,7 +22,7 @@ import static org.junit.jupiter.api.Assertions.*;
 class BillTest {
     @Test
     void defaultValueTest() {
-        Bill bill = new Bill();
+        var bill = new Bill();
         assertNull(bill.getAmount());
         assertEquals("CHF", bill.getCurrency());
         assertNull(bill.getAccount());
@@ -40,14 +40,14 @@ class BillTest {
 
     @Test
     void setLanguage() {
-        Bill bill = new Bill();
+        var bill = new Bill();
         bill.getFormat().setLanguage(Language.FR);
         assertEquals(Language.FR, bill.getFormat().getLanguage());
     }
 
     @Test
     void setVersion() {
-        Bill bill = new Bill();
+        var bill = new Bill();
         bill.setVersion(null);
         assertNull(bill.getVersion());
         bill.setVersion(Version.V2_0);
@@ -56,14 +56,14 @@ class BillTest {
 
     @Test
     void setAmount() {
-        Bill bill = new Bill();
+        var bill = new Bill();
         bill.setAmount(BigDecimal.valueOf(37.45));
         assertEquals(37.45, bill.getAmountAsDouble().doubleValue());
     }
 
     @Test
     void setAmountFromDouble() {
-        Bill bill = new Bill();
+        var bill = new Bill();
         bill.setAmountFromDouble(37.45);
         assertEquals(37.45, bill.getAmountAsDouble().doubleValue());
         assertEquals(BigDecimal.valueOf(3745, 2), bill.getAmount());
@@ -71,7 +71,7 @@ class BillTest {
 
     @Test
     void setAmountFromDoubleWithRounding() {
-        Bill bill = new Bill();
+        var bill = new Bill();
         bill.setAmountFromDouble(37.45123);
         assertEquals(37.45, bill.getAmountAsDouble().doubleValue());
         assertEquals(BigDecimal.valueOf(3745, 2), bill.getAmount());
@@ -79,7 +79,7 @@ class BillTest {
 
     @Test
     void setAmountFromDoubleRoundsHalfAwayFromZero() {
-        Bill bill = new Bill();
+        var bill = new Bill();
         bill.setAmountFromDouble(1.005);
         assertEquals(BigDecimal.valueOf(101, 2), bill.getAmount());
         bill.setAmountFromDouble(0.145);
@@ -88,7 +88,7 @@ class BillTest {
 
     @Test
     void setAmountFromDoubleNull() {
-        Bill bill = new Bill();
+        var bill = new Bill();
         bill.setAmountFromDouble(null);
         assertNull(bill.getAmountAsDouble());
         assertNull(bill.getAmount());
@@ -96,21 +96,21 @@ class BillTest {
 
     @Test
     void setCurrency() {
-        Bill bill = new Bill();
+        var bill = new Bill();
         bill.setCurrency("EUR");
         assertEquals("EUR", bill.getCurrency());
     }
 
     @Test
     void setAccount() {
-        Bill bill = new Bill();
+        var bill = new Bill();
         bill.setAccount("BD93020293480234");
         assertEquals("BD93020293480234", bill.getAccount());
     }
 
     @Test
     void setCreditor() {
-        Bill bill = new Bill();
+        var bill = new Bill();
         Address address = createAddress();
         bill.setCreditor(address);
         assertSame(address, bill.getCreditor());
@@ -119,7 +119,7 @@ class BillTest {
 
     @Test
     void setReference() {
-        Bill bill = new Bill();
+        var bill = new Bill();
         bill.setReference("RF839DF38202934");
         assertEquals("RF839DF38202934", bill.getReference());
         assertEquals(Bill.REFERENCE_TYPE_CRED_REF, bill.getReferenceType());
@@ -127,7 +127,7 @@ class BillTest {
 
     @Test
     void setReferenceToEmpty() {
-        Bill bill = new Bill();
+        var bill = new Bill();
         bill.setReference("");
         assertEquals("", bill.getReference());
         assertEquals(Bill.REFERENCE_TYPE_NO_REF, bill.getReferenceType());
@@ -135,7 +135,7 @@ class BillTest {
 
     @Test
     void createCreditorReference() {
-        Bill bill = new Bill();
+        var bill = new Bill();
         bill.createAndSetCreditorReference("ABCD3934803");
         assertEquals("RF93ABCD3934803", bill.getReference());
         assertEquals(Bill.REFERENCE_TYPE_CRED_REF, bill.getReferenceType());
@@ -143,7 +143,7 @@ class BillTest {
 
     @Test
     void createQRReference() {
-        Bill bill = new Bill();
+        var bill = new Bill();
         bill.createAndSetQRReference("20187383000000000000721928");
         assertEquals("201873830000000000007219287", bill.getReference());
         assertEquals(Bill.REFERENCE_TYPE_QR_REF, bill.getReferenceType());
@@ -151,21 +151,21 @@ class BillTest {
 
     @Test
     void setReferenceType() {
-        Bill bill = new Bill();
+        var bill = new Bill();
         bill.setReferenceType(Bill.REFERENCE_TYPE_QR_REF);
         assertEquals(Bill.REFERENCE_TYPE_QR_REF, bill.getReferenceType());
     }
 
     @Test
     void setUnstructuredMessage() {
-        Bill bill = new Bill();
+        var bill = new Bill();
         bill.setUnstructuredMessage("Rechnung 3849-2001");
         assertEquals("Rechnung 3849-2001", bill.getUnstructuredMessage());
     }
 
     @Test
     void setDebtor() {
-        Bill bill = new Bill();
+        var bill = new Bill();
         Address address = createAddress();
         bill.setDebtor(address);
         assertSame(address, bill.getDebtor());
@@ -174,7 +174,7 @@ class BillTest {
 
     @Test
     void setBillInformation() {
-        Bill bill = new Bill();
+        var bill = new Bill();
         bill.setBillInformation("S1/01/20170309/11/10201409/20/14000000/22/369 58/30/CH106017086/40/1020/41/3010");
         assertEquals("S1/01/20170309/11/10201409/20/14000000/22/369 58/30/CH106017086/40/1020/41/3010",
                 bill.getBillInformation());
@@ -182,21 +182,21 @@ class BillTest {
 
     @Test
     void setAlternativeScheme() {
-        Bill bill = new Bill();
+        var bill = new Bill();
         bill.setAlternativeSchemes(createAlternativeSchemes());
         assertArrayEquals(createAlternativeSchemes(), bill.getAlternativeSchemes());
     }
 
     @Test
     void setSeparator() {
-        Bill bill = new Bill();
+        var bill = new Bill();
         bill.setSeparator(QrDataSeparator.CR_LF);
         assertEquals(QrDataSeparator.CR_LF, bill.getSeparator());
     }
 
     @Test
     void setCharacterSet() {
-        Bill bill = new Bill();
+        var bill = new Bill();
         bill.setCharacterSet(SPSCharacterSet.EXTENDED_LATIN);
         assertEquals(SPSCharacterSet.EXTENDED_LATIN, bill.getCharacterSet());
     }
@@ -204,7 +204,7 @@ class BillTest {
     @SuppressWarnings({"EqualsWithItself", "AssertBetweenInconvertibleTypes"})
     @Test
     void testEqualsTrivial() {
-        Bill bill = new Bill();
+        var bill = new Bill();
         assertEquals(bill, bill);
         assertNotEquals(null, bill);
         assertNotEquals("xxx", bill);
@@ -236,7 +236,7 @@ class BillTest {
     }
 
     private Address createAddress() {
-        Address address = new Address();
+        var address = new Address();
         address.setName("Vision Consult GmbH");
         address.setStreet("Hintergasse");
         address.setHouseNo("7b");
@@ -247,7 +247,7 @@ class BillTest {
     }
 
     private Bill createBill() {
-        Bill bill = new Bill();
+        var bill = new Bill();
         bill.setAccount("CH12343345345");
         bill.setCreditor(createAddress());
         bill.setAmountFromDouble(100.3);

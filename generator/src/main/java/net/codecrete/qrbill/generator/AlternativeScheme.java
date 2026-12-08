@@ -106,7 +106,7 @@ public class AlternativeScheme implements Serializable {
     public boolean equals(Object o) {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
-        AlternativeScheme that = (AlternativeScheme) o;
+        var that = (AlternativeScheme) o;
         return Objects.equals(instruction, that.instruction);
     }
 

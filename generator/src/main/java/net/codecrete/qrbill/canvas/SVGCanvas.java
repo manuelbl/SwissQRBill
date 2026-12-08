@@ -296,7 +296,7 @@ public class SVGCanvas extends AbstractCanvas implements ByteArrayResult {
      */
     public void saveAs(Path path) throws IOException {
         close();
-        try (OutputStream os = Files.newOutputStream(path)) {
+        try (var os = Files.newOutputStream(path)) {
             buffer.writeTo(os);
         }
     }

@@ -120,7 +120,7 @@ public class Graphics2DCanvas extends AbstractCanvas {
      */
     private String findFontFamily(String fontFamilyList) {
         for (String family : splitCommaSeparated(fontFamilyList)) {
-            Font font = new Font(family, Font.PLAIN, 12);
+            var font = new Font(family, Font.PLAIN, 12);
             if (font.getFamily().toLowerCase(Locale.US).contains(family.toLowerCase(Locale.US)))
                 return family;
         }
@@ -139,7 +139,7 @@ public class Graphics2DCanvas extends AbstractCanvas {
      * @return list of strings
      */
     private static java.util.List<String> splitCommaSeparated(String input) {
-        List<String> result = new ArrayList<>();
+        var result = new ArrayList<String>();
         Matcher matcher = QUOTED_SPLITTER.matcher(input);
         while (matcher.find()) {
             String match = matcher.group(1).trim();
@@ -156,7 +156,7 @@ public class Graphics2DCanvas extends AbstractCanvas {
         // extends from the top down. So Y coordinates need to be treated specially.
         translateX *= coordinateScale;
         translateY *= coordinateScale;
-        AffineTransform at = new AffineTransform();
+        var at = new AffineTransform();
         at.translate(offsetX + translateX, offsetY - translateY);
         if (rotate != 0)
             at.rotate(-rotate);
@@ -170,7 +170,7 @@ public class Graphics2DCanvas extends AbstractCanvas {
         x *= coordinateScale;
         y *= -coordinateScale;
         graphics.setColor(new Color(0));
-        Font font = new Font(fontMetrics.getFirstFontFamily(), isBold ? Font.BOLD : Font.PLAIN, (int) (fontSize * fontScale + 0.5));
+        var font = new Font(fontMetrics.getFirstFontFamily(), isBold ? Font.BOLD : Font.PLAIN, (int) (fontSize * fontScale + 0.5));
         graphics.setFont(font);
         graphics.drawString(text, (float) x, (float) y);
     }

@@ -90,7 +90,7 @@ class RemoveWhitespaceTest {
 
     @Test
     void copyAvoidance() {
-        String value = "qwerty";
+        var value = "qwerty";
         assertSame(value, Strings.whiteSpaceRemoved(value));
     }
 

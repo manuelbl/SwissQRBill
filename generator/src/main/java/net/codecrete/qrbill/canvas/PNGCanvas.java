@@ -12,7 +12,6 @@ import javax.imageio.*;
 import javax.imageio.metadata.IIOInvalidTreeException;
 import javax.imageio.metadata.IIOMetadata;
 import javax.imageio.metadata.IIOMetadataNode;
-import javax.imageio.stream.ImageOutputStream;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayOutputStream;
@@ -79,7 +78,7 @@ public class PNGCanvas extends Graphics2DCanvas implements ByteArrayResult {
     public byte[] toByteArray() throws IOException {
         graphics.dispose();
         graphics = null;
-        ByteArrayOutputStream os = new ByteArrayOutputStream();
+        var os = new ByteArrayOutputStream();
 
         // Instead of ImageIO.write(image, "png", os)
         createPNG(image, os, resolution);
@@ -110,7 +109,7 @@ public class PNGCanvas extends Graphics2DCanvas implements ByteArrayResult {
         graphics.dispose();
         graphics = null;
 
-        try (OutputStream os = Files.newOutputStream(path)) {
+        try (var os = Files.newOutputStream(path)) {
             // Instead of ImageIO.write(image, "png", os)
             createPNG(image, os, resolution);
         }
@@ -137,7 +136,7 @@ public class PNGCanvas extends Graphics2DCanvas implements ByteArrayResult {
         for (Iterator<ImageWriter> iw = ImageIO.getImageWritersByFormatName("png"); iw.hasNext(); ) {
             writer = iw.next();
             writeParam = writer.getDefaultWriteParam();
-            ImageTypeSpecifier typeSpecifier = ImageTypeSpecifier.createFromBufferedImageType(image.getType());
+            var typeSpecifier = ImageTypeSpecifier.createFromBufferedImageType(image.getType());
             metadata = writer.getDefaultImageMetadata(typeSpecifier, writeParam);
             if (!metadata.isReadOnly() && metadata.isStandardMetadataFormatSupported())
                 break;
@@ -149,7 +148,7 @@ public class PNGCanvas extends Graphics2DCanvas implements ByteArrayResult {
         addDpiMetadata(metadata, resolution);
         addTextMetadata(metadata);
 
-        try (ImageOutputStream stream = ImageIO.createImageOutputStream(os)) {
+        try (var stream = ImageIO.createImageOutputStream(os)) {
             writer.setOutput(stream);
             writer.write(metadata, new IIOImage(image, null, metadata), writeParam);
         }
@@ -166,12 +165,12 @@ public class PNGCanvas extends Graphics2DCanvas implements ByteArrayResult {
         double pixelsPerMeter = dpi / 25.4 * 1000;
         String pixelsPerMeterString = Integer.toString((int) (pixelsPerMeter + 0.5));
 
-        IIOMetadataNode physNode = new IIOMetadataNode("pHYs");
+        var physNode = new IIOMetadataNode("pHYs");
         physNode.setAttribute("pixelsPerUnitXAxis", pixelsPerMeterString);
         physNode.setAttribute("pixelsPerUnitYAxis", pixelsPerMeterString);
         physNode.setAttribute("unitSpecifier", "meter");
 
-        IIOMetadataNode root = new IIOMetadataNode(metadata.getNativeMetadataFormatName());
+        var root = new IIOMetadataNode(metadata.getNativeMetadataFormatName());
         root.appendChild(physNode);
         metadata.mergeTree(metadata.getNativeMetadataFormatName(), root);
 
@@ -187,25 +186,25 @@ public class PNGCanvas extends Graphics2DCanvas implements ByteArrayResult {
         double pixelsPerMM = dpi / 25.4;
         String pixelsPerMMString = Double.toString(pixelsPerMM);
 
-        IIOMetadataNode horizontalPixelSize = new IIOMetadataNode("HorizontalPixelSize");
+        var horizontalPixelSize = new IIOMetadataNode("HorizontalPixelSize");
         horizontalPixelSize.setAttribute(METADATA_KEY_VALUE, pixelsPerMMString);
 
-        IIOMetadataNode verticalPixelSize = new IIOMetadataNode("VerticalPixelSize");
+        var verticalPixelSize = new IIOMetadataNode("VerticalPixelSize");
         verticalPixelSize.setAttribute(METADATA_KEY_VALUE, pixelsPerMMString);
 
-        IIOMetadataNode dimension = new IIOMetadataNode("Dimension");
+        var dimension = new IIOMetadataNode("Dimension");
         dimension.appendChild(horizontalPixelSize);
         dimension.appendChild(verticalPixelSize);
         return dimension;
     }
 
     private static void addTextMetadata(IIOMetadata metadata) throws IIOInvalidTreeException {
-        IIOMetadataNode textEntry = new IIOMetadataNode("tEXtEntry");
+        var textEntry = new IIOMetadataNode("tEXtEntry");
         textEntry.setAttribute(METADATA_KEY_KEYWORD, "Title");
         textEntry.setAttribute(METADATA_KEY_VALUE, "Swiss QR Bill");
-        IIOMetadataNode text = new IIOMetadataNode("tEXt");
+        var text = new IIOMetadataNode("tEXt");
         text.appendChild(textEntry);
-        IIOMetadataNode commentMetadata = new IIOMetadataNode(metadata.getNativeMetadataFormatName());
+        var commentMetadata = new IIOMetadataNode(metadata.getNativeMetadataFormatName());
         commentMetadata.appendChild(text);
         metadata.mergeTree(metadata.getNativeMetadataFormatName(), commentMetadata);
     }

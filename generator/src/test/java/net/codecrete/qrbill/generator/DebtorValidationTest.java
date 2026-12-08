@@ -39,7 +39,7 @@ class DebtorValidationTest extends BillDataValidationBase {
     @Test
     void emptyDebtor() {
         bill = SampleData.getExample1();
-        Address emptyAddress = new Address();
+        var emptyAddress = new Address();
         bill.setDebtor(emptyAddress);
         validate();
         assertNoMessages();
@@ -49,7 +49,7 @@ class DebtorValidationTest extends BillDataValidationBase {
     @Test
     void emptyDebtorWithSpaces() {
         bill = SampleData.getExample1();
-        Address emptyAddress = new Address();
+        var emptyAddress = new Address();
         emptyAddress.setName("  ");
         bill.setDebtor(emptyAddress);
         validate();

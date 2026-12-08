@@ -16,7 +16,7 @@ class BillFormatTest {
 
     @Test
     void defaultValueTest() {
-        BillFormat format = new BillFormat();
+        var format = new BillFormat();
         assertEquals(Language.EN, format.getLanguage());
         assertEquals(GraphicsFormat.SVG, format.getGraphicsFormat());
         assertEquals(OutputSize.QR_BILL_ONLY, format.getOutputSize());
@@ -29,7 +29,7 @@ class BillFormatTest {
 
     @Test
     void toStringTest() {
-        BillFormat format = new BillFormat();
+        var format = new BillFormat();
         String text = format.toString();
         assertEquals("BillFormat{outputSize=QR_BILL_ONLY, language=EN, separatorType=DASHED_LINE_WITH_SCISSORS, fontFamily='Helvetica,Arial,\"Liberation Sans\"', graphicsFormat=SVG, resolution=144, marginLeft=5.0, marginRight=5.0, localCountryCode='CH'}", text);
     }
@@ -37,7 +37,7 @@ class BillFormatTest {
     @SuppressWarnings({"EqualsWithItself", "AssertBetweenInconvertibleTypes"})
     @Test
     void testEqualsTrivial() {
-        BillFormat format = new BillFormat();
+        var format = new BillFormat();
         assertEquals(format, format);
         assertNotEquals(null, format);
         assertNotEquals("xxx", format);
@@ -45,8 +45,8 @@ class BillFormatTest {
 
     @Test
     void testEquals() {
-        BillFormat format1 = new BillFormat();
-        BillFormat format2 = new BillFormat();
+        var format1 = new BillFormat();
+        var format2 = new BillFormat();
         assertEquals(format1, format2);
         assertEquals(format1, format2);
 

@@ -16,7 +16,7 @@ class ValidationMessageTest {
 
     @Test
     void defaultConstructor() {
-        ValidationMessage msg = new ValidationMessage();
+        var msg = new ValidationMessage();
         assertNull(msg.getType());
         assertNull(msg.getField());
         assertNull(msg.getMessageKey());
@@ -25,7 +25,7 @@ class ValidationMessageTest {
 
     @Test
     void constructorWithThreeParameters() {
-        ValidationMessage msg = new ValidationMessage(Type.ERROR, "fld", "msg3");
+        var msg = new ValidationMessage(Type.ERROR, "fld", "msg3");
         assertEquals(Type.ERROR, msg.getType());
         assertEquals("fld", msg.getField());
         assertEquals("msg3", msg.getMessageKey());
@@ -34,7 +34,7 @@ class ValidationMessageTest {
 
     @Test
     void constructorWithFourParameters() {
-        ValidationMessage msg = new ValidationMessage(Type.WARNING, "addInfo", "clipped", new String[] { "xxx" });
+        var msg = new ValidationMessage(Type.WARNING, "addInfo", "clipped", new String[] { "xxx" });
         assertEquals(Type.WARNING, msg.getType());
         assertEquals("addInfo", msg.getField());
         assertEquals("clipped", msg.getMessageKey());
@@ -45,28 +45,28 @@ class ValidationMessageTest {
 
     @Test
     void setType() {
-        ValidationMessage msg = new ValidationMessage();
+        var msg = new ValidationMessage();
         msg.setType(Type.ERROR);
         assertEquals(Type.ERROR, msg.getType());
     }
 
     @Test
     void setField() {
-        ValidationMessage msg = new ValidationMessage();
+        var msg = new ValidationMessage();
         msg.setField("tt3");
         assertEquals("tt3", msg.getField());
     }
 
     @Test
     void setMessageKey() {
-        ValidationMessage msg = new ValidationMessage();
+        var msg = new ValidationMessage();
         msg.setMessageKey("msg.err.invalid");
         assertEquals("msg.err.invalid", msg.getMessageKey());
     }
 
     @Test
     void setMessageParameters() {
-        ValidationMessage msg = new ValidationMessage();
+        var msg = new ValidationMessage();
         msg.setMessageParameters(new String[] { "abc", "def", "ghi" });
         assertArrayEquals(new String[] { "abc", "def", "ghi" }, msg.getMessageParameters());
     }

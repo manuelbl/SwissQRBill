@@ -103,7 +103,7 @@ public class ValidationResult implements Serializable {
      * @param messageKey the language-neutral message key
      */
     public void addMessage(Type type, String field, String messageKey) {
-        ValidationMessage message = new ValidationMessage(type, field, messageKey);
+        var message = new ValidationMessage(type, field, messageKey);
         if (validationMessages == null)
             validationMessages = new ArrayList<>();
         validationMessages.add(message);
@@ -119,7 +119,7 @@ public class ValidationResult implements Serializable {
      *                          into the localized message
      */
     public void addMessage(Type type, String field, String messageKey, String[] messageParameters) {
-        ValidationMessage message = new ValidationMessage(type, field, messageKey, messageParameters);
+        var message = new ValidationMessage(type, field, messageKey, messageParameters);
         if (validationMessages == null)
             validationMessages = new ArrayList<>();
         validationMessages.add(message);
@@ -152,7 +152,7 @@ public class ValidationResult implements Serializable {
         if (!hasErrors())
             return "Valid bill data";
 
-        StringJoiner joiner = new StringJoiner("; ");
+        var joiner = new StringJoiner("; ");
 
         for (ValidationMessage message : getValidationMessages()) {
             if (message.getType() != Type.ERROR)

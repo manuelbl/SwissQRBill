@@ -103,7 +103,7 @@ class SwicoS1DecodingTest {
             "//S1/10/X.66711/10.0/200" })
     void invalidTag_isIgnored(String rawBillInformation) {
         SwicoBillInformation billInformation = SwicoBillInformation.decodeText(rawBillInformation);
-        SwicoBillInformation expected = new SwicoBillInformation();
+        var expected = new SwicoBillInformation();
         expected.setInvoiceNumber("X.66711");
         assertEquals(expected, billInformation);
     }
@@ -115,7 +115,7 @@ class SwicoS1DecodingTest {
             "//S1/11/201010/10/X.66711/11/190520/30/123456789" })
     void invalidTagOrder_isIgnored(String rawBillInformation) {
         SwicoBillInformation billInformation = SwicoBillInformation.decodeText(rawBillInformation);
-        SwicoBillInformation expected = new SwicoBillInformation();
+        var expected = new SwicoBillInformation();
         expected.setInvoiceNumber("X.66711");
         expected.setInvoiceDate(LocalDate.of(2019, 5, 20));
         expected.setVatNumber("123456789");
@@ -135,7 +135,7 @@ class SwicoS1DecodingTest {
         String customerReference = parameters[1];
 
         SwicoBillInformation billInformation = SwicoBillInformation.decodeText(rawBillInformation);
-        SwicoBillInformation expected = new SwicoBillInformation();
+        var expected = new SwicoBillInformation();
         expected.setInvoiceNumber("X.66711");
         expected.setCustomerReference(customerReference);
         expected.setPaymentConditions(List.of(
@@ -152,7 +152,7 @@ class SwicoS1DecodingTest {
     @Test
     void billInformationTruncated2_isIgnored() {
         SwicoBillInformation billInformation = SwicoBillInformation.decodeText("//S1/10/X.66711/11/190520/20");
-        SwicoBillInformation expected = new SwicoBillInformation();
+        var expected = new SwicoBillInformation();
         expected.setInvoiceNumber("X.66711");
         expected.setInvoiceDate(LocalDate.of(2019, 5, 20));
         assertEquals(expected, billInformation);
@@ -164,7 +164,7 @@ class SwicoS1DecodingTest {
             "//S1/10/X.66711/12/ABC/20/T.000-001" })
     void unknownTag_isIgnored(String rawBillInformation) {
         SwicoBillInformation billInformation = SwicoBillInformation.decodeText(rawBillInformation);
-        SwicoBillInformation expected = new SwicoBillInformation();
+        var expected = new SwicoBillInformation();
         expected.setInvoiceNumber("X.66711");
         expected.setCustomerReference("T.000-001");
         assertEquals(expected, billInformation);
@@ -180,7 +180,7 @@ class SwicoS1DecodingTest {
             "//S1/10/10201409/11/2003011288/20/405.789.Q" })
     void invalidInvoiceDate_isIgnored(String rawBillInformation) {
         SwicoBillInformation billInformation = SwicoBillInformation.decodeText(rawBillInformation);
-        SwicoBillInformation expected = new SwicoBillInformation();
+        var expected = new SwicoBillInformation();
         expected.setInvoiceNumber("10201409");
         expected.setCustomerReference("405.789.Q");
         assertEquals(expected, billInformation);
@@ -196,7 +196,7 @@ class SwicoS1DecodingTest {
             "//S1/10/10201409/31/190501190532" })
     void invalidVatDates_isIgnored(String rawBillInformation) {
         SwicoBillInformation billInformation = SwicoBillInformation.decodeText(rawBillInformation);
-        SwicoBillInformation expected = new SwicoBillInformation();
+        var expected = new SwicoBillInformation();
         expected.setInvoiceNumber("10201409");
         assertEquals(expected, billInformation);
     }
@@ -207,7 +207,7 @@ class SwicoS1DecodingTest {
             "//S1/10/329348709/11/200629/32/3.5./40/0:30" })
     void invalidVatRate_isIgnored(String rawBillInformation) {
         SwicoBillInformation billInformation = SwicoBillInformation.decodeText(rawBillInformation);
-        SwicoBillInformation expected = new SwicoBillInformation();
+        var expected = new SwicoBillInformation();
         expected.setInvoiceNumber("329348709");
         expected.setInvoiceDate(LocalDate.of(2020, 6, 29));
         expected.setPaymentConditions(List.of(
@@ -223,7 +223,7 @@ class SwicoS1DecodingTest {
             "//S1/10/10201409/11/200629/32/:200;x:200/40/0:30" })
     void invalidVatRateDetails_areIgnored_resultEmpty(String rawBillInformation) {
         SwicoBillInformation billInformation = SwicoBillInformation.decodeText(rawBillInformation);
-        SwicoBillInformation expected = new SwicoBillInformation();
+        var expected = new SwicoBillInformation();
         expected.setInvoiceNumber("10201409");
         expected.setInvoiceDate(LocalDate.of(2020, 6, 29));
         expected.setPaymentConditions(List.of(
@@ -239,7 +239,7 @@ class SwicoS1DecodingTest {
             "//S1/10/10201409/11/200629/32/8:500;x:200/40/0:30" })
     void invalidVatRateDetails_areIgnored_partialResult(String rawBillInformation) {
         SwicoBillInformation billInformation = SwicoBillInformation.decodeText(rawBillInformation);
-        SwicoBillInformation expected = new SwicoBillInformation();
+        var expected = new SwicoBillInformation();
         expected.setInvoiceNumber("10201409");
         expected.setInvoiceDate(LocalDate.of(2020, 6, 29));
         expected.setVatRateDetails(List.of(
@@ -257,7 +257,7 @@ class SwicoS1DecodingTest {
             "//S1/10/10201409/11/200629/33/8:/40/0:30" })
     void invalidVatImportTaxes_areIgnored_emptyResult(String rawBillInformation) {
         SwicoBillInformation billInformation = SwicoBillInformation.decodeText(rawBillInformation);
-        SwicoBillInformation expected = new SwicoBillInformation();
+        var expected = new SwicoBillInformation();
         expected.setInvoiceNumber("10201409");
         expected.setInvoiceDate(LocalDate.of(2020, 6, 29));
         expected.setPaymentConditions(List.of(
@@ -273,7 +273,7 @@ class SwicoS1DecodingTest {
             "//S1/10/10201409/11/200629/33/8:24.5;x:200/40/0:30" })
     void invalidVatImportTaxes_areIgnored_partialResult(String rawBillInformation) {
         SwicoBillInformation billInformation = SwicoBillInformation.decodeText(rawBillInformation);
-        SwicoBillInformation expected = new SwicoBillInformation();
+        var expected = new SwicoBillInformation();
         expected.setInvoiceNumber("10201409");
         expected.setInvoiceDate(LocalDate.of(2020, 6, 29));
         expected.setVatImportTaxes(List.of(
@@ -292,7 +292,7 @@ class SwicoS1DecodingTest {
             "//S1/10/10201409/11/200629/40/ABC" })
     void invalidPaymentConditions_areIgnored_emptyResult(String rawBillInformation) {
         SwicoBillInformation billInformation = SwicoBillInformation.decodeText(rawBillInformation);
-        SwicoBillInformation expected = new SwicoBillInformation();
+        var expected = new SwicoBillInformation();
         expected.setInvoiceNumber("10201409");
         expected.setInvoiceDate(LocalDate.of(2020, 6, 29));
         assertEquals(expected, billInformation);
@@ -306,7 +306,7 @@ class SwicoS1DecodingTest {
             "//S1/10/10201409/11/200629/40/x:1;2:x;0:30;x:200" })
     void invalidPaymentConditions_areIgnored_partialResult(String rawBillInformation) {
         SwicoBillInformation billInformation = SwicoBillInformation.decodeText(rawBillInformation);
-        SwicoBillInformation expected = new SwicoBillInformation();
+        var expected = new SwicoBillInformation();
         expected.setInvoiceNumber("10201409");
         expected.setInvoiceDate(LocalDate.of(2020, 6, 29));
         expected.setPaymentConditions(List.of(

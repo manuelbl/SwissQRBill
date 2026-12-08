@@ -164,7 +164,7 @@ public class BillTextFormatter {
 
     @SuppressWarnings("deprecation")
     private static String formatAddressForDisplay(Address address, boolean withCountryCode) {
-        StringBuilder sb = new StringBuilder();
+        var sb = new StringBuilder();
         sb.append(address.getName());
 
         if (address.getType() == Address.Type.STRUCTURED) {
@@ -232,7 +232,7 @@ public class BillTextFormatter {
     @SuppressWarnings("deprecation")
     private Address createReducedAddress(Address address) {
         // Address without street / house number
-        Address reducedAddress = new Address();
+        var reducedAddress = new Address();
         reducedAddress.setName(address.getName());
         reducedAddress.setCountryCode(address.getCountryCode());
         if (address.getType() == Address.Type.STRUCTURED) {
@@ -246,8 +246,8 @@ public class BillTextFormatter {
     }
 
     private static DecimalFormat createAmountFormatter() {
-        DecimalFormat format = new DecimalFormat("###,##0.00");
-        DecimalFormatSymbols symbols = new DecimalFormatSymbols(Locale.US);
+        var format = new DecimalFormat("###,##0.00");
+        var symbols = new DecimalFormatSymbols(Locale.US);
         symbols.setDecimalSeparator('.');
         symbols.setGroupingSeparator(' ');
         format.setDecimalFormatSymbols(symbols);

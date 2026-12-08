@@ -472,7 +472,7 @@ public class Bill implements Serializable {
     public boolean equals(Object o) {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
-        Bill bill = (Bill) o;
+        var bill = (Bill) o;
         return version == bill.version &&
                 Objects.equals(amount, bill.amount) &&
                 Objects.equals(currency, bill.currency) &&

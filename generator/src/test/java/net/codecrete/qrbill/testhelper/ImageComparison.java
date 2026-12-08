@@ -30,10 +30,10 @@ public class ImageComparison {
         BufferedImage expectedImage;
         BufferedImage actualImage;
         try {
-            try (ByteArrayInputStream ios = new ByteArrayInputStream(expectedContent)) {
+            try (var ios = new ByteArrayInputStream(expectedContent)) {
                 expectedImage = ImageIO.read(ios);
             }
-            try (ByteArrayInputStream ios = new ByteArrayInputStream(actualContent)) {
+            try (var ios = new ByteArrayInputStream(actualContent)) {
                 actualImage = ImageIO.read(ios);
             }
         } catch (IOException e) {

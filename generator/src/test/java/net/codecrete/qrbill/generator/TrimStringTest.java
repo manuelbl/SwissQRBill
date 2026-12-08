@@ -80,13 +80,13 @@ class TrimStringTest {
 
     @Test
     void copyAvoidanceWithoutSpaces() {
-        String value = "cvbn";
+        var value = "cvbn";
         assertSame(value, Strings.trimmed(value));
     }
 
     @Test
     void copyAvoidanceWithSpaces() {
-        String value = "i o p";
+        var value = "i o p";
         assertSame(value, Strings.trimmed(value));
     }
 }

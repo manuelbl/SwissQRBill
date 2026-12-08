@@ -183,14 +183,14 @@ public class FontMetrics {
 
         /* Yes, this code has a cognitive complexity of 37. Deal with it. */
 
-        ArrayList<String> lines = new ArrayList<>();
+        var lines = new ArrayList<String>();
         int max = (int) (maxLength * 1000 / fontSize);
 
         int len = text.length(); // length of line
         int pos = 0; // current position (0 ..< end)
         int lineStartPos = 0; // start position of current line
         int lineWidth = 0; // current line width (in AFM metric)
-        boolean addEmptyLine = true; // flag if an empty line should be added as the last line
+        var addEmptyLine = true; // flag if an empty line should be added as the last line
 
         // iterate over all characters
         while (pos < len) {

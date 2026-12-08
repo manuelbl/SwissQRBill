@@ -44,8 +44,8 @@ class SVGTest {
     @Test
     void svgWriteTo() throws IOException {
         Bill bill = SampleData.getExample1();
-        ByteArrayOutputStream os = new ByteArrayOutputStream();
-        try (SVGCanvas canvas =
+        var os = new ByteArrayOutputStream();
+        try (var canvas =
                      new SVGCanvas(QRBill.A4_PORTRAIT_WIDTH, QRBill.A4_PORTRAIT_HEIGHT, "Helvetica, Arial, Sans")) {
             QRBill.draw(bill, canvas);
             canvas.writeTo(os);
@@ -61,7 +61,7 @@ class SVGTest {
     void svgSaveAs() throws IOException {
         Bill bill = SampleData.getExample2();
         Path path = Paths.get("test-qrbill.svg");
-        try (SVGCanvas canvas =
+        try (var canvas =
                      new SVGCanvas(QRBill.A4_PORTRAIT_WIDTH, QRBill.A4_PORTRAIT_HEIGHT, "Helvetica, Arial, Sans")) {
             QRBill.draw(bill, canvas);
             canvas.saveAs(path);

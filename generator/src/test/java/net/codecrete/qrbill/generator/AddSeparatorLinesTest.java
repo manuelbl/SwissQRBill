@@ -33,7 +33,7 @@ class AddSeparatorLinesTest {
 
     @Test
     void addBothSeparators() throws IOException {
-        try (PDFCanvas canvas = new PDFCanvas(qrBillPath, 0)) {
+        try (var canvas = new PDFCanvas(qrBillPath, 0)) {
             QRBill.drawSeparators(SeparatorType.DOTTED_LINE_WITH_SCISSORS, true, canvas);
             byte[] imageData = canvas.toByteArray();
             FileComparison.assertFileContentsEqual(imageData, "a4bill_postproc1.pdf");
@@ -42,7 +42,7 @@ class AddSeparatorLinesTest {
 
     @Test
     void addVerticalSeparator() throws IOException {
-        try (PDFCanvas canvas = new PDFCanvas(qrBillPath, 0)) {
+        try (var canvas = new PDFCanvas(qrBillPath, 0)) {
             QRBill.drawSeparators(SeparatorType.DASHED_LINE_WITH_SCISSORS, false, canvas);
             byte[] imageData = canvas.toByteArray();
             FileComparison.assertFileContentsEqual(imageData, "a4bill_postproc2.pdf");

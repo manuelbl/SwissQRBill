@@ -76,7 +76,7 @@ class BillDataValidationBase {
      * @return the address
      */
     Address createValidPerson() {
-        Address address = new Address();
+        var address = new Address();
         address.setName("Zuppinger AG");
         address.setStreet("Industriestrasse");
         address.setHouseNo("34a");

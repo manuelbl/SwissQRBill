@@ -46,10 +46,10 @@ class SampleQrCodeText {
     };
 
     static Bill getBillData1() {
-        Bill bill = new Bill();
+        var bill = new Bill();
         bill.getFormat().setLanguage(Language.EN);
         bill.setAccount("CH58 0079 1123 0008 8901 2");
-        Address creditor = new Address();
+        var creditor = new Address();
         creditor.setName("Robert Schneider AG");
         creditor.setStreet("Rue du Lac");
         creditor.setHouseNo("1268");
@@ -59,7 +59,7 @@ class SampleQrCodeText {
         bill.setCreditor(creditor);
         bill.setAmount(BigDecimal.valueOf(3949.75));
         bill.setCurrency("CHF");
-        Address debtor = new Address();
+        var debtor = new Address();
         debtor.setName("Pia Rutschmann");
         debtor.setStreet("Marktgasse");
         debtor.setHouseNo("28");
@@ -109,10 +109,10 @@ class SampleQrCodeText {
     };
 
     static Bill getBillData2() {
-        Bill bill = new Bill();
+        var bill = new Bill();
         bill.getFormat().setLanguage(Language.EN);
         bill.setAccount("CH4431999123000889012");
-        Address creditor = new Address();
+        var creditor = new Address();
         creditor.setName("Robert Schneider AG");
         creditor.setStreet("Rue du Lac");
         creditor.setHouseNo("1268");
@@ -122,7 +122,7 @@ class SampleQrCodeText {
         bill.setCreditor(creditor);
         bill.setAmount(BigDecimal.valueOf(194975, 2));
         bill.setCurrency("CHF");
-        Address debtor = new Address();
+        var debtor = new Address();
         debtor.setName("Pia-Maria Rutschmann-Schnyder");
         debtor.setStreet("Grosse Marktgasse");
         debtor.setHouseNo("28");
@@ -175,10 +175,10 @@ class SampleQrCodeText {
     };
 
     static Bill getBillData3() {
-        Bill bill = new Bill();
+        var bill = new Bill();
         bill.getFormat().setLanguage(Language.EN);
         bill.setAccount("CH37 0900 0000 3044 4222 5");
-        Address creditor = new Address();
+        var creditor = new Address();
         creditor.setName("Salvation Army Foundation Switzerland");
         creditor.setPostalCode("3000");
         creditor.setTown("Bern");
@@ -225,10 +225,10 @@ class SampleQrCodeText {
 
     @SuppressWarnings("deprecation")
     static Bill getBillData4() {
-        Bill bill = new Bill();
+        var bill = new Bill();
         bill.getFormat().setLanguage(Language.EN);
         bill.setAccount("CH5800791123000889012");
-        Address creditor = new Address();
+        var creditor = new Address();
         creditor.setName("Robert Schneider AG");
         creditor.setStreet("Rue du Lac");
         creditor.setHouseNo("1268");
@@ -238,7 +238,7 @@ class SampleQrCodeText {
         bill.setCreditor(creditor);
         bill.setAmount(BigDecimal.valueOf(199.95));
         bill.setCurrency("CHF");
-        Address debtor = new Address();
+        var debtor = new Address();
         debtor.setName("Pia-Maria Rutschmann-Schnyder");
         debtor.setAddressLine1("Grosse Marktgasse 28");
         debtor.setAddressLine2("9400 Rorschach");
@@ -284,10 +284,10 @@ class SampleQrCodeText {
 
     @SuppressWarnings("deprecation")
     static Bill getBillData5() {
-        Bill bill = new Bill();
+        var bill = new Bill();
         bill.getFormat().setLanguage(Language.EN);
         bill.setAccount("CH5800791123000889012");
-        Address creditor = new Address();
+        var creditor = new Address();
         creditor.setName("Robert Schneider AG");
         creditor.setStreet("Rue du Lac");
         creditor.setHouseNo("1268");
@@ -297,7 +297,7 @@ class SampleQrCodeText {
         bill.setCreditor(creditor);
         bill.setAmount(BigDecimal.valueOf(50, 2));
         bill.setCurrency("CHF");
-        Address debtor = new Address();
+        var debtor = new Address();
         debtor.setName("Pia-Maria Rutschmann-Schnyder");
         debtor.setAddressLine1("Grosse Marktgasse 28");
         debtor.setAddressLine2("9400 Rorschach");

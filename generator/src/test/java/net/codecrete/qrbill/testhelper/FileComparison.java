@@ -9,7 +9,6 @@ package net.codecrete.qrbill.testhelper;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStream;
-import java.io.OutputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -102,7 +101,7 @@ public class FileComparison {
 
     private static void saveActualFile(byte[] data, String expectedFileName) {
         Path file = Paths.get("actual_" + expectedFileName);
-        try (OutputStream os = Files.newOutputStream(file, StandardOpenOption.CREATE,
+        try (var os = Files.newOutputStream(file, StandardOpenOption.CREATE,
                 StandardOpenOption.TRUNCATE_EXISTING)) {
             os.write(data);
         } catch (IOException e) {

@@ -392,7 +392,7 @@ public class Address implements Serializable {
     public boolean equals(Object o) {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
-        Address address = (Address) o;
+        var address = (Address) o;
         return Objects.equals(name, address.name) &&
                 type == address.type &&
                 Objects.equals(street, address.street) &&

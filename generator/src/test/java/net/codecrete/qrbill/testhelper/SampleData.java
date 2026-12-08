@@ -16,10 +16,10 @@ import java.math.BigDecimal;
 public class SampleData {
 
     public static Bill getExample1() {
-        Bill bill = new Bill();
+        var bill = new Bill();
         bill.getFormat().setLanguage(Language.EN);
         bill.setAccount("CH44 3199 9123 0008  89012");
-        Address creditor = new Address();
+        var creditor = new Address();
         creditor.setName("Robert Schneider AG");
         creditor.setStreet("Rue du Lac");
         creditor.setHouseNo("1268/2/22");
@@ -29,7 +29,7 @@ public class SampleData {
         bill.setCreditor(creditor);
         bill.setAmount(BigDecimal.valueOf(123949.75));
         bill.setCurrency("CHF");
-        Address debtor = new Address();
+        var debtor = new Address();
         debtor.setName("Pia-Maria Rutschmann-Schnyder");
         debtor.setStreet("Grosse Marktgasse");
         debtor.setHouseNo("28");
@@ -48,10 +48,10 @@ public class SampleData {
     }
 
     public static Bill getExample2() {
-        Bill bill = new Bill();
+        var bill = new Bill();
         bill.getFormat().setLanguage(Language.DE);
         bill.setAccount("CH3709000000304442225");
-        Address creditor = new Address();
+        var creditor = new Address();
         creditor.setName("Salvation Army Foundation Switzerland");
         creditor.setStreet(null);
         creditor.setHouseNo(null);
@@ -68,10 +68,10 @@ public class SampleData {
     }
 
     public static Bill getExample3() {
-        Bill bill = new Bill();
+        var bill = new Bill();
         bill.getFormat().setLanguage(Language.FR);
         bill.setAccount("CH74 0070 0110 0061 1600 2");
-        Address creditor = new Address();
+        var creditor = new Address();
         creditor.setName("Robert Schneider AG");
         creditor.setStreet("Rue du Lac");
         creditor.setHouseNo("1268/2/22");
@@ -81,7 +81,7 @@ public class SampleData {
         bill.setCreditor(creditor);
         bill.setAmount(BigDecimal.valueOf(19995, 2));
         bill.setCurrency("CHF");
-        Address debtor = new Address();
+        var debtor = new Address();
         debtor.setName("Pia-Maria Rutschmann-Schnyder");
         debtor.setStreet("Grosse Marktgasse");
         debtor.setHouseNo("28");
@@ -95,11 +95,11 @@ public class SampleData {
     }
 
     public static Bill getExample4() {
-        Bill bill = new Bill();
+        var bill = new Bill();
         bill.getFormat().setLanguage(Language.IT);
         bill.getFormat().setSeparatorType(SeparatorType.SOLID_LINE);
         bill.setAccount("CH3709000000304442225");
-        Address creditor = new Address();
+        var creditor = new Address();
         creditor.setName("ABC AG");
         creditor.setStreet(null);
         creditor.setHouseNo(null);
@@ -117,10 +117,10 @@ public class SampleData {
 
     @SuppressWarnings("deprecation")
     public static Bill getExample5() {
-        Bill bill = new Bill();
+        var bill = new Bill();
         bill.getFormat().setLanguage(Language.RM);
         bill.setAccount("CH44 3199 9123 0008  89012");
-        Address creditor = new Address();
+        var creditor = new Address();
         creditor.setName("Herrn und Frau Ambikaipagan & Deepshikha Thirugnanasampanthamoorthy");
         creditor.setAddressLine1("c/o Pereira De Carvalho, Conrad-Ferdinand-Meyer-Strasse 317 Wohnung 7B");
         creditor.setAddressLine2("9527 Niederhelfenschwil bei Schönholzerswilen im Kanton St. Gallen");
@@ -128,7 +128,7 @@ public class SampleData {
         bill.setCreditor(creditor);
         bill.setAmount(BigDecimal.valueOf(98765432150L, 2));
         bill.setCurrency("CHF");
-        Address debtor = new Address();
+        var debtor = new Address();
         debtor.setName("Annegret Karin & Hansruedi Frischknecht-Bernhardsgrütter");
         debtor.setAddressLine1("1503 South New Hampshire Avenue, Lower East-side Bellvue");
         debtor.setAddressLine2("Poughkeepsie NY 12601-1233");
@@ -142,10 +142,10 @@ public class SampleData {
 
     @SuppressWarnings("deprecation")
     public static Bill getExample6() {
-        Bill bill = new Bill();
+        var bill = new Bill();
         bill.getFormat().setLanguage(Language.EN);
         bill.setAccount("CH44 3199 9123 0008  89012");
-        Address creditor = new Address();
+        var creditor = new Address();
         creditor.setName("Herrn und Frau Ambikaipagan & Deepshikha Thirugnanasampanthamoorthy");
         creditor.setAddressLine1("c/o Pereira De Carvalho, Conrad-Ferdinand-Meyer-Strasse 317 Wohnung 7B");
         creditor.setAddressLine2("9527 Niederhelfenschwil bei Schönholzerswilen im Kanton St. Gallen");
@@ -160,11 +160,11 @@ public class SampleData {
 
     @SuppressWarnings("deprecation")
     public static Bill getExample7() {
-        Bill bill = new Bill();
+        var bill = new Bill();
         bill.getFormat().setLanguage(Language.DE);
         bill.getFormat().setOutputSize(OutputSize.A4_PORTRAIT_SHEET);
         bill.setAccount("CH48 0900 0000 8575 7337 2");
-        Address creditor = new Address();
+        var creditor = new Address();
         creditor.setName("Omnia Trading AG");
         creditor.setAddressLine1("Allmendweg 30");
         creditor.setAddressLine2("4528 Zuchwil");
@@ -172,7 +172,7 @@ public class SampleData {
         bill.setCreditor(creditor);
         bill.setAmount(BigDecimal.valueOf(175605, 2));
         bill.setCurrency("CHF");
-        Address debtor = new Address();
+        var debtor = new Address();
         debtor.setName("Machina Futura AG");
         debtor.setAddressLine1("Alte Fabrik 3A");
         debtor.setAddressLine2("8400 Winterthur");
@@ -184,10 +184,10 @@ public class SampleData {
     }
 
     public static Bill getExample8() {
-        Bill bill = new Bill();
+        var bill = new Bill();
         bill.getFormat().setLanguage(Language.FR);
         bill.setAccount("CH14 8914 4587 8681 9314 7");
-        Address creditor = new Address();
+        var creditor = new Address();
         creditor.setName("Buğra Çavdarli");
         creditor.setStreet("Rue du Lièvre");
         creditor.setHouseNo("13");
@@ -197,7 +197,7 @@ public class SampleData {
         bill.setCreditor(creditor);
         bill.setAmount(BigDecimal.valueOf(17900, 2));
         bill.setCurrency("CHF");
-        Address debtor = new Address();
+        var debtor = new Address();
         debtor.setName("L'Œil de Bœuf");
         debtor.setStreet("Route d'Outre Vièze");
         debtor.setHouseNo("44");

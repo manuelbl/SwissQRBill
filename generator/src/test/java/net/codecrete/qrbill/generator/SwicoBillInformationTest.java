@@ -24,70 +24,70 @@ class SwicoBillInformationTest {
 
     @Test
     void setInvoiceNumber() {
-        SwicoBillInformation billInformation = new SwicoBillInformation();
+        var billInformation = new SwicoBillInformation();
         billInformation.setInvoiceNumber("ABC");
         assertEquals("ABC", billInformation.getInvoiceNumber());
     }
 
     @Test
     void setInvoiceDate() {
-        SwicoBillInformation billInformation = new SwicoBillInformation();
+        var billInformation = new SwicoBillInformation();
         billInformation.setInvoiceDate(LocalDate.of(2020, 6, 30));
         assertEquals(LocalDate.of(2020, 6, 30), billInformation.getInvoiceDate());
     }
 
     @Test
     void setCustomerReference() {
-        SwicoBillInformation billInformation = new SwicoBillInformation();
+        var billInformation = new SwicoBillInformation();
         billInformation.setCustomerReference("1234-ABC");
         assertEquals("1234-ABC", billInformation.getCustomerReference());
     }
 
     @Test
     void setVatNumber() {
-        SwicoBillInformation billInformation = new SwicoBillInformation();
+        var billInformation = new SwicoBillInformation();
         billInformation.setVatNumber("109030864");
         assertEquals("109030864", billInformation.getVatNumber());
     }
 
     @Test
     void setVatDate() {
-        SwicoBillInformation billInformation = new SwicoBillInformation();
+        var billInformation = new SwicoBillInformation();
         billInformation.setVatDate(LocalDate.of(2020, 3, 1));
         assertEquals(LocalDate.of(2020, 3, 1), billInformation.getVatDate());
     }
 
     @Test
     void setVatStartDate() {
-        SwicoBillInformation billInformation = new SwicoBillInformation();
+        var billInformation = new SwicoBillInformation();
         billInformation.setVatStartDate(LocalDate.of(2019, 3, 1));
         assertEquals(LocalDate.of(2019, 3, 1), billInformation.getVatStartDate());
     }
 
     @Test
     void setVatEndDate() {
-        SwicoBillInformation billInformation = new SwicoBillInformation();
+        var billInformation = new SwicoBillInformation();
         billInformation.setVatEndDate(LocalDate.of(2020, 2, 29));
         assertEquals(LocalDate.of(2020, 2, 29), billInformation.getVatEndDate());
     }
 
     @Test
     void setVatRate() {
-        SwicoBillInformation billInformation = new SwicoBillInformation();
+        var billInformation = new SwicoBillInformation();
         billInformation.setVatRate(BigDecimal.valueOf(7.7));
         assertEquals(7.7, billInformation.getVatRate().doubleValue());
     }
 
     @Test
     void defaultRateDetails() {
-        RateDetail detail = new RateDetail();
+        var detail = new RateDetail();
         assertNull(detail.getRate());
         assertNull(detail.getAmount());
     }
 
     @Test
     void rateDetailConstructor() {
-        RateDetail detail = new RateDetail(
+        var detail = new RateDetail(
                 BigDecimal.valueOf(7.7),
                 BigDecimal.valueOf(430)
         );
@@ -97,21 +97,21 @@ class SwicoBillInformationTest {
 
     @Test
     void setRateDetailRate() {
-        RateDetail detail = new RateDetail();
+        var detail = new RateDetail();
         detail.setRate(BigDecimal.valueOf(25, 1));
         assertEquals(2.5, detail.getRate().doubleValue());
     }
 
     @Test
     void setRateDetailAmount() {
-        RateDetail detail = new RateDetail();
+        var detail = new RateDetail();
         detail.setAmount(BigDecimal.valueOf(430, 0));
         assertEquals(430, detail.getAmount().doubleValue());
     }
 
     @Test
     void setVatRateDetails() {
-        SwicoBillInformation billInformation = new SwicoBillInformation();
+        var billInformation = new SwicoBillInformation();
         billInformation.setVatRateDetails(List.of(
                 new RateDetail(BigDecimal.valueOf(8, 0), BigDecimal.valueOf(1000, 0)),
                 new RateDetail(BigDecimal.valueOf(25, 1), BigDecimal.valueOf(400, 0))
@@ -123,7 +123,7 @@ class SwicoBillInformationTest {
 
     @Test
     void setVatImportTaxes() {
-        SwicoBillInformation billInformation = new SwicoBillInformation();
+        var billInformation = new SwicoBillInformation();
         billInformation.setVatImportTaxes(List.of(
                 new RateDetail(BigDecimal.valueOf(77, 1), BigDecimal.valueOf(4812, 2)),
                 new RateDetail(BigDecimal.valueOf(25, 1), BigDecimal.valueOf(1723, 2))
@@ -135,14 +135,14 @@ class SwicoBillInformationTest {
 
     @Test
     void defaultPaymentCondition() {
-        PaymentCondition condition = new PaymentCondition();
+        var condition = new PaymentCondition();
         assertNull(condition.getDiscount());
         assertEquals(0, condition.getDays());
     }
 
     @Test
     void paymentConditionConstructor() {
-        PaymentCondition condition = new PaymentCondition(
+        var condition = new PaymentCondition(
                 BigDecimal.valueOf(2.0),
                 10
         );
@@ -152,21 +152,21 @@ class SwicoBillInformationTest {
 
     @Test
     void setPaymentConditionDiscount() {
-        PaymentCondition condition = new PaymentCondition();
+        var condition = new PaymentCondition();
         condition.setDiscount(BigDecimal.valueOf(25, 1));
         assertEquals(2.5, condition.getDiscount().doubleValue());
     }
 
     @Test
     void setPaymentConditionDays() {
-        PaymentCondition condition = new PaymentCondition();
+        var condition = new PaymentCondition();
         condition.setDays(60);
         assertEquals(60, condition.getDays());
     }
 
     @Test
     void setPaymentConditions() {
-        SwicoBillInformation billInformation = new SwicoBillInformation();
+        var billInformation = new SwicoBillInformation();
         billInformation.setPaymentConditions(List.of(
                 new PaymentCondition(BigDecimal.valueOf(2.0), 10),
                 new PaymentCondition(BigDecimal.ZERO, 30)
@@ -178,7 +178,7 @@ class SwicoBillInformationTest {
 
     @Test
     void dueDate_isValid() {
-        SwicoBillInformation billInformation = new SwicoBillInformation();
+        var billInformation = new SwicoBillInformation();
         billInformation.setInvoiceDate(LocalDate.of(2020, 6, 30));
         billInformation.setPaymentConditions(List.of(
                 new PaymentCondition(BigDecimal.valueOf(2.0), 10),
@@ -189,7 +189,7 @@ class SwicoBillInformationTest {
 
     @Test
     void dueDate_isNull() {
-        SwicoBillInformation billInformation = new SwicoBillInformation();
+        var billInformation = new SwicoBillInformation();
         assertNull(billInformation.getDueDate());
 
         billInformation.setInvoiceDate(LocalDate.of(2020, 6, 30));
@@ -213,7 +213,7 @@ class SwicoBillInformationTest {
     @SuppressWarnings({"EqualsWithItself", "AssertBetweenInconvertibleTypes"})
     @Test
     void testEqualsTrivial() {
-        SwicoBillInformation info = new SwicoBillInformation();
+        var info = new SwicoBillInformation();
         assertEquals(info, info);
 
         assertNotEquals(null, info);
@@ -247,7 +247,7 @@ class SwicoBillInformationTest {
     }
 
     private SwicoBillInformation createBillInformation() {
-        SwicoBillInformation info = new SwicoBillInformation();
+        var info = new SwicoBillInformation();
         info.setInvoiceNumber("R0000700312");
         info.setInvoiceDate(LocalDate.of(2020, 7, 10));
         info.setCustomerReference("Q.30007.100002");

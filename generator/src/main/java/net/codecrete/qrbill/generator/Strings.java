@@ -71,7 +71,7 @@ class Strings {
         value = value.trim();
 
         int len = value.length();
-        boolean inWhitespace = false;
+        var inWhitespace = false;
         StringBuilder sb = null;
 
         for (int i = 0; i < len; i += 1) {

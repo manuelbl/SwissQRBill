@@ -77,7 +77,7 @@ public class SwicoS1Decoder {
         String[] parts = split(billInfoText.substring(5));
 
         // Process the pairs (tag, value) and assign them to bill information
-        SwicoBillInformation billInformation = new SwicoBillInformation();
+        var billInformation = new SwicoBillInformation();
         int len = parts.length;
         for (int i = 0; i < len - 1; i += 2) {
             int tag;
@@ -150,7 +150,7 @@ public class SwicoS1Decoder {
         // Split into tuples
         String[] tuples = value.split(";");
 
-        List<PaymentCondition> list = new ArrayList<>();
+        var list = new ArrayList<PaymentCondition>();
         for (String listEntry : tuples) {
             // Split into tuple (discount, days)
             String[] detail = listEntry.split(":");
@@ -171,7 +171,7 @@ public class SwicoS1Decoder {
         // Split into tuples
         String[] tuples = text.split(";");
 
-        List<RateDetail> list = new ArrayList<>();
+        var list = new ArrayList<RateDetail>();
         for (String vatEntry : tuples) {
             // Split into tuple (rate, amount)
             String[] vatDetails = vatEntry.split(":");
@@ -226,13 +226,13 @@ public class SwicoS1Decoder {
 
     private BigDecimal getDecimalValue(String decimalText) {
         if (numberFormat == null) {
-            DecimalFormat format = new DecimalFormat("0.###", new DecimalFormatSymbols(Locale.UK));
+            var format = new DecimalFormat("0.###", new DecimalFormatSymbols(Locale.UK));
             format.setParseBigDecimal(true);
             numberFormat = format;
         }
 
-        ParsePosition position = new ParsePosition(0);
-        BigDecimal decimal = (BigDecimal) numberFormat.parse(decimalText, position);
+        var position = new ParsePosition(0);
+        var decimal = (BigDecimal) numberFormat.parse(decimalText, position);
         return (position.getIndex() == decimalText.length()) ? decimal : null;
     }
 

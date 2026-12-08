@@ -34,10 +34,10 @@ class PdfCanvasIllegalStateTest {
 
     @Test
     void toByteArray_throwsException() throws IOException {
-        PDDocument document = new PDDocument();
+        var document = new PDDocument();
         Bill bill = SampleData.getExample1();
         bill.getFormat().setOutputSize(OutputSize.QR_BILL_EXTRA_SPACE);
-        try (PDFCanvas canvas = new PDFCanvas(document, PDFCanvas.NEW_PAGE_AT_END)) {
+        try (var canvas = new PDFCanvas(document, PDFCanvas.NEW_PAGE_AT_END)) {
             QRBill.draw(bill, canvas);
             assertThrows(IllegalStateException.class, canvas::toByteArray);
         }
@@ -45,10 +45,10 @@ class PdfCanvasIllegalStateTest {
 
     @Test
     void saveAs_throwsException() throws IOException {
-        PDDocument document = new PDDocument();
+        var document = new PDDocument();
         Bill bill = SampleData.getExample1();
         bill.getFormat().setOutputSize(OutputSize.QR_BILL_EXTRA_SPACE);
-        try (PDFCanvas canvas = new PDFCanvas(document, PDFCanvas.NEW_PAGE_AT_END)) {
+        try (var canvas = new PDFCanvas(document, PDFCanvas.NEW_PAGE_AT_END)) {
             QRBill.draw(bill, canvas);
             Path path = Paths.get("some.pdf");
             assertThrows(IllegalStateException.class, () -> canvas.saveAs(path));
@@ -57,15 +57,15 @@ class PdfCanvasIllegalStateTest {
 
     @Test
     void writeTo_throwsException() throws IOException {
-        PDDocument document = new PDDocument();
-        PDPage page = new PDPage(new PDRectangle(210 * MM_TO_PT, 297 * MM_TO_PT));
+        var document = new PDDocument();
+        var page = new PDPage(new PDRectangle(210 * MM_TO_PT, 297 * MM_TO_PT));
         document.addPage(page);
-        try (PDPageContentStream stream = new PDPageContentStream(document, page, PDPageContentStream.AppendMode.OVERWRITE, true)) {
+        try (var stream = new PDPageContentStream(document, page, PDPageContentStream.AppendMode.OVERWRITE, true)) {
             Bill bill = SampleData.getExample1();
             bill.getFormat().setOutputSize(OutputSize.QR_BILL_EXTRA_SPACE);
-            try (PDFCanvas canvas = new PDFCanvas(stream)) {
+            try (var canvas = new PDFCanvas(stream)) {
                 QRBill.draw(bill, canvas);
-                ByteArrayOutputStream os = new ByteArrayOutputStream();
+                var os = new ByteArrayOutputStream();
                 assertThrows(IllegalStateException.class, () -> canvas.writeTo(os));
             }
         }

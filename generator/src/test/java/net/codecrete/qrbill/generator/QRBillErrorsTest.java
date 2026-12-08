@@ -27,7 +27,7 @@ class QRBillErrorsTest {
     @Test
     void throwsRuntimeException() {
         Bill bill = SampleData.getExample1();
-        FailingCanvas canvas = new FailingCanvas();
+        var canvas = new FailingCanvas();
         bill.getFormat().setOutputSize(OutputSize.QR_BILL_ONLY);
         assertThrows(QRBillGenerationException.class, () -> QRBill.draw(bill, canvas));
     }

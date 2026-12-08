@@ -47,7 +47,7 @@ class CreditorValidationTest extends BillDataValidationBase {
     @Test
     void emptyCreditor() {
         bill = SampleData.getExample1();
-        Address emptyAddress = new Address();
+        var emptyAddress = new Address();
         bill.setCreditor(emptyAddress);
         validate();
         assertMandatoryPersonMessages();
@@ -56,7 +56,7 @@ class CreditorValidationTest extends BillDataValidationBase {
     @Test
     void emptyCreditorWithSpaces() {
         bill = SampleData.getExample1();
-        Address emptyAddress = new Address();
+        var emptyAddress = new Address();
         emptyAddress.setName("  ");
         bill.setCreditor(emptyAddress);
         validate();

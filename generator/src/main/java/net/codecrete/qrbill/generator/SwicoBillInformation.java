@@ -386,7 +386,7 @@ public class SwicoBillInformation {
     public boolean equals(Object o) {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
-        SwicoBillInformation that = (SwicoBillInformation) o;
+        var that = (SwicoBillInformation) o;
         return Objects.equals(invoiceNumber, that.invoiceNumber) &&
                 Objects.equals(invoiceDate, that.invoiceDate) &&
                 Objects.equals(customerReference, that.customerReference) &&
@@ -493,7 +493,7 @@ public class SwicoBillInformation {
         public boolean equals(Object o) {
             if (this == o) return true;
             if (o == null || getClass() != o.getClass()) return false;
-            RateDetail that = (RateDetail) o;
+            var that = (RateDetail) o;
             return Objects.equals(rate, that.rate) &&
                     Objects.equals(amount, that.amount);
         }
@@ -583,7 +583,7 @@ public class SwicoBillInformation {
         public boolean equals(Object o) {
             if (this == o) return true;
             if (o == null || getClass() != o.getClass()) return false;
-            PaymentCondition that = (PaymentCondition) o;
+            var that = (PaymentCondition) o;
             return days == that.days &&
                     Objects.equals(discount, that.discount);
         }

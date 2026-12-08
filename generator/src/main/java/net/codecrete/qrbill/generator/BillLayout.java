@@ -450,7 +450,7 @@ class BillLayout {
         double scale = size / 476.0;
         double xOffset = 0.36 * size;
         double yOffset = -1.05 * size;
-        AffineTransform transform = new AffineTransform();
+        var transform = new AffineTransform();
         transform.translate(x, y);
         transform.rotate(angle);
         transform.translate(mirrored ? xOffset : -xOffset, yOffset);

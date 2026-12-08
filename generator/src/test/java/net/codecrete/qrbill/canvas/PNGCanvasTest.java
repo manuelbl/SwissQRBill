@@ -32,7 +32,7 @@ class PNGCanvasTest {
     @Test
     void pngBillQRBill() throws IOException {
         Bill bill = SampleData.getExample1();
-        PNGCanvas canvas = new PNGCanvas(QRBill.QR_BILL_WIDTH, QRBill.QR_BILL_HEIGHT, 300, "\"Liberation Sans\",Arial, Helvetica");
+        var canvas = new PNGCanvas(QRBill.QR_BILL_WIDTH, QRBill.QR_BILL_HEIGHT, 300, "\"Liberation Sans\",Arial, Helvetica");
         bill.getFormat().setOutputSize(OutputSize.QR_BILL_ONLY);
         QRBill.draw(bill, canvas);
         byte[] png = canvas.toByteArray();
@@ -42,7 +42,7 @@ class PNGCanvasTest {
     @Test
     void pngBillA4() throws IOException {
         Bill bill = SampleData.getExample3();
-        PNGCanvas canvas = new PNGCanvas(QRBill.A4_PORTRAIT_WIDTH, QRBill.A4_PORTRAIT_HEIGHT, 144, "Arial,\"Liberation Sans\",Helvetica");
+        var canvas = new PNGCanvas(QRBill.A4_PORTRAIT_WIDTH, QRBill.A4_PORTRAIT_HEIGHT, 144, "Arial,\"Liberation Sans\",Helvetica");
         bill.getFormat().setOutputSize(OutputSize.A4_PORTRAIT_SHEET);
         QRBill.draw(bill, canvas);
         byte[] png = canvas.toByteArray();
@@ -52,8 +52,8 @@ class PNGCanvasTest {
     @Test
     void pngWriteTo() throws IOException {
         Bill bill = SampleData.getExample5();
-        ByteArrayOutputStream os = new ByteArrayOutputStream();
-        try (PNGCanvas canvas =
+        var os = new ByteArrayOutputStream();
+        try (var canvas =
                      new PNGCanvas(QRBill.A4_PORTRAIT_WIDTH, QRBill.A4_PORTRAIT_HEIGHT, 144, "Helvetica, Arial, \"Liberation Sans\"")) {
             QRBill.draw(bill, canvas);
             canvas.writeTo(os);
@@ -68,7 +68,7 @@ class PNGCanvasTest {
     void pngSaveAs() throws IOException {
         Bill bill = SampleData.getExample6();
         Path path = Paths.get("test-qrbill.png");
-        try (PNGCanvas canvas =
+        try (var canvas =
                      new PNGCanvas(QRBill.A4_PORTRAIT_WIDTH, QRBill.A4_PORTRAIT_HEIGHT, 144, "Helvetica, Arial, \"Liberation Sans\"")) {
             QRBill.draw(bill, canvas);
             canvas.saveAs(path);

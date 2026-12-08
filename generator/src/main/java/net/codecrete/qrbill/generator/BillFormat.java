@@ -325,7 +325,7 @@ public class BillFormat implements Serializable {
     public boolean equals(Object o) {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
-        BillFormat that = (BillFormat) o;
+        var that = (BillFormat) o;
         return outputSize == that.outputSize &&
                 language == that.language &&
                 separatorType == that.separatorType &&

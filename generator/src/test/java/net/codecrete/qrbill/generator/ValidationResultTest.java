@@ -19,7 +19,7 @@ class ValidationResultTest {
 
     @Test
     void defaultConstructor() {
-        ValidationResult result = new ValidationResult();
+        var result = new ValidationResult();
         assertTrue(result.isValid());
         assertFalse(result.hasMessages());
         assertFalse(result.hasWarnings());
@@ -30,7 +30,7 @@ class ValidationResultTest {
 
     @Test
     void singleWarning() {
-        ValidationResult result = new ValidationResult();
+        var result = new ValidationResult();
         result.addMessage(Type.WARNING, "tfd", "dkw");
         assertTrue(result.isValid());
         assertTrue(result.hasMessages());
@@ -48,7 +48,7 @@ class ValidationResultTest {
 
     @Test
     void singleError() {
-        ValidationResult result = new ValidationResult();
+        var result = new ValidationResult();
         result.addMessage(Type.ERROR, "kdef.def", "qrdv.dwek-eke");
         assertFalse(result.isValid());
         assertTrue(result.hasMessages());
@@ -66,7 +66,7 @@ class ValidationResultTest {
 
     @Test
     void multipleMessages() {
-        ValidationResult result = new ValidationResult();
+        var result = new ValidationResult();
         result.addMessage(Type.ERROR, "abd-fds", "asdf.asdfe.werk");
         result.addMessage(Type.WARNING, "ieow.se3", "iwer.asdfwerk.asdf");
         assertFalse(result.isValid());
@@ -91,7 +91,7 @@ class ValidationResultTest {
 
     @Test
     void messageWithMessageParameters() {
-        ValidationResult result = new ValidationResult();
+        var result = new ValidationResult();
         result.addMessage(Type.WARNING, "jkr", "wcw.dw", new String[] { ")(*$" });
         assertTrue(result.isValid());
         assertTrue(result.hasMessages());
@@ -109,7 +109,7 @@ class ValidationResultTest {
 
     @Test
     void setCleanedBill() {
-        ValidationResult result = new ValidationResult();
+        var result = new ValidationResult();
         result.setCleanedBill(SampleData.getExample2());
 
         assertEquals(SampleData.getExample2(), result.getCleanedBill());

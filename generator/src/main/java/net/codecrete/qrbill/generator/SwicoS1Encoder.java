@@ -46,7 +46,7 @@ class SwicoS1Encoder {
     }
 
     private String encodeIt(SwicoBillInformation billInfo) {
-        StringBuilder sb = new StringBuilder();
+        var sb = new StringBuilder();
 
         sb.append("//S1");
 
@@ -104,7 +104,7 @@ class SwicoS1Encoder {
     }
 
     private void appendRateDetailTupleList(StringBuilder sb, List<RateDetail> list) {
-        boolean isFirst = true;
+        var isFirst = true;
         for (RateDetail e : list) {
             if (!isFirst)
                 sb.append(";");
@@ -115,7 +115,7 @@ class SwicoS1Encoder {
     }
 
     private void appendConditionTupleList(StringBuilder sb, List<PaymentCondition> list) {
-        boolean isFirst = true;
+        var isFirst = true;
         for (PaymentCondition e : list) {
             if (!isFirst)
                 sb.append(";");

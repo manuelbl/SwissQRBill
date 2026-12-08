@@ -103,7 +103,7 @@ public class PDFCanvas extends AbstractCanvas implements ByteArrayResult {
         document = new PDDocument();
         document.getDocumentInformation().setTitle("Swiss QR Bill");
         configureFonts(document, fontSettings);
-        PDPage page = new PDPage(new PDRectangle((float) (width * MM_TO_PT), (float) (height * MM_TO_PT)));
+        var page = new PDPage(new PDRectangle((float) (width * MM_TO_PT), (float) (height * MM_TO_PT)));
         document.addPage(page);
         contentStream = new PDPageContentStream(document, page, PDPageContentStream.AppendMode.OVERWRITE, true);
         isContentStreamOwned = true;
@@ -360,7 +360,7 @@ public class PDFCanvas extends AbstractCanvas implements ByteArrayResult {
 
     private void preparePage(PDDocument doc, int pageNo) throws IOException {
         if (pageNo == NEW_PAGE_AT_END) {
-            PDPage page = new PDPage(new PDRectangle((float) (210 * MM_TO_PT), (float) (297 * MM_TO_PT)));
+            var page = new PDPage(new PDRectangle((float) (210 * MM_TO_PT), (float) (297 * MM_TO_PT)));
             doc.addPage(page);
             contentStream = new PDPageContentStream(doc, page, PDPageContentStream.AppendMode.OVERWRITE, true, true);
         } else {
@@ -400,7 +400,7 @@ public class PDFCanvas extends AbstractCanvas implements ByteArrayResult {
         lastLineWidth = 1;
 
         contentStream.saveGraphicsState();
-        Matrix matrix = new Matrix();
+        var matrix = new Matrix();
         matrix.translate((float) translateX, (float) translateY);
         if (rotate != 0) matrix.rotate(rotate);
         if (scaleX != 1 || scaleY != 1) matrix.scale((float) scaleX, (float) scaleY);
@@ -426,7 +426,7 @@ public class PDFCanvas extends AbstractCanvas implements ByteArrayResult {
         contentStream.setFont(regularFont, (float) fontSize);
         contentStream.beginText();
         contentStream.newLineAtOffset((float) x, (float) y);
-        boolean isFirstLine = true;
+        var isFirstLine = true;
         for (String line : lines) {
             if (isFirstLine) {
                 isFirstLine = false;
@@ -537,7 +537,7 @@ public class PDFCanvas extends AbstractCanvas implements ByteArrayResult {
             throw new IllegalStateException("toByteArray() may only be called if the PDF document has been opened/created by this instance. Use PDFBox methods instead to save the PDF document.");
 
         closeContentStream();
-        try (ByteArrayOutputStream os = new ByteArrayOutputStream()) {
+        try (var os = new ByteArrayOutputStream()) {
             document.save(os);
             return os.toByteArray();
         }
@@ -579,7 +579,7 @@ public class PDFCanvas extends AbstractCanvas implements ByteArrayResult {
 
         closeContentStream();
 
-        try (OutputStream os = Files.newOutputStream(path)) {
+        try (var os = Files.newOutputStream(path)) {
             document.save(os);
         }
     }

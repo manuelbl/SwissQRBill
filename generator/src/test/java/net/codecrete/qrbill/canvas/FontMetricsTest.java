@@ -122,7 +122,7 @@ class FontMetricsTest {
 
     @Test
     void fontFamilyWithQuotes_works() {
-        FontMetrics metrics = new FontMetrics("\"Liberation Sans\"");
+        var metrics = new FontMetrics("\"Liberation Sans\"");
         assertEquals(5.70089, metrics.getTextWidth("ďīŊ", 10, false), 0.0001);
     }
 

@@ -33,7 +33,7 @@ class Validator {
      * @return validation result
      */
     static ValidationResult validate(Bill bill) {
-        Validator validator = new Validator(bill);
+        var validator = new Validator(bill);
         return validator.validateBill();
     }
 
@@ -118,7 +118,7 @@ class Validator {
         boolean isQRBillIBAN = account != null && Payments.isQRIBAN(account);
 
         String reference = Strings.trimmed(billIn.getReference());
-        boolean hasReferenceError = false;
+        var hasReferenceError = false;
         if (reference != null) {
             reference = Strings.whiteSpaceRemoved(reference);
             boolean looksLikeQRRef = Payments.isNumeric(reference);
@@ -221,11 +221,11 @@ class Validator {
 
     private List<AlternativeScheme> createCleanSchemeList() {
         int len = billIn.getAlternativeSchemes().length;
-        List<AlternativeScheme> schemeList = new ArrayList<>(len);
+        var schemeList = new ArrayList<AlternativeScheme>(len);
 
         for (AlternativeScheme schemeIn : billIn.getAlternativeSchemes()) {
 
-            AlternativeScheme schemeOut = new AlternativeScheme();
+            var schemeOut = new AlternativeScheme();
             schemeOut.setInstruction(Strings.trimmed(schemeIn.getInstruction()));
             if (schemeOut.getInstruction() != null
                     && validateLength(schemeOut.getInstruction(), 100, ValidationConstants.FIELD_ALTERNATIVE_SCHEMES)) {
@@ -333,7 +333,7 @@ class Validator {
     private Address cleanedPerson(Address addressIn, String fieldRoot) {
         if (addressIn == null)
             return null;
-        Address addressOut = new Address();
+        var addressOut = new Address();
         addressOut.setName(cleanedValue(addressIn.getName(), fieldRoot, ValidationConstants.SUBFIELD_NAME));
         String value = cleanedValue(addressIn.getAddressLine1(), fieldRoot, ValidationConstants.SUBFIELD_ADDRESS_LINE_1);
         if (value != null)
@@ -408,7 +408,7 @@ class Validator {
     }
 
     private String cleanedValue(String value, String fieldRoot, String subfield) {
-        CleaningResult result = new CleaningResult();
+        var result = new CleaningResult();
         StringCleanup.cleanText(value, billOut.getCharacterSet(), true, result);
         if (result.replacedUnsupportedChars)
             validationResult.addMessage(Type.WARNING, fieldRoot + subfield, ValidationConstants.KEY_REPLACED_UNSUPPORTED_CHARACTERS);
@@ -416,7 +416,7 @@ class Validator {
     }
 
     private String cleanedValue(String value, String fieldName) {
-        CleaningResult result = new CleaningResult();
+        var result = new CleaningResult();
         StringCleanup.cleanText(value, billOut.getCharacterSet(), true, result);
         if (result.replacedUnsupportedChars)
             validationResult.addMessage(Type.WARNING, fieldName, ValidationConstants.KEY_REPLACED_UNSUPPORTED_CHARACTERS);

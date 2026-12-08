@@ -209,13 +209,13 @@ public class QRBill {
      * @param canvas             the canvas to draw to
      */
     public static void drawSeparators(SeparatorType separatorType, boolean withHorizontalLine, Canvas canvas) {
-        BillFormat format = new BillFormat();
+        var format = new BillFormat();
         format.setSeparatorType(separatorType);
         format.setOutputSize(withHorizontalLine ? OutputSize.QR_BILL_EXTRA_SPACE : OutputSize.QR_BILL_ONLY);
-        Bill bill = new Bill();
+        var bill = new Bill();
         bill.setFormat(format);
 
-        BillLayout layout = new BillLayout(bill, canvas);
+        var layout = new BillLayout(bill, canvas);
         try {
             layout.drawBorder();
         } catch (IOException e) {
@@ -230,18 +230,18 @@ public class QRBill {
             throw new QRBillValidationError(result);
 
         if (bill.getFormat().getOutputSize() == OutputSize.QR_CODE_ONLY) {
-            QRCode qrCode = new QRCode(cleanedBill);
+            var qrCode = new QRCode(cleanedBill);
             qrCode.draw(canvas, 0, 0);
 
         } else if (bill.getFormat().getOutputSize() == OutputSize.QR_CODE_WITH_QUIET_ZONE) {
-                QRCode qrCode = new QRCode(cleanedBill);
+                var qrCode = new QRCode(cleanedBill);
                 canvas.startPath();
                 canvas.addRectangle(0, 0, QR_CODE_WITH_QUIET_ZONE_WIDTH, QR_CODE_WITH_QUIET_ZONE_HEIGHT);
                 canvas.fillPath(0xffffff, false);
                 qrCode.draw(canvas, 5, 5);
 
         } else {
-            BillLayout layout = new BillLayout(cleanedBill, canvas);
+            var layout = new BillLayout(cleanedBill, canvas);
             layout.draw();
         }
     }

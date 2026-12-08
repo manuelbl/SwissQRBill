@@ -90,7 +90,7 @@ class StringCleanup {
     private static final Map<Integer, String> additionalReplacements = createAdditionalReplacements();
 
     private static Map<Integer, String> createAdditionalReplacements() {
-        Map<Integer, String> map = new HashMap<>();
+        var map = new HashMap<Integer, String>();
         for (int i = 0; i < ADDITIONAL_REPLACEMENT_PAIRS.length; i += 2) {
             map.put(ADDITIONAL_REPLACEMENT_PAIRS[i].codePointAt(0), ADDITIONAL_REPLACEMENT_PAIRS[i + 1]);
         }
@@ -119,7 +119,7 @@ class StringCleanup {
      * @return valid text for Swiss payments
      */
     static String cleanedText(String text, SPSCharacterSet characterSet) {
-        CleaningResult result = new CleaningResult();
+        var result = new CleaningResult();
         cleanText(text, characterSet, false, result);
         return result.cleanedString;
     }
@@ -149,7 +149,7 @@ class StringCleanup {
      * @return valid text for Swiss payments
      */
     static String cleanedAndTrimmedText(String text, SPSCharacterSet characterSet) {
-        CleaningResult result = new CleaningResult();
+        var result = new CleaningResult();
         cleanText(text, characterSet, true, result);
         return result.cleanedString;
     }
@@ -209,10 +209,10 @@ class StringCleanup {
     }
 
     private static String replaceCharacters(String text, SPSCharacterSet characterSet) {
-        StringBuilder sb = new StringBuilder();
+        var sb = new StringBuilder();
         int len = text.length();
         int offset = 0;
-        boolean inFallback = false;
+        var inFallback = false;
         while (offset < len) {
             final int codePoint = text.codePointAt(offset);
 
@@ -250,7 +250,7 @@ class StringCleanup {
             }
         }
 
-        String codePointString = new String(new int[] { codePoint }, 0, 1);
+        var codePointString = new String(new int[] { codePoint }, 0, 1);
 
         // check if canonical decomposition yields a valid string
         String canonical = decomposedString(codePointString, characterSet, Normalizer.Form.NFD);
@@ -281,7 +281,7 @@ class StringCleanup {
         // decompose string
         String decomposedString = Normalizer.normalize(codePointString, form);
 
-        boolean hasFractionSlash = false;
+        var hasFractionSlash = false;
 
         // check for valid characters
         int len = decomposedString.length();

@@ -56,7 +56,7 @@ class SwicoS1EncodingTest {
 
     @Test
     void encodeTextWithBackslash() {
-        SwicoBillInformation info = new SwicoBillInformation();
+        var info = new SwicoBillInformation();
         info.setInvoiceNumber("X.66711/8824");
         info.setInvoiceDate(LocalDate.of(2020, 7, 12));
         info.setCustomerReference("MW-2020\\04");
@@ -79,7 +79,7 @@ class SwicoS1EncodingTest {
 
     @Test
     void encodeInvoiceNoOnly() {
-        SwicoBillInformation info = new SwicoBillInformation();
+        var info = new SwicoBillInformation();
         info.setInvoiceNumber("X.66711-8831");
         String text = info.encodeAsText();
         assertEquals("//S1/10/X.66711-8831", text);
@@ -87,7 +87,7 @@ class SwicoS1EncodingTest {
 
     @Test
     void encodeEmptyList() {
-        SwicoBillInformation info = new SwicoBillInformation();
+        var info = new SwicoBillInformation();
         info.setInvoiceNumber("10201409");
         info.setInvoiceDate(LocalDate.of(2019, 5, 12));
         info.setCustomerReference("1400.000-53");
@@ -107,7 +107,7 @@ class SwicoS1EncodingTest {
 
     @Test
     void noValidData_returnsNull() {
-        SwicoBillInformation info = new SwicoBillInformation();
+        var info = new SwicoBillInformation();
         assertNull(info.encodeAsText());
 
         info.setVatStartDate(LocalDate.of(2020, 8, 12));

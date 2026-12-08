@@ -37,7 +37,7 @@ public class QRCodeText {
      * @return QR code text
      */
     public static String create(Bill bill) {
-        QRCodeText qrCodeText = new QRCodeText(bill);
+        var qrCodeText = new QRCodeText(bill);
         return qrCodeText.createText();
     }
 
@@ -106,8 +106,8 @@ public class QRCodeText {
     }
 
     private static DecimalFormat createAmountFormatter() {
-        DecimalFormat format = new DecimalFormat("0.00");
-        DecimalFormatSymbols symbols = new DecimalFormatSymbols(Locale.US);
+        var format = new DecimalFormat("0.00");
+        var symbols = new DecimalFormatSymbols(Locale.US);
         symbols.setDecimalSeparator('.');
         format.setDecimalFormatSymbols(symbols);
         format.setParseBigDecimal(true);
@@ -140,7 +140,7 @@ public class QRCodeText {
         String[] lines = splitLines(text);
         validateHeader(lines);
 
-        Bill bill = new Bill();
+        var bill = new Bill();
         bill.setVersion(Bill.Version.V2_0);
         bill.setSeparator(text.contains("\r\n") ? QrDataSeparator.CR_LF : QrDataSeparator.LF);
 
@@ -149,8 +149,8 @@ public class QRCodeText {
         bill.setCreditor(decodeAddress(lines, 4, false));
 
         if (!lines[18].isEmpty()) {
-            ParsePosition position = new ParsePosition(0);
-            BigDecimal amount = (BigDecimal) createAmountFormatter().parse(lines[18], position);
+            var position = new ParsePosition(0);
+            var amount = (BigDecimal) createAmountFormatter().parse(lines[18], position);
             if (position.getIndex() == lines[18].length())
                 bill.setAmount(amount);
             else
@@ -202,7 +202,7 @@ public class QRCodeText {
         if (numSchemes > 0) {
             alternativeSchemes = new AlternativeScheme[numSchemes];
             for (int i = 0; i < numSchemes; i++) {
-                AlternativeScheme scheme = new AlternativeScheme();
+                var scheme = new AlternativeScheme();
                 scheme.setInstruction(lines[32 + i]);
                 alternativeSchemes[i] = scheme;
             }
@@ -229,7 +229,7 @@ public class QRCodeText {
         if (isEmpty && isOptional)
             return null;
 
-        Address address = new Address();
+        var address = new Address();
         boolean isStructuredAddress = "S".equals(lines[startLine]);
         address.setName(lines[startLine + 1]);
         if (isStructuredAddress) {
@@ -254,7 +254,7 @@ public class QRCodeText {
     }
 
     private static void throwSingleValidationError(String field, String messageKey) {
-        ValidationResult result = new ValidationResult();
+        var result = new ValidationResult();
         result.addMessage(ValidationMessage.Type.ERROR, field, messageKey);
         throw new QRBillValidationError(result);
     }
