@@ -17,6 +17,7 @@ import java.util.Locale;
 /**
  * Canvas for generating SVG files.
  */
+@SuppressWarnings("java:S1192")
 public class SVGCanvas extends AbstractCanvas implements ByteArrayResult {
 
     private final ByteArrayOutputStream buffer;
@@ -25,6 +26,9 @@ public class SVGCanvas extends AbstractCanvas implements ByteArrayResult {
     private boolean isFirstMoveInPath;
     private double lastPositionX;
     private double lastPositionY;
+    // start of the current subpath, where closing it moves the current point to
+    private double subpathStartX;
+    private double subpathStartY;
     private StringBuilder path;
     private int approxPathLength;
     private final DecimalFormat numberFormat = new DecimalFormat("#.###", new DecimalFormatSymbols(Locale.UK));
@@ -106,6 +110,8 @@ public class SVGCanvas extends AbstractCanvas implements ByteArrayResult {
         }
         lastPositionX = x;
         lastPositionY = y;
+        subpathStartX = x;
+        subpathStartY = y;
         approxPathLength += 16;
     }
 
@@ -113,13 +119,22 @@ public class SVGCanvas extends AbstractCanvas implements ByteArrayResult {
     public void lineTo(double x, double y) throws IOException {
         y = -y;
         addPathNewlines(16);
-        path.append("l");
-        path.append(formatCoordinate(x - lastPositionX));
-        path.append(",");
-        path.append(formatCoordinate(y - lastPositionY));
+        int startLength = path.length();
+        if (y == lastPositionY) {
+            path.append("h");
+            path.append(formatCoordinate(x - lastPositionX));
+        } else if (x == lastPositionX) {
+            path.append("v");
+            path.append(formatCoordinate(y - lastPositionY));
+        } else {
+            path.append("l");
+            path.append(formatCoordinate(x - lastPositionX));
+            path.append(",");
+            path.append(formatCoordinate(y - lastPositionY));
+        }
         lastPositionX = x;
         lastPositionY = y;
-        approxPathLength += 16;
+        approxPathLength += path.length() - startLength;
     }
 
     @Override
@@ -163,6 +178,8 @@ public class SVGCanvas extends AbstractCanvas implements ByteArrayResult {
     public void closeSubpath() throws IOException {
         addPathNewlines(1);
         path.append("z");
+        lastPositionX = subpathStartX;
+        lastPositionY = subpathStartY;
         approxPathLength += 1;
     }
 
