@@ -239,7 +239,7 @@ public class SwicoS1Decoder {
     /**
      * Splits the text at slash characters.
      * <p>
-     * Additonally, the escaping with back slahes is undone.
+     * Additionally, the escaping with backslashes is undone.
      * </p>
      *
      * @param text the text to split

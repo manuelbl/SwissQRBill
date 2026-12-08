@@ -36,7 +36,7 @@ class BillTextFormatterTest {
     }
 
     @Test
-    void creditorAdddress_isCorrect() {
+    void creditorAddress_isCorrect() {
         assertEquals(
                 "Robert Schneider AG\nRue du Lac 1268/2/22\n2501 Biel",
                 textFormatter.getCreditorAddress());

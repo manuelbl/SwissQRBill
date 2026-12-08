@@ -85,7 +85,7 @@ class PaymentsCharacterSetTest {
     @ParameterizedTest
     @MethodSource("provideExtendedLatinChars")
     void allChars_haveGoodReplacement(char ch, String unicodeName) {
-        // unicode code name is displayed if test fails
+        // Unicode code name is displayed if test fails
 
         String cleaned = Payments.cleanedText(String.valueOf(ch), LATIN_1_SUBSET);
         assertNotEquals(".", cleaned);

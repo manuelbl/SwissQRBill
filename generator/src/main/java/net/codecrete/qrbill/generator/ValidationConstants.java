@@ -187,7 +187,7 @@ public class ValidationConstants {
      */
     public static final String FIELD_CREDITOR_HOUSE_NO = "creditor.houseNo";
     /**
-     * Field name of the creditor's postal codde
+     * Field name of the creditor's postal code
      */
     public static final String FIELD_CREDITOR_POSTAL_CODE = "creditor.postalCode";
     /**

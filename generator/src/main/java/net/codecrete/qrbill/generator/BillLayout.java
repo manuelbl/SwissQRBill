@@ -12,7 +12,7 @@ import java.awt.geom.AffineTransform;
 import java.io.IOException;
 
 /**
- * Layouting and drawing of QR bill payment slip
+ * Layout and draw QR bill payment slip
  */
 class BillLayout {
 

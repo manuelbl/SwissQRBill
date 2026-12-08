@@ -24,7 +24,7 @@ import java.util.Iterator;
 /**
  * Canvas for generating PNG files.
  * <p>
- * PNGs are not an optimal file format for QR bills. Vector formats such a SVG
+ * PNGs are not an optimal file format for QR bills. Vector formats such as SVG
  * or PDF are of better quality and use far less processing power to generate.
  * </p>
  */
@@ -157,7 +157,7 @@ public class PNGCanvas extends Graphics2DCanvas implements ByteArrayResult {
     private static final String PNG_STANDARD_METADATA_FORMAT = "javax_imageio_1.0";
 
     /**
-     * Add meta data to specify the resolution
+     * Add metadata to specify the resolution
      */
     private static void addDpiMetadata(IIOMetadata metadata, int dpi) throws IIOInvalidTreeException {
 

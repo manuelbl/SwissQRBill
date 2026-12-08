@@ -95,7 +95,7 @@ public class QRBill {
      *
      * @see OutputSize#PAYMENT_PART_ONLY
      */
-    public static final double PAYMENT_PART_WDITH = 148;
+    public static final double PAYMENT_PART_WIDTH = 148;
 
     /**
      * The height of the payment part, in mm
@@ -164,7 +164,7 @@ public class QRBill {
      * Typically, the position (0, 0) is the bottom left corner of the canvas.
      * </p>
      * <p>
-     * This methods ignores the formatting properties {@code bill.getFormat().getFontFamily()}
+     * This method ignores the formatting properties {@code bill.getFormat().getFontFamily()}
      * and {@code bill.getFormat().getGraphicsFormat()}.
      * They can be set when the canvas instance passed to this method is created.
      * </p>
@@ -308,7 +308,7 @@ public class QRBill {
                 drawingHeight = QR_BILL_WITH_HORI_LINE_HEIGHT;
             }
             case PAYMENT_PART_ONLY -> {
-                drawingWidth = PAYMENT_PART_WDITH;
+                drawingWidth = PAYMENT_PART_WIDTH;
                 drawingHeight = PAYMENT_PART_HEIGHT;
             }
             case QR_CODE_ONLY -> {

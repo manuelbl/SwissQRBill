@@ -27,8 +27,8 @@ public class Payments {
      * </p>
      * <p>
      * Some valid letters can be represented either with a single Unicode code point or with two code points,
-     * e.g. the letter A with umlaut can be represented either with the single code point U+00C4 (latin capital
-     * letter A with diaeresis) or with the two code points U+0041 U+0308 (latin capital letter A,
+     * e.g. the letter A with umlaut can be represented either with the single code point U+00C4 (Latin capital
+     * letter A with diaeresis) or with the two code points U+0041 U+0308 (Latin capital letter A,
      * combining diaeresis). This will be recognized and converted to the valid single code point form.
      * </p>
      * <p>
@@ -55,8 +55,8 @@ public class Payments {
      * </p>
      * <p>
      * Some valid letters can be represented either with a single Unicode code point or with two code points,
-     * e.g. the letter A with umlaut can be represented either with the single code point U+00C4 (latin capital
-     * letter A with diaeresis) or with the two code points U+0041 U+0308 (latin capital letter A,
+     * e.g. the letter A with umlaut can be represented either with the single code point U+00C4 (Latin capital
+     * letter A with diaeresis) or with the two code points U+0041 U+0308 (Latin capital letter A,
      * combining diaeresis). This will be recognized and converted to the valid single code point form.
      * </p>
      * <p>
@@ -221,7 +221,7 @@ public class Payments {
      * Calculate the reference's modulo 97 checksum according to ISO11649 and IBAN
      * standard.
      * <p>
-     * The string may only contains digits, letters ('A' to 'Z' and 'a' to 'z', no
+     * The string may only contain digits, letters ('A' to 'Z' and 'a' to 'z', no
      * accents). It must not contain white space.
      * </p>
      *
