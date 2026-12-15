@@ -21,6 +21,7 @@ import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import java.util.function.BiFunction;
 
 /**
  * Decodes structured bill information according to Swico S1 syntax.
@@ -74,11 +75,11 @@ public class SwicoS1Decoder {
             return null;
 
         // Split text at slashes
-        String[] parts = split(billInfoText.substring(5));
+        var parts = split(billInfoText.substring(5));
 
         // Process the pairs (tag, value) and assign them to bill information
         var billInformation = new SwicoBillInformation();
-        int len = parts.length;
+        var len = parts.length;
         for (int i = 0; i < len - 1; i += 2) {
             int tag;
             try {
@@ -112,21 +113,18 @@ public class SwicoS1Decoder {
     }
 
     private static void setVatDates(SwicoBillInformation billInformation, String value) {
-        if (value.length() != 6 && value.length() != 12)
-            return;
-
         if (value.length() == 6) {
             // Single VAT date
-            LocalDate date = getDateValue(value);
+            var date = getDateValue(value);
             if (date != null) {
                 billInformation.setVatDate(date);
                 billInformation.setVatStartDate(null);
                 billInformation.setVatEndDate(null);
             }
-        } else {
+        } else if (value.length() == 12) {
             // VAT date range
-            LocalDate startDate = getDateValue(value.substring(0, 6));
-            LocalDate endDate = getDateValue(value.substring(6, 12));
+            var startDate = getDateValue(value.substring(0, 6));
+            var endDate = getDateValue(value.substring(6, 12));
             if (startDate != null && endDate != null) {
                 billInformation.setVatStartDate(startDate);
                 billInformation.setVatEndDate(endDate);
@@ -147,41 +145,47 @@ public class SwicoS1Decoder {
     }
 
     private void setPaymentConditions(SwicoBillInformation billInformation, String value) {
-        // Split into tuples
-        String[] tuples = value.split(";");
+        // tuples of (discount, days)
+        var paymentConditions = parseTupleList(value, (discountText, daysText) -> {
+            var discount = getDecimalValue(discountText);
+            var days = getIntValue(daysText);
+            return discount != null && days != null ? new PaymentCondition(discount, days) : null;
+        });
 
-        var list = new ArrayList<PaymentCondition>();
-        for (String listEntry : tuples) {
-            // Split into tuple (discount, days)
-            String[] detail = listEntry.split(":");
-            if (detail.length != 2)
-                continue;
-
-            BigDecimal discount = getDecimalValue(detail[0]);
-            Integer days = getIntValue(detail[1]);
-            if (discount != null && days != null)
-                list.add(new PaymentCondition(discount, days));
-        }
-
-        if (!list.isEmpty())
-            billInformation.setPaymentConditions(list);
+        if (paymentConditions != null)
+            billInformation.setPaymentConditions(paymentConditions);
     }
 
     private List<RateDetail> parseDetailList(String text) {
-        // Split into tuples
-        String[] tuples = text.split(";");
+        // tuples of (rate, amount)
+        return parseTupleList(text, (rateText, amountText) -> {
+            var rate = getDecimalValue(rateText);
+            var amount = getDecimalValue(amountText);
+            return rate != null && amount != null ? new RateDetail(rate, amount) : null;
+        });
+    }
 
-        var list = new ArrayList<RateDetail>();
-        for (String vatEntry : tuples) {
-            // Split into tuple (rate, amount)
-            String[] vatDetails = vatEntry.split(":");
-            if (vatDetails.length != 2)
+    /**
+     * Parses a list of tuples of the form "a:b;c:d".
+     * <p>
+     * Invalid tuples (wrong number of elements or rejected by the parser) are skipped.
+     * </p>
+     *
+     * @param text        the text to parse
+     * @param tupleParser function creating an element from the two tuple values, or returning {@code null} if invalid
+     * @param <T>         element type
+     * @return list of elements, or {@code null} if it would be empty
+     */
+    private static <T> List<T> parseTupleList(String text, BiFunction<String, String, T> tupleParser) {
+        var list = new ArrayList<T>();
+        for (String tuple : text.split(";")) {
+            var values = tuple.split(":");
+            if (values.length != 2)
                 continue;
 
-            BigDecimal vatRate = getDecimalValue(vatDetails[0]);
-            BigDecimal vatAmount = getDecimalValue(vatDetails[1]);
-            if (vatRate != null && vatAmount != null)
-                list.add(new RateDetail(vatRate, vatAmount));
+            T element = tupleParser.apply(values[0], values[1]);
+            if (element != null)
+                list.add(element);
         }
         return list.isEmpty() ? null : list;
     }
@@ -194,26 +198,23 @@ public class SwicoS1Decoder {
             = DateTimeFormatter.ofPattern("yyMMddHHmm", Locale.UK);
 
     private static LocalDate getDateValue(String dateText) {
-        if (dateText.length() == 6) { // Consistent with specification
-            try {
-                return LocalDate.parse(dateText, SWICO_DATE_FORMAT_SPECIFICATION);
-            } catch (DateTimeParseException e) {
-                // fall through to default
-            }
-        } else if (dateText.length() == 12) { // Not consistent with specifications but seen in production (year, month, day, hour, minute, second)
-            try {
-                return LocalDate.parse(dateText, SWICO_DATE_FORMAT_WILDERNESS_1);
-            } catch (DateTimeParseException e) {
-                // fall through to default
-            }
-        } else if (dateText.length() == 10) {  // Not consistent with specifications but seen in production (year, month, day, hour, minute)
-            try {
-                return LocalDate.parse(dateText, SWICO_DATE_FORMAT_WILDERNESS_2);
-            } catch (DateTimeParseException e) {
-                // fall through to default
-            }
+        var formatter = switch (dateText.length()) {
+            // consistent with specification
+            case 6 -> SWICO_DATE_FORMAT_SPECIFICATION;
+            // not consistent with specifications but seen in production (year, month, day, hour, minute, second)
+            case 12 -> SWICO_DATE_FORMAT_WILDERNESS_1;
+            // not consistent with specifications but seen in production (year, month, day, hour, minute)
+            case 10 -> SWICO_DATE_FORMAT_WILDERNESS_2;
+            default -> null;
+        };
+        if (formatter == null)
+            return null;
+
+        try {
+            return LocalDate.parse(dateText, formatter);
+        } catch (DateTimeParseException e) {
+            return null;
         }
-        return null;
     }
 
     private static Integer getIntValue(String intText) {
@@ -251,10 +252,10 @@ public class SwicoS1Decoder {
         text = text.replace("\\\\", "☁").replace("\\/", "★");
 
         // Split
-        String[] parts = text.split("/");
+        var parts = text.split("/");
 
         // Fix placeholders
-        for (int i = 0; i < parts.length; i++) {
+        for (var i = 0; i < parts.length; i++) {
             parts[i] = parts[i].replace('★', '/').replace('☁', '\\');
         }
 

@@ -6,7 +6,7 @@
 //
 package net.codecrete.qrbill.generator;
 
-import java.util.function.Predicate;
+import java.util.function.IntPredicate;
 
 /**
  * Swiss Payment Standard character set.
@@ -44,9 +44,9 @@ public enum SPSCharacterSet {
      */
     FULL_UNICODE(SPSCharacterSet::isInUnicode);
 
-    private final Predicate<Integer> containsCharacter;
+    private final IntPredicate containsCharacter;
 
-    SPSCharacterSet(Predicate<Integer> containsCharacter) {
+    SPSCharacterSet(IntPredicate containsCharacter) {
         this.containsCharacter = containsCharacter;
     }
 
@@ -56,7 +56,7 @@ public enum SPSCharacterSet {
      * @return {@code true} if the character is in this character set, {@code false} otherwise
      */
     public boolean contains(char ch) {
-        return containsCharacter.test((int)ch);
+        return containsCharacter.test(ch);
     }
 
     /**

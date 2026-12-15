@@ -9,6 +9,8 @@ package net.codecrete.qrbill.generator;
 
 import java.util.Locale;
 
+import static net.codecrete.qrbill.generator.Strings.whiteSpaceRemoved;
+
 /**
  * Field validations related to Swiss Payment standards
  */
@@ -16,59 +18,6 @@ public class Payments {
 
     private Payments() {
         // Do not create instances
-    }
-
-    /**
-     * Returns a cleaned text valid according to the specified character set.
-     * <p>
-     * Unsupported characters are replaced with supported characters, either with the same character without accent
-     * (e.g. A instead of Ă), with characters of similar meaning (e.g. TM instead of ™, ij instead of ĳ),
-     * with a space (for unsupported whitespace characters) or with a dot.
-     * </p>
-     * <p>
-     * Some valid letters can be represented either with a single Unicode code point or with two code points,
-     * e.g. the letter A with umlaut can be represented either with the single code point U+00C4 (Latin capital
-     * letter A with diaeresis) or with the two code points U+0041 U+0308 (Latin capital letter A,
-     * combining diaeresis). This will be recognized and converted to the valid single code point form.
-     * </p>
-     * <p>
-     * If {@code text} is {@code null} or the resulting string would be empty, {@code null} is returned.
-     * </p>
-     *
-     * @param text string to clean
-     * @param characterSet character set specifying valid characters
-     * @return valid text for Swiss payments
-     */
-    static String cleanedText(String text, SPSCharacterSet characterSet) {
-        return StringCleanup.cleanedText(text, characterSet);
-    }
-
-    /**
-     * Returns a cleaned and trimmed text valid according to the specified character set.
-     * <p>
-     * Unsupported characters are replaced with supported characters, either with the same character without accent
-     * (e.g. A instead of Ă), with characters of similar meaning (e.g. TM instead of ™, ij instead of ĳ),
-     * with a space (for unsupported whitespace characters) or with a dot.
-     * </p>
-     * <p>
-     * Leading and trailing whitespace is removed. Multiple consecutive spaces are replaced with a single whitespace.
-     * </p>
-     * <p>
-     * Some valid letters can be represented either with a single Unicode code point or with two code points,
-     * e.g. the letter A with umlaut can be represented either with the single code point U+00C4 (Latin capital
-     * letter A with diaeresis) or with the two code points U+0041 U+0308 (Latin capital letter A,
-     * combining diaeresis). This will be recognized and converted to the valid single code point form.
-     * </p>
-     * <p>
-     * If {@code text} is {@code null} or the resulting string would be empty, {@code null} is returned.
-     * </p>
-     *
-     * @param text string to clean
-     * @param characterSet character set specifying valid characters
-     * @return valid text for Swiss payments
-     */
-    static String cleanedAndTrimmedText(String text, SPSCharacterSet characterSet) {
-        return StringCleanup.cleanedAndTrimmedText(text, characterSet);
     }
 
     /**
@@ -97,9 +46,9 @@ public class Payments {
      */
     public static boolean isValidIBAN(String iban) {
 
-        iban = Strings.whiteSpaceRemoved(iban);
+        iban = whiteSpaceRemoved(iban);
 
-        int len = iban.length();
+        var len = iban.length();
         if (len < 5)
             return false;
 
@@ -114,7 +63,7 @@ public class Payments {
         if (!Character.isDigit(iban.charAt(2)) || !Character.isDigit(iban.charAt(3)))
             return false;
 
-        String checkDigits = iban.substring(2, 4);
+        var checkDigits = iban.substring(2, 4);
         if ("00".equals(checkDigits) || "01".equals(checkDigits) || "99".equals(checkDigits))
             return false;
 
@@ -133,7 +82,7 @@ public class Payments {
      * @return {@code true} for valid QR-IBANs, {@code false} otherwise
      */
     public static boolean isQRIBAN(String iban) {
-        iban = Strings.whiteSpaceRemoved(iban).toUpperCase(Locale.US);
+        iban = whiteSpaceRemoved(iban).toUpperCase(Locale.US);
         return isValidIBAN(iban)
                 && (iban.startsWith("CH") || iban.startsWith("LI"))
                 && iban.charAt(4) == '3'
@@ -152,7 +101,7 @@ public class Payments {
      */
     public static String formatIBAN(String iban) {
         var sb = new StringBuilder(25);
-        int len = iban.length();
+        var len = iban.length();
 
         for (int pos = 0; pos < len; pos += 4) {
             int endPos = pos + 4;
@@ -178,7 +127,7 @@ public class Payments {
      */
     public static boolean isValidISO11649Reference(String reference) {
 
-        reference = Strings.whiteSpaceRemoved(reference);
+        reference = whiteSpaceRemoved(reference);
 
         if (reference.length() < 5 || reference.length() > 25)
             return false;
@@ -208,8 +157,8 @@ public class Payments {
      *                                  characters
      */
     public static String createISO11649Reference(String rawReference) {
-        final String whiteSpaceRemoved = Strings.whiteSpaceRemoved(rawReference);
-        final int modulo = Payments.calculateMod97("RF00" + whiteSpaceRemoved);
+        final var whiteSpaceRemoved = whiteSpaceRemoved(rawReference);
+        final var modulo = Payments.calculateMod97("RF00" + whiteSpaceRemoved);
         return String.format("RF%02d", 98 - modulo) + whiteSpaceRemoved;
     }
 
@@ -231,12 +180,12 @@ public class Payments {
      *                                  character
      */
     private static int calculateMod97(String reference) {
-        int len = reference.length();
+        var len = reference.length();
         if (len < 5)
             throw new IllegalArgumentException("Insufficient characters for checksum calculation");
 
-        String rearranged = reference.substring(4) + reference.substring(0, 4);
-        int sum = 0;
+        var rearranged = reference.substring(4) + reference.substring(0, 4);
+        var sum = 0;
         for (int i = 0; i < len; i++) {
             char ch = rearranged.charAt(i);
             if (ch >= '0' && ch <= '9') {
@@ -274,7 +223,7 @@ public class Payments {
      */
     public static boolean isValidQRReference(String reference) {
 
-        reference = Strings.whiteSpaceRemoved(reference);
+        reference = whiteSpaceRemoved(reference);
 
         if (!isNumeric(reference))
             return false;
@@ -302,19 +251,19 @@ public class Payments {
      *                                  characters
      */
     public static String createQRReference(String rawReference) {
-        final String rawRef = Strings.whiteSpaceRemoved(rawReference);
+        final var rawRef = whiteSpaceRemoved(rawReference);
         if (!isNumeric(rawRef))
             throw new IllegalArgumentException("Invalid character in reference (digits allowed only)");
         if (rawRef.length() > 26)
             throw new IllegalArgumentException("Reference number is too long");
         int mod10 = calculateMod10(rawRef);
-        return "00000000000000000000000000".substring(0, 26 - rawRef.length()) + rawRef + (char) ('0' + mod10);
+        return "0".repeat(26 - rawRef.length()) + rawRef + (char) ('0' + mod10);
 
     }
 
     private static int calculateMod10(String reference) {
-        int len = reference.length();
-        int carry = 0;
+        var len = reference.length();
+        var carry = 0;
         for (int i = 0; i < len; i++) {
             int digit = reference.charAt(i) - '0';
             carry = MOD_10[(carry + digit) % 10];
@@ -333,11 +282,11 @@ public class Payments {
      * @return formatted reference number
      */
     public static String formatQRReferenceNumber(String refNo) {
-        int len = refNo.length();
+        var len = refNo.length();
         var sb = new StringBuilder();
-        int t = 0;
+        var t = 0;
         while (t < len) {
-            int n = t + (len - t - 1) % 5 + 1;
+            var n = t + (len - t - 1) % 5 + 1;
             if (t != 0)
                 sb.append(" ");
             sb.append(refNo, t, n);
@@ -348,9 +297,9 @@ public class Payments {
     }
 
     static boolean isNumeric(String value) {
-        int len = value.length();
+        var len = value.length();
         for (int i = 0; i < len; i++) {
-            char ch = value.charAt(i);
+            var ch = value.charAt(i);
             if (ch < '0' || ch > '9')
                 return false;
         }
@@ -359,9 +308,9 @@ public class Payments {
 
     @SuppressWarnings({"java:S135", "BooleanMethodIsAlwaysInverted"})
     static boolean isAlphaNumeric(String value) {
-        int len = value.length();
+        var len = value.length();
         for (int i = 0; i < len; i++) {
-            char ch = value.charAt(i);
+            var ch = value.charAt(i);
             if (ch >= '0' && ch <= '9')
                 continue;
             if (ch >= 'A' && ch <= 'Z')
@@ -375,9 +324,9 @@ public class Payments {
 
     @SuppressWarnings("java:S135")
     static boolean isAlpha(String value) {
-        int len = value.length();
+        var len = value.length();
         for (int i = 0; i < len; i++) {
-            char ch = value.charAt(i);
+            var ch = value.charAt(i);
             if (ch >= 'A' && ch <= 'Z')
                 continue;
             if (ch >= 'a' && ch <= 'z')

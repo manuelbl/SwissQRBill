@@ -16,6 +16,8 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
 
+import static net.codecrete.qrbill.generator.Strings.*;
+
 /**
  * Internal class for validating and cleaning QR bill data.
  */
@@ -64,7 +66,7 @@ class Validator {
     }
 
     private void validateCurrency() {
-        String currency = Strings.trimmed(billIn.getCurrency());
+        var currency = trimmed(billIn.getCurrency());
         if (validateMandatory(currency, ValidationConstants.FIELD_CURRENCY)) {
             currency = currency.toUpperCase(Locale.US);
             if (!"CHF".equals(currency) && !"EUR".equals(currency)) {
@@ -92,9 +94,9 @@ class Validator {
     }
 
     private void validateAccountNumber() {
-        String account = Strings.trimmed(billIn.getAccount());
+        String account = trimmed(billIn.getAccount());
         if (validateMandatory(account, ValidationConstants.FIELD_ACCOUNT)) {
-            account = Strings.whiteSpaceRemoved(account).toUpperCase(Locale.US);
+            account = whiteSpaceRemoved(account).toUpperCase(Locale.US);
             if (validateIBAN(account)) {
                 if (!account.startsWith("CH") && !account.startsWith("LI")) {
                     validationResult.addMessage(Type.ERROR, ValidationConstants.FIELD_ACCOUNT, ValidationConstants.KEY_ACCOUNT_IBAN_NOT_FROM_CH_OR_LI);
@@ -117,10 +119,10 @@ class Validator {
         boolean isValidAccount = account != null;
         boolean isQRBillIBAN = account != null && Payments.isQRIBAN(account);
 
-        String reference = Strings.trimmed(billIn.getReference());
+        String reference = trimmed(billIn.getReference());
         var hasReferenceError = false;
         if (reference != null) {
-            reference = Strings.whiteSpaceRemoved(reference);
+            reference = whiteSpaceRemoved(reference);
             boolean looksLikeQRRef = Payments.isNumeric(reference);
             if (looksLikeQRRef)
                 validateQRReference(reference);
@@ -143,7 +145,7 @@ class Validator {
 
     private void validateQRReference(String cleanedReference) {
         if (cleanedReference.length() < 27)
-            cleanedReference = "00000000000000000000000000".substring(0, 27 - cleanedReference.length()) + cleanedReference;
+            cleanedReference = "0".repeat(27 - cleanedReference.length()) + cleanedReference;
         if (!Payments.isValidQRReference(cleanedReference)) {
             validationResult.addMessage(Type.ERROR, ValidationConstants.FIELD_REFERENCE, ValidationConstants.KEY_REF_INVALID);
         } else {
@@ -165,8 +167,8 @@ class Validator {
 
     private void validateAdditionalInformation() {
 
-        String billInformation = Strings.trimmed(billIn.getBillInformation());
-        String unstructuredMessage = Strings.trimmed(billIn.getUnstructuredMessage());
+        String billInformation = trimmed(billIn.getBillInformation());
+        String unstructuredMessage = trimmed(billIn.getUnstructuredMessage());
 
         if (billInformation != null && (!billInformation.startsWith("//") || billInformation.length() < 4)) {
             validationResult.addMessage(Type.ERROR, ValidationConstants.FIELD_BILL_INFORMATION, ValidationConstants.KEY_BILL_INFO_INVALID);
@@ -226,7 +228,7 @@ class Validator {
         for (AlternativeScheme schemeIn : billIn.getAlternativeSchemes()) {
 
             var schemeOut = new AlternativeScheme();
-            schemeOut.setInstruction(Strings.trimmed(schemeIn.getInstruction()));
+            schemeOut.setInstruction(trimmed(schemeIn.getInstruction()));
             if (schemeOut.getInstruction() != null
                     && validateLength(schemeOut.getInstruction(), 100, ValidationConstants.FIELD_ALTERNATIVE_SCHEMES)) {
                 schemeList.add(schemeOut);
@@ -353,7 +355,7 @@ class Validator {
         value = cleanedValue(addressIn.getTown(), fieldRoot, ValidationConstants.SUBFIELD_TOWN);
         if (value != null)
             addressOut.setTown(value);
-        addressOut.setCountryCode(Strings.trimmed(addressIn.getCountryCode()));
+        addressOut.setCountryCode(trimmed(addressIn.getCountryCode()));
 
         if (addressOut.getName() == null && addressOut.getCountryCode() == null
                 && addressOut.getType() == Address.Type.UNDETERMINED)
@@ -363,7 +365,7 @@ class Validator {
     }
 
     private boolean validateMandatory(String value, String field) {
-        if (Strings.isNullOrEmpty(value)) {
+        if (isNullOrEmpty(value)) {
             validationResult.addMessage(Type.ERROR, field, ValidationConstants.KEY_FIELD_VALUE_MISSING);
             return false;
         }
@@ -372,8 +374,7 @@ class Validator {
     }
 
     private void validateMandatory(String value, String fieldRoot, String subfield) {
-        if (Strings.isNullOrEmpty(value))
-            validationResult.addMessage(Type.ERROR, fieldRoot + subfield, ValidationConstants.KEY_FIELD_VALUE_MISSING);
+        validateMandatory(value, fieldRoot + subfield);
     }
 
     private boolean validateLength(String value, int maxLength, String field) {
@@ -386,7 +387,6 @@ class Validator {
         }
     }
 
-    @SuppressWarnings("SameParameterValue")
     private String clippedValue(String value, int maxLength, String field) {
         if (value != null && value.length() > maxLength) {
             validationResult.addMessage(Type.WARNING, field, ValidationConstants.KEY_FIELD_VALUE_CLIPPED,
@@ -398,21 +398,11 @@ class Validator {
     }
 
     private String clippedValue(String value, int maxLength, String fieldRoot, String subfield) {
-        if (value != null && value.length() > maxLength) {
-            validationResult.addMessage(Type.WARNING, fieldRoot + subfield, ValidationConstants.KEY_FIELD_VALUE_CLIPPED,
-                    new String[] { Integer.toString(maxLength) });
-            return value.substring(0, maxLength);
-        }
-
-        return value;
+        return clippedValue(value, maxLength, fieldRoot + subfield);
     }
 
     private String cleanedValue(String value, String fieldRoot, String subfield) {
-        var result = new CleaningResult();
-        StringCleanup.cleanText(value, billOut.getCharacterSet(), true, result);
-        if (result.replacedUnsupportedChars)
-            validationResult.addMessage(Type.WARNING, fieldRoot + subfield, ValidationConstants.KEY_REPLACED_UNSUPPORTED_CHARACTERS);
-        return result.cleanedString;
+        return cleanedValue(value, fieldRoot + subfield);
     }
 
     private String cleanedValue(String value, String fieldName) {

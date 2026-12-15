@@ -224,21 +224,20 @@ public class QRBill {
     }
 
     private static void validateAndGenerate(Bill bill, Canvas canvas) throws IOException {
-        ValidationResult result = Validator.validate(bill);
-        Bill cleanedBill = result.getCleanedBill();
-        if (result.hasErrors())
-            throw new QRBillValidationError(result);
+        var cleanedBill = validatedBill(bill);
+        var outputSize = cleanedBill.getFormat().getOutputSize();
 
-        if (bill.getFormat().getOutputSize() == OutputSize.QR_CODE_ONLY) {
+        if (outputSize == OutputSize.QR_CODE_ONLY) {
             var qrCode = new QRCode(cleanedBill);
             qrCode.draw(canvas, 0, 0);
 
-        } else if (bill.getFormat().getOutputSize() == OutputSize.QR_CODE_WITH_QUIET_ZONE) {
-                var qrCode = new QRCode(cleanedBill);
-                canvas.startPath();
-                canvas.addRectangle(0, 0, QR_CODE_WITH_QUIET_ZONE_WIDTH, QR_CODE_WITH_QUIET_ZONE_HEIGHT);
-                canvas.fillPath(0xffffff, false);
-                qrCode.draw(canvas, 5, 5);
+        } else if (outputSize == OutputSize.QR_CODE_WITH_QUIET_ZONE) {
+            var qrCode = new QRCode(cleanedBill);
+            canvas.startPath();
+            canvas.addRectangle(0, 0, QR_CODE_WITH_QUIET_ZONE_WIDTH, QR_CODE_WITH_QUIET_ZONE_HEIGHT);
+            canvas.fillPath(0xffffff, false);
+            var quietZone = (QR_CODE_WITH_QUIET_ZONE_WIDTH - QR_CODE_WIDTH) / 2;
+            qrCode.draw(canvas, quietZone, quietZone);
 
         } else {
             var layout = new BillLayout(cleanedBill, canvas);
@@ -264,12 +263,21 @@ public class QRBill {
      * @throws QRBillValidationError thrown if the bill data does not validate
      */
     public static String encodeQrCodeText(Bill bill) {
-        ValidationResult result = Validator.validate(bill);
-        Bill cleanedBill = result.getCleanedBill();
+        return QRCodeText.create(validatedBill(bill));
+    }
+
+    /**
+     * Validates the bill and returns the cleaned bill data.
+     *
+     * @param bill the bill data
+     * @return the cleaned bill data
+     * @throws QRBillValidationError thrown if the bill data does not validate
+     */
+    private static Bill validatedBill(Bill bill) {
+        var result = Validator.validate(bill);
         if (result.hasErrors())
             throw new QRBillValidationError(result);
-
-        return QRCodeText.create(cleanedBill);
+        return result.getCleanedBill();
     }
 
     /**
@@ -295,7 +303,7 @@ public class QRBill {
     private static Canvas createCanvas(Bill bill) throws IOException {
         double drawingWidth;
         double drawingHeight;
-        BillFormat format = bill.getFormat();
+        var format = bill.getFormat();
 
         // define page size
         switch (format.getOutputSize()) {

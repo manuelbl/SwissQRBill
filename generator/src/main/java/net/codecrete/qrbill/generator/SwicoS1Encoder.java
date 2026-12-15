@@ -17,6 +17,7 @@ import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.Locale;
+import java.util.StringJoiner;
 
 /**
  * Encodes structured bill information according to Swico S1 syntax.
@@ -104,25 +105,17 @@ class SwicoS1Encoder {
     }
 
     private void appendRateDetailTupleList(StringBuilder sb, List<RateDetail> list) {
-        var isFirst = true;
-        for (RateDetail e : list) {
-            if (!isFirst)
-                sb.append(";");
-            else
-                isFirst = false;
-            sb.append(s1Number(e.getRate())).append(":").append(s1Number(e.getAmount()));
-        }
+        var joiner = new StringJoiner(";");
+        for (RateDetail e : list)
+            joiner.add(s1Number(e.getRate()) + ":" + s1Number(e.getAmount()));
+        sb.append(joiner);
     }
 
     private void appendConditionTupleList(StringBuilder sb, List<PaymentCondition> list) {
-        var isFirst = true;
-        for (PaymentCondition e : list) {
-            if (!isFirst)
-                sb.append(";");
-            else
-                isFirst = false;
-            sb.append(s1Number(e.getDiscount())).append(":").append(e.getDays());
-        }
+        var joiner = new StringJoiner(";");
+        for (PaymentCondition e : list)
+            joiner.add(s1Number(e.getDiscount()) + ":" + e.getDays());
+        sb.append(joiner);
     }
 
     private static final DateTimeFormatter DATE_FORMAT = DateTimeFormatter.ofPattern("yyMMdd", Locale.UK);

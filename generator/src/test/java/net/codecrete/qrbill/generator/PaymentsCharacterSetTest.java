@@ -39,14 +39,14 @@ class PaymentsCharacterSetTest {
     @ParameterizedTest
     @ValueSource(strings = { "abc", " a b c ", "àáâäçè" })
     void cleanText_isNotChanged(String text) {
-        assertEquals(text, Payments.cleanedText(text, EXTENDED_LATIN));
+        assertEquals(text, StringCleanup.cleanedText(text, EXTENDED_LATIN));
     }
 
     @Test
     void decomposedAccents_areComposed() {
         assertEquals(46, TEXT_WITHOUT_COMBINING_ACCENTS.length());
         assertEquals(59, TEXT_WITH_COMBINING_ACCENTS.length());
-        assertEquals(TEXT_WITHOUT_COMBINING_ACCENTS, Payments.cleanedText(TEXT_WITH_COMBINING_ACCENTS, EXTENDED_LATIN));
+        assertEquals(TEXT_WITHOUT_COMBINING_ACCENTS, StringCleanup.cleanedText(TEXT_WITH_COMBINING_ACCENTS, EXTENDED_LATIN));
     }
 
     @ParameterizedTest
@@ -54,18 +54,18 @@ class PaymentsCharacterSetTest {
             "Ⅶ|VII", "③|3", "xƉx|x.x", "x\uD83C\uDDE8\uD83C\uDDEDx|x.x", "Ǆ|DZ" })
     void invalidCharacters_areReplaced(String combinedText) {
         String[] textAndExpected = combinedText.split("\\|");
-        assertEquals(textAndExpected[1], Payments.cleanedAndTrimmedText(textAndExpected[0], EXTENDED_LATIN));
+        assertEquals(textAndExpected[1], StringCleanup.cleanedAndTrimmedText(textAndExpected[0], EXTENDED_LATIN));
     }
 
     @Test
     void cleanedNull_returnsNull() {
-        assertNull(Payments.cleanedAndTrimmedText(null, EXTENDED_LATIN));
+        assertNull(StringCleanup.cleanedAndTrimmedText(null, EXTENDED_LATIN));
     }
 
     @ParameterizedTest
     @ValueSource(strings = { "", "   "})
     void blankText_returnsNull(String text) {
-        assertNull(Payments.cleanedAndTrimmedText(text, EXTENDED_LATIN));
+        assertNull(StringCleanup.cleanedAndTrimmedText(text, EXTENDED_LATIN));
     }
 
     @ParameterizedTest
@@ -73,26 +73,27 @@ class PaymentsCharacterSetTest {
     @SuppressWarnings("java:S4144")
     void multipleSpaces_becomeSingleSpace(String combinedText) {
         String[] textAndExpected = combinedText.split("\\|");
-        assertEquals(textAndExpected[1], Payments.cleanedAndTrimmedText(textAndExpected[0], EXTENDED_LATIN));
+        assertEquals(textAndExpected[1], StringCleanup.cleanedAndTrimmedText(textAndExpected[0], EXTENDED_LATIN));
     }
 
     @ParameterizedTest
     @ValueSource(strings = { " a ", " a  b", " "})
     void spaces_areNotTrimmed(String text) {
-        assertEquals(text, Payments.cleanedText(text, EXTENDED_LATIN));
+        assertEquals(text, StringCleanup.cleanedText(text, EXTENDED_LATIN));
     }
 
+    @SuppressWarnings("unused")
     @ParameterizedTest
     @MethodSource("provideExtendedLatinChars")
     void allChars_haveGoodReplacement(char ch, String unicodeName) {
         // Unicode code name is displayed if test fails
 
-        String cleaned = Payments.cleanedText(String.valueOf(ch), LATIN_1_SUBSET);
+        var cleaned = StringCleanup.cleanedText(String.valueOf(ch), LATIN_1_SUBSET);
         assertNotEquals(".", cleaned);
         assertTrue(Payments.isValidText(cleaned, LATIN_1_SUBSET));
 
 
-        cleaned = Payments.cleanedText(String.valueOf(ch), EXTENDED_LATIN);
+        cleaned = StringCleanup.cleanedText(String.valueOf(ch), EXTENDED_LATIN);
         assertNotEquals(".", cleaned);
         assertTrue(Payments.isValidText(cleaned, EXTENDED_LATIN));
     }

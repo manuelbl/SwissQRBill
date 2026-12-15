@@ -19,12 +19,12 @@ class BillLayout {
     private static final double PT_TO_MM = 25.4 / 72;
     private static final double MM_TO_PT = 72 / 25.4;
     private static final int FONT_SIZE_TITLE = 11; // pt
-    private static final double SLIP_WIDTH = 210; // mm
-    private static final double SLIP_HEIGHT = 105; // mm
+    private static final double SLIP_WIDTH = QRBill.QR_BILL_WIDTH; // mm
+    private static final double SLIP_HEIGHT = QRBill.QR_BILL_HEIGHT; // mm
     private static final double MARGIN = 5; // mm
     private static final double RECEIPT_WIDTH = 62; // mm
     private static final double RECEIPT_TEXT_WIDTH = 52; // mm
-    private static final double PAYMENT_PART_WIDTH = 148; // mm
+    private static final double PAYMENT_PART_WIDTH = QRBill.PAYMENT_PART_WIDTH; // mm
     private static final double PP_AMOUNT_SECTION_WIDTH = 46; // mm
     private static final double PP_INFO_SECTION_WIDTH = 87; // mm
     private static final double AMOUNT_SECTION_TOP = 37; // mm (from bottom)
@@ -88,10 +88,9 @@ class BillLayout {
         labelFontSize = PP_LABEL_PREF_FONT_SIZE;
         textFontSize = PP_TEXT_PREF_FONT_SIZE;
 
-        boolean isTooTight;
         while (true) {
             breakLines(PP_INFO_SECTION_WIDTH - additionalRightMargin);
-            isTooTight = computePaymentPartSpacing();
+            var isTooTight = computePaymentPartSpacing();
             if (!isTooTight || textFontSize == PP_TEXT_MIN_FONT_SIZE)
                 break;
             labelFontSize--;
@@ -109,18 +108,14 @@ class BillLayout {
 
         labelFontSize = RC_LABEL_PREF_FONT_SIZE;
         textFontSize = RC_TEXT_PREF_FONT_SIZE;
-        double receiptTextWidthAdapted = RECEIPT_TEXT_WIDTH - additionalLeftMargin;
-        breakLines(receiptTextWidthAdapted);
-        isTooTight = computeReceiptSpacing();
-        if (isTooTight) {
-            prepareReducedReceiptText(false);
+        var receiptTextWidthAdapted = RECEIPT_TEXT_WIDTH - additionalLeftMargin;
+        // if too tight, reduce payable by (step 1), then payable to as well (step 2)
+        for (int reduction = 0; ; reduction++) {
             breakLines(receiptTextWidthAdapted);
-            isTooTight = computeReceiptSpacing();
-        }
-        if (isTooTight) {
-            prepareReducedReceiptText(true);
-            breakLines(receiptTextWidthAdapted);
-            computeReceiptSpacing();
+            var isTooTight = computeReceiptSpacing();
+            if (!isTooTight || reduction == 2)
+                break;
+            prepareReducedReceiptText(reduction == 1);
         }
         drawReceipt();
 
@@ -159,8 +154,8 @@ class BillLayout {
         graphics.setTransformation(paymentPartHoriOffset + MARGIN, 0, 0, 1, 1);
 
         // currency
-        double y = AMOUNT_SECTION_TOP - labelAscender;
-        String label = getText(MultilingualText.KEY_CURRENCY);
+        var y = AMOUNT_SECTION_TOP - labelAscender;
+        var label = getText(MultilingualText.KEY_CURRENCY);
         graphics.putText(label, 0, y, labelFontSize, true);
 
         y -= (textFontSize + 3) * PT_TO_MM;
@@ -217,14 +212,14 @@ class BillLayout {
             return;
 
         graphics.setTransformation(paymentPartHoriOffset + MARGIN, 0, 0, 1, 1);
-        double y = FURTHER_INFORMATION_SECTION_TOP - graphics.getAscender(FONT_SIZE);
-        double maxWidth = PAYMENT_PART_WIDTH - 2 * MARGIN - additionalRightMargin;
+        var y = FURTHER_INFORMATION_SECTION_TOP - graphics.getAscender(FONT_SIZE);
+        var maxWidth = PAYMENT_PART_WIDTH - 2 * MARGIN - additionalRightMargin;
 
         for (AlternativeScheme scheme : bill.getAlternativeSchemes()) {
-            double boldTextWidth = graphics.getTextWidth(scheme.getName(), FONT_SIZE, true);
+            var boldTextWidth = graphics.getTextWidth(scheme.getName(), FONT_SIZE, true);
             graphics.putText(scheme.getName(), 0, y, FONT_SIZE, true);
 
-            String normalText = truncateText(scheme.getInstructionWithoutName(), maxWidth - boldTextWidth, FONT_SIZE);
+            var normalText = truncateText(scheme.getInstructionWithoutName(), maxWidth - boldTextWidth, FONT_SIZE);
             graphics.putText(normalText, boldTextWidth, y, FONT_SIZE, false);
             y -= LINE_SPACING * PT_TO_MM;
         }
@@ -277,8 +272,8 @@ class BillLayout {
         final double AMOUNT_BOX_HEIGHT_RC = 10; // mm
 
         // currency
-        double y = AMOUNT_SECTION_TOP - labelAscender;
-        String label = getText(MultilingualText.KEY_CURRENCY);
+        var y = AMOUNT_SECTION_TOP - labelAscender;
+        var label = getText(MultilingualText.KEY_CURRENCY);
         graphics.putText(label, 0, y, labelFontSize, true);
 
         y -= (textFontSize + 3) * PT_TO_MM;
@@ -303,9 +298,9 @@ class BillLayout {
 
         final double ACCEPTANCE_POINT_SECTION_TOP = 23; // mm (from bottom)
 
-        String label = getText(MultilingualText.KEY_ACCEPTANCE_POINT);
-        double y = ACCEPTANCE_POINT_SECTION_TOP - labelAscender;
-        double w = graphics.getTextWidth(label, labelFontSize, true);
+        var label = getText(MultilingualText.KEY_ACCEPTANCE_POINT);
+        var y = ACCEPTANCE_POINT_SECTION_TOP - labelAscender;
+        var w = graphics.getTextWidth(label, labelFontSize, true);
         graphics.putText(label, RECEIPT_TEXT_WIDTH - additionalLeftMargin - w, y, labelFontSize, true);
     }
 
@@ -314,9 +309,9 @@ class BillLayout {
         final double PP_INFO_SECTION_MAX_HEIGHT = 85; // mm
 
         // numExtraLines: the number of lines between text blocks
-        int numTextLines = 0;
-        int numExtraLines = 0;
-        double fixedHeight = 0;
+        var numTextLines = 0;
+        var numExtraLines = 0;
+        var fixedHeight = 0.0;
 
         numTextLines += 1 + accountPayableToLines.length;
         if (reference != null) {
@@ -347,9 +342,9 @@ class BillLayout {
         final double RECEIPT_MAX_HEIGHT = 56; // mm
 
         // numExtraLines: the number of lines between text blocks
-        int numTextLines = 0;
-        int numExtraLines = 0;
-        double fixedHeight = 0;
+        var numTextLines = 0;
+        var numExtraLines = 0;
+        var fixedHeight = 0.0;
 
         numTextLines += 1 + accountPayableToLines.length;
         if (reference != null) {
@@ -382,13 +377,13 @@ class BillLayout {
     }
 
     void drawBorder() throws IOException {
-        SeparatorType separatorType = bill.getFormat().getSeparatorType();
-        OutputSize outputSize = bill.getFormat().getOutputSize();
+        var separatorType = bill.getFormat().getSeparatorType();
+        var outputSize = bill.getFormat().getOutputSize();
 
         if (separatorType == SeparatorType.NONE)
             return;
 
-        boolean hasScissors = separatorType == SeparatorType.SOLID_LINE_WITH_SCISSORS
+        var hasScissors = separatorType == SeparatorType.SOLID_LINE_WITH_SCISSORS
                 || separatorType == SeparatorType.DASHED_LINE_WITH_SCISSORS
                 || separatorType == SeparatorType.DOTTED_LINE_WITH_SCISSORS;
 
@@ -447,14 +442,13 @@ class BillLayout {
 
     @SuppressWarnings("SameParameterValue")
     private void drawScissorsBlade(double x, double y, double size, double angle, boolean mirrored) throws IOException {
-        double scale = size / 476.0;
-        double xOffset = 0.36 * size;
-        double yOffset = -1.05 * size;
+        var scale = size / 476.0;
+        var xOffset = 0.36 * size;
+        var yOffset = -1.05 * size;
         var transform = new AffineTransform();
         transform.translate(x, y);
         transform.rotate(angle);
         transform.translate(mirrored ? xOffset : -xOffset, yOffset);
-        transform.scale(mirrored ? -scale : scale, scale);
         graphics.setTransformation(transform.getTranslateX(), transform.getTranslateY(), angle, mirrored ? -scale : scale, scale);
 
         graphics.startPath();
@@ -498,7 +492,7 @@ class BillLayout {
     // yPos is taken as the baseline for the text.
     private void drawLabelAndTextLines(String labelKey, String[] textLines) throws IOException {
         drawLabel(labelKey);
-        double leading = lineSpacing - graphics.getLineHeight(textFontSize);
+        var leading = lineSpacing - graphics.getLineHeight(textFontSize);
         graphics.putTextLines(textLines, 0, yPos, textFontSize, leading);
         yPos -= textLines.length * lineSpacing + extraSpacing;
     }
@@ -532,8 +526,8 @@ class BillLayout {
     private static final double CORNER_STROKE_WIDTH = 0.75;
 
     private void drawCorners(double x, double y, double width, double height) throws IOException {
-        final double lwh = CORNER_STROKE_WIDTH * 0.5 / 72 * 25.4;
-        final double s = 3;
+        final var lwh = CORNER_STROKE_WIDTH * 0.5 * PT_TO_MM;
+        final var s = 3.0;
 
         graphics.startPath();
 
@@ -556,15 +550,14 @@ class BillLayout {
         graphics.strokePath(CORNER_STROKE_WIDTH, 0, Canvas.LineStyle.SOLID, false);
     }
 
+    // Truncates the text at a word boundary and appends an ellipsis if it is wider than maxWidth (in mm).
     @SuppressWarnings("SameParameterValue")
     private String truncateText(String text, double maxWidth, int fontSize) {
-
-        final double ELLIPSIS_WIDTH = 0.3528; // mm * font size
-
         if (graphics.getTextWidth(text, fontSize, false) < maxWidth)
             return text;
 
-        String[] lines = graphics.splitLines(text, maxWidth - fontSize * ELLIPSIS_WIDTH, fontSize);
+        var ellipsisWidth = graphics.getTextWidth("…", fontSize, false);
+        var lines = graphics.splitLines(text, (maxWidth - ellipsisWidth) * MM_TO_PT, fontSize);
         return lines[0] + "…";
     }
 

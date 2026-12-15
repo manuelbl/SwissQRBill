@@ -25,7 +25,7 @@ import java.util.List;
  */
 class QRCode {
 
-    static final double SIZE = 46; // mm
+    static final double SIZE = QRBill.QR_CODE_WIDTH; // mm
 
     private final String embeddedText;
 

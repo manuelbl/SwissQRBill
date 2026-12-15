@@ -13,6 +13,8 @@ import java.math.RoundingMode;
 import java.util.Arrays;
 import java.util.Objects;
 
+import static net.codecrete.qrbill.generator.Strings.trimmed;
+
 /**
  * QR bill data
  */
@@ -243,17 +245,13 @@ public class Bill implements Serializable {
      * Updates the reference type by deriving it from the payment reference.
      */
     public void updateReferenceType() {
-        String ref = Strings.trimmed(reference);
-        if (ref != null) {
-            if (ref.startsWith("RF"))
-                referenceType = REFERENCE_TYPE_CRED_REF;
-            else if (!ref.isEmpty())
-                referenceType = REFERENCE_TYPE_QR_REF;
-            else
-                referenceType = REFERENCE_TYPE_NO_REF;
-        } else {
+        var ref = trimmed(reference);
+        if (ref == null)
             referenceType = REFERENCE_TYPE_NO_REF;
-        }
+        else if (ref.startsWith("RF"))
+            referenceType = REFERENCE_TYPE_CRED_REF;
+        else
+            referenceType = REFERENCE_TYPE_QR_REF;
     }
 
     /**

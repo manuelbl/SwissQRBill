@@ -66,7 +66,7 @@ public class ValidationResult implements Serializable {
     public boolean hasWarnings() {
         if (validationMessages == null)
             return false;
-        for (ValidationMessage message : validationMessages)
+        for (var message : validationMessages)
             if (message.getType() == Type.WARNING)
                 return true;
         return false;
@@ -80,7 +80,7 @@ public class ValidationResult implements Serializable {
     public boolean hasErrors() {
         if (validationMessages == null)
             return false;
-        for (ValidationMessage message : validationMessages)
+        for (var message : validationMessages)
             if (message.getType() == Type.ERROR)
                 return true;
         return false;
@@ -103,10 +103,7 @@ public class ValidationResult implements Serializable {
      * @param messageKey the language-neutral message key
      */
     public void addMessage(Type type, String field, String messageKey) {
-        var message = new ValidationMessage(type, field, messageKey);
-        if (validationMessages == null)
-            validationMessages = new ArrayList<>();
-        validationMessages.add(message);
+        addMessage(type, field, messageKey, null);
     }
 
     /**
@@ -158,7 +155,7 @@ public class ValidationResult implements Serializable {
             if (message.getType() != Type.ERROR)
                 continue;
 
-            String desc = ERROR_MESSAGES.getOrDefault(message.getMessageKey(), "Unknown error");
+            var desc = ERROR_MESSAGES.getOrDefault(message.getMessageKey(), "Unknown error");
             if (message.getMessageKey().equals(ValidationConstants.KEY_FIELD_VALUE_MISSING)
                     || message.getMessageKey().equals(ValidationConstants.KEY_REPLACED_UNSUPPORTED_CHARACTERS))
                 desc = String.format(desc, message.getField());
