@@ -80,7 +80,7 @@ public class QRCodeText {
         return textBuilder.toString();
     }
 
-    @SuppressWarnings("deprecation")
+    @SuppressWarnings("removal")
     private void appendPerson(Address address) {
         if (address != null) {
             appendDataField(address.getType() == Address.Type.STRUCTURED ? "S" : "K"); // AdrTp
@@ -211,7 +211,7 @@ public class QRCodeText {
      * @param isOptional indicates if address is optional
      * @return decoded address or {@code null} if address is optional and empty
      */
-    @SuppressWarnings("deprecation")
+    @SuppressWarnings("removal")
     private static Address decodeAddress(String[] lines, int startLine, boolean isOptional) {
 
         boolean isEmpty = lines[startLine].isEmpty() && lines[startLine + 1].isEmpty()
@@ -232,10 +232,8 @@ public class QRCodeText {
             address.setAddressLine1(lines[startLine + 2]);
             address.setAddressLine2(lines[startLine + 3]);
         }
-        if (!lines[startLine + 4].isEmpty())
-            address.setPostalCode(lines[startLine + 4]);
-        if (!lines[startLine + 5].isEmpty())
-            address.setTown(lines[startLine + 5]);
+        Address.setIfPresent(address::setPostalCode, lines[startLine + 4]);
+        Address.setIfPresent(address::setTown, lines[startLine + 5]);
         address.setCountryCode(lines[startLine + 6]);
         return address;
     }

@@ -24,14 +24,12 @@ class BillLayout {
     private static final double MARGIN = 5; // mm
     private static final double RECEIPT_WIDTH = 62; // mm
     private static final double RECEIPT_TEXT_WIDTH = 52; // mm
-    private static final double PAYMENT_PART_WIDTH = QRBill.PAYMENT_PART_WIDTH; // mm
     private static final double PP_AMOUNT_SECTION_WIDTH = 46; // mm
     private static final double PP_INFO_SECTION_WIDTH = 87; // mm
     private static final double AMOUNT_SECTION_TOP = 37; // mm (from bottom)
     private static final double BOX_TOP_PADDING = 2 * PT_TO_MM; // mm
     private static final double DEBTOR_BOX_WIDTH_PP = 65; // mm
     private static final double DEBTOR_BOX_HEIGHT_PP = 25; // mm
-    private static final double DEBTOR_BOX_WIDTH_RC = 52; // mm
     private static final double DEBTOR_BOX_HEIGHT_RC = 20; // mm
 
 
@@ -41,8 +39,12 @@ class BillLayout {
 
     private final BillTextFormatter formatter;
 
-    private final double additionalLeftMargin;
-    private final double additionalRightMargin;
+    // left margin of the receipt (in mm), between 5 mm and 12 mm
+    private final double receiptLeftMargin;
+    // available text width (in mm) of the receipt and the payment part's information section,
+    // reduced by the part of the left and right margins exceeding the standard 5 mm
+    private final double receiptTextWidth;
+    private final double ppInfoSectionWidth;
 
     private String accountPayableTo;
     private String reference;
@@ -70,8 +72,10 @@ class BillLayout {
         this.qrCode = new QRCode(bill);
         this.graphics = graphics;
         this.formatter = new BillTextFormatter(bill, true);
-        this.additionalLeftMargin = Math.min(Math.max(bill.getFormat().getMarginLeft(), 5.0), 12.0) - MARGIN;
-        this.additionalRightMargin = Math.min(Math.max(bill.getFormat().getMarginRight(), 5.0), 12.0) - MARGIN;
+        this.receiptLeftMargin = Math.min(Math.max(bill.getFormat().getMarginLeft(), MARGIN), 12.0);
+        double ppRightMargin = Math.min(Math.max(bill.getFormat().getMarginRight(), MARGIN), 12.0);
+        this.receiptTextWidth = RECEIPT_TEXT_WIDTH - (receiptLeftMargin - MARGIN);
+        this.ppInfoSectionWidth = PP_INFO_SECTION_WIDTH - (ppRightMargin - MARGIN);
         this.paymentPartHoriOffset = bill.getFormat().getOutputSize() == OutputSize.PAYMENT_PART_ONLY ? 0 : RECEIPT_WIDTH;
     }
 
@@ -89,7 +93,7 @@ class BillLayout {
         textFontSize = PP_TEXT_PREF_FONT_SIZE;
 
         while (true) {
-            breakLines(PP_INFO_SECTION_WIDTH - additionalRightMargin);
+            breakLines(ppInfoSectionWidth);
             var isTooTight = computePaymentPartSpacing();
             if (!isTooTight || textFontSize == PP_TEXT_MIN_FONT_SIZE)
                 break;
@@ -108,10 +112,9 @@ class BillLayout {
 
         labelFontSize = RC_LABEL_PREF_FONT_SIZE;
         textFontSize = RC_TEXT_PREF_FONT_SIZE;
-        var receiptTextWidthAdapted = RECEIPT_TEXT_WIDTH - additionalLeftMargin;
         // if too tight, reduce payable by (step 1), then payable to as well (step 2)
         for (int reduction = 0; ; reduction++) {
-            breakLines(receiptTextWidthAdapted);
+            breakLines(receiptTextWidth);
             var isTooTight = computeReceiptSpacing();
             if (!isTooTight || reduction == 2)
                 break;
@@ -152,54 +155,19 @@ class BillLayout {
         final double AMOUNT_BOX_HEIGHT_PP = 15; // mm
 
         graphics.setTransformation(paymentPartHoriOffset + MARGIN, 0, 0, 1, 1);
+        var y = drawCurrencyAndAmount(CURRENCY_WIDTH_PP);
 
-        // currency
-        var y = AMOUNT_SECTION_TOP - labelAscender;
-        var label = getText(MultilingualText.KEY_CURRENCY);
-        graphics.putText(label, 0, y, labelFontSize, true);
-
-        y -= (textFontSize + 3) * PT_TO_MM;
-        graphics.putText(bill.getCurrency(), 0, y, textFontSize, false);
-
-        // amount
-        y = AMOUNT_SECTION_TOP - labelAscender;
-        label = getText(MultilingualText.KEY_AMOUNT);
-        graphics.putText(label, CURRENCY_WIDTH_PP, y, labelFontSize, true);
-
-        y -= (textFontSize + 3) * PT_TO_MM;
-        if (amount != null) {
-            graphics.putText(amount, CURRENCY_WIDTH_PP, y, textFontSize, false);
-        } else {
+        // box below the amount label
+        if (amount == null) {
             y -= -textAscender + AMOUNT_BOX_HEIGHT_PP;
             drawCorners(PP_AMOUNT_SECTION_WIDTH + MARGIN - AMOUNT_BOX_WIDTH_PP, y, AMOUNT_BOX_WIDTH_PP, AMOUNT_BOX_HEIGHT_PP);
         }
     }
 
     private void drawPaymentPartInformationSection() throws IOException {
-
         graphics.setTransformation(paymentPartHoriOffset + PP_AMOUNT_SECTION_WIDTH + 2 * MARGIN, 0, 0, 1, 1);
         yPos = SLIP_HEIGHT - MARGIN - labelAscender;
-
-        // account and creditor
-        drawLabelAndTextLines(MultilingualText.KEY_ACCOUNT_PAYABLE_TO, accountPayableToLines);
-
-        // reference
-        if (reference != null)
-            drawLabelAndText(MultilingualText.KEY_REFERENCE, reference);
-
-        // additional information
-        if (additionalInfo != null)
-            drawLabelAndTextLines(MultilingualText.KEY_ADDITIONAL_INFORMATION, additionalInfoLines);
-
-        // payable by
-        if (payableBy != null) {
-            drawLabelAndTextLines(MultilingualText.KEY_PAYABLE_BY, payableByLines);
-        } else {
-            drawLabel(MultilingualText.KEY_PAYABLE_BY_NAME_ADDRESS);
-            yPos -= -textAscender + BOX_TOP_PADDING;
-            yPos -= DEBTOR_BOX_HEIGHT_PP;
-            drawCorners(0, yPos, DEBTOR_BOX_WIDTH_PP, DEBTOR_BOX_HEIGHT_PP);
-        }
+        drawInformationSection(true, DEBTOR_BOX_WIDTH_PP, DEBTOR_BOX_HEIGHT_PP);
     }
 
     private void drawFurtherInformationSection() throws IOException {
@@ -213,7 +181,8 @@ class BillLayout {
 
         graphics.setTransformation(paymentPartHoriOffset + MARGIN, 0, 0, 1, 1);
         var y = FURTHER_INFORMATION_SECTION_TOP - graphics.getAscender(FONT_SIZE);
-        var maxWidth = PAYMENT_PART_WIDTH - 2 * MARGIN - additionalRightMargin;
+        // spans amount and information section
+        var maxWidth = PP_AMOUNT_SECTION_WIDTH + MARGIN + ppInfoSectionWidth;
 
         for (AlternativeScheme scheme : bill.getAlternativeSchemes()) {
             var boldTextWidth = graphics.getTextWidth(scheme.getName(), FONT_SIZE, true);
@@ -228,7 +197,7 @@ class BillLayout {
     private void drawReceipt() throws IOException {
 
         // "Receipt" title
-        graphics.setTransformation(MARGIN + additionalLeftMargin, 0, 0, 1, 1);
+        graphics.setTransformation(receiptLeftMargin, 0, 0, 1, 1);
         yPos = SLIP_HEIGHT - MARGIN - graphics.getAscender(FONT_SIZE_TITLE);
         graphics.putText(getText(MultilingualText.KEY_RECEIPT), 0, yPos, FONT_SIZE_TITLE, true);
 
@@ -246,23 +215,8 @@ class BillLayout {
 
         final double TITLE_HEIGHT = 7; // mm
 
-        // payable to
         yPos = SLIP_HEIGHT - MARGIN - TITLE_HEIGHT - labelAscender;
-        drawLabelAndTextLines(MultilingualText.KEY_ACCOUNT_PAYABLE_TO, accountPayableToLines);
-
-        // reference
-        if (reference != null)
-            drawLabelAndText(MultilingualText.KEY_REFERENCE, reference);
-
-        // payable by
-        if (payableBy != null) {
-            drawLabelAndTextLines(MultilingualText.KEY_PAYABLE_BY, payableByLines);
-        } else {
-            drawLabel(MultilingualText.KEY_PAYABLE_BY_NAME_ADDRESS);
-            yPos -= -textAscender + BOX_TOP_PADDING;
-            yPos -= DEBTOR_BOX_HEIGHT_RC;
-            drawCorners(0, yPos, DEBTOR_BOX_WIDTH_RC - additionalLeftMargin, DEBTOR_BOX_HEIGHT_RC);
-        }
+        drawInformationSection(false, receiptTextWidth, DEBTOR_BOX_HEIGHT_RC);
     }
 
     private void drawReceiptAmountSection() throws IOException {
@@ -271,27 +225,59 @@ class BillLayout {
         final double AMOUNT_BOX_WIDTH_RC = 30; // mm
         final double AMOUNT_BOX_HEIGHT_RC = 10; // mm
 
-        // currency
-        var y = AMOUNT_SECTION_TOP - labelAscender;
-        var label = getText(MultilingualText.KEY_CURRENCY);
-        graphics.putText(label, 0, y, labelFontSize, true);
+        drawCurrencyAndAmount(CURRENCY_WIDTH_RC);
 
-        y -= (textFontSize + 3) * PT_TO_MM;
-        graphics.putText(bill.getCurrency(), 0, y, textFontSize, false);
-
-        // amount
-        y = AMOUNT_SECTION_TOP - labelAscender;
-        label = getText(MultilingualText.KEY_AMOUNT);
-        graphics.putText(label, CURRENCY_WIDTH_RC, y, labelFontSize, true);
-
-        if (amount != null) {
-            y -= (textFontSize + 3) * PT_TO_MM;
-            graphics.putText(amount, CURRENCY_WIDTH_RC, y, textFontSize, false);
-        } else {
-            drawCorners(RECEIPT_TEXT_WIDTH - AMOUNT_BOX_WIDTH_RC,
-                    AMOUNT_SECTION_TOP - AMOUNT_BOX_HEIGHT_RC,
-                    AMOUNT_BOX_WIDTH_RC - additionalLeftMargin, AMOUNT_BOX_HEIGHT_RC);
+        // box to the right of the amount label
+        if (amount == null) {
+            // The box's right edge is aligned with the text width. Its left edge stays in place so
+            // that, for larger left margins, the box shrinks instead of overlapping the amount label.
+            var boxX = RECEIPT_TEXT_WIDTH - AMOUNT_BOX_WIDTH_RC;
+            drawCorners(boxX, AMOUNT_SECTION_TOP - AMOUNT_BOX_HEIGHT_RC,
+                    receiptTextWidth - boxX, AMOUNT_BOX_HEIGHT_RC);
         }
+    }
+
+    // Draws the information section (payable to, reference, additional information, payable by)
+    // starting at yPos. Additional information is only drawn if includeAdditionalInfo is set.
+    private void drawInformationSection(boolean includeAdditionalInfo, double debtorBoxWidth, double debtorBoxHeight)
+            throws IOException {
+
+        // account and creditor
+        drawLabelAndTextLines(MultilingualText.KEY_ACCOUNT_PAYABLE_TO, accountPayableToLines);
+
+        // reference
+        if (reference != null)
+            drawLabelAndText(MultilingualText.KEY_REFERENCE, reference);
+
+        // additional information
+        if (includeAdditionalInfo && additionalInfo != null)
+            drawLabelAndTextLines(MultilingualText.KEY_ADDITIONAL_INFORMATION, additionalInfoLines);
+
+        // payable by
+        if (payableBy != null) {
+            drawLabelAndTextLines(MultilingualText.KEY_PAYABLE_BY, payableByLines);
+        } else {
+            drawLabel(MultilingualText.KEY_PAYABLE_BY_NAME_ADDRESS);
+            yPos -= -textAscender + BOX_TOP_PADDING;
+            yPos -= debtorBoxHeight;
+            drawCorners(0, yPos, debtorBoxWidth, debtorBoxHeight);
+        }
+    }
+
+    // Draws the currency and amount labels, the currency and the amount (if available).
+    // Returns the baseline of the currency and amount text.
+    private double drawCurrencyAndAmount(double currencyWidth) throws IOException {
+        var labelY = AMOUNT_SECTION_TOP - labelAscender;
+        var textY = labelY - (textFontSize + 3) * PT_TO_MM;
+
+        graphics.putText(getText(MultilingualText.KEY_CURRENCY), 0, labelY, labelFontSize, true);
+        graphics.putText(bill.getCurrency(), 0, textY, textFontSize, false);
+
+        graphics.putText(getText(MultilingualText.KEY_AMOUNT), currencyWidth, labelY, labelFontSize, true);
+        if (amount != null)
+            graphics.putText(amount, currencyWidth, textY, textFontSize, false);
+
+        return textY;
     }
 
     private void drawReceiptAcceptancePointSection() throws IOException {
@@ -301,16 +287,33 @@ class BillLayout {
         var label = getText(MultilingualText.KEY_ACCEPTANCE_POINT);
         var y = ACCEPTANCE_POINT_SECTION_TOP - labelAscender;
         var w = graphics.getTextWidth(label, labelFontSize, true);
-        graphics.putText(label, RECEIPT_TEXT_WIDTH - additionalLeftMargin - w, y, labelFontSize, true);
+        graphics.putText(label, receiptTextWidth - w, y, labelFontSize, true);
     }
 
     private boolean computePaymentPartSpacing() {
 
         final double PP_INFO_SECTION_MAX_HEIGHT = 85; // mm
 
+        // extra spacing line if there are alternative schemes
+        var hasAlternativeSchemes = bill.getAlternativeSchemes() != null && bill.getAlternativeSchemes().length > 0;
+        return computeInformationSectionSpacing(PP_INFO_SECTION_MAX_HEIGHT, true, DEBTOR_BOX_HEIGHT_PP,
+                hasAlternativeSchemes ? 1 : 0);
+    }
+
+    private boolean computeReceiptSpacing() {
+
+        final double RECEIPT_MAX_HEIGHT = 56; // mm
+
+        return computeInformationSectionSpacing(RECEIPT_MAX_HEIGHT, false, DEBTOR_BOX_HEIGHT_RC, 1);
+    }
+
+    // Computes the spacing for the information section as drawn by drawInformationSection().
+    // numTrailingExtraLines: number of extra spacing lines after the section
+    private boolean computeInformationSectionSpacing(double maxHeight, boolean includeAdditionalInfo,
+                                                     double debtorBoxHeight, int numTrailingExtraLines) {
         // numExtraLines: the number of lines between text blocks
         var numTextLines = 0;
-        var numExtraLines = 0;
+        var numExtraLines = numTrailingExtraLines;
         var fixedHeight = 0.0;
 
         numTextLines += 1 + accountPayableToLines.length;
@@ -318,7 +321,7 @@ class BillLayout {
             numExtraLines++;
             numTextLines += 2;
         }
-        if (additionalInfo != null) {
+        if (includeAdditionalInfo && additionalInfo != null) {
             numExtraLines++;
             numTextLines += 1 + additionalInfoLines.length;
         }
@@ -327,41 +330,10 @@ class BillLayout {
             numTextLines += 1 + payableByLines.length;
         } else {
             numTextLines += 1;
-            fixedHeight += DEBTOR_BOX_HEIGHT_PP;
+            fixedHeight += debtorBoxHeight;
         }
 
-        // extra spacing line if there are alternative schemes
-        if (bill.getAlternativeSchemes() != null && bill.getAlternativeSchemes().length > 0)
-            numExtraLines++;
-
-        return computeSpacing(PP_INFO_SECTION_MAX_HEIGHT, fixedHeight, numTextLines, numExtraLines);
-    }
-
-    private boolean computeReceiptSpacing() {
-
-        final double RECEIPT_MAX_HEIGHT = 56; // mm
-
-        // numExtraLines: the number of lines between text blocks
-        var numTextLines = 0;
-        var numExtraLines = 0;
-        var fixedHeight = 0.0;
-
-        numTextLines += 1 + accountPayableToLines.length;
-        if (reference != null) {
-            numExtraLines++;
-            numTextLines += 2;
-        }
-        numExtraLines++;
-        if (payableBy != null) {
-            numTextLines += 1 + payableByLines.length;
-        } else {
-            numTextLines += 1;
-            fixedHeight += DEBTOR_BOX_HEIGHT_RC;
-        }
-
-        numExtraLines++;
-
-        return computeSpacing(RECEIPT_MAX_HEIGHT, fixedHeight, numTextLines, numExtraLines);
+        return computeSpacing(maxHeight, fixedHeight, numTextLines, numExtraLines);
     }
 
     private boolean computeSpacing(double maxHeight, double fixedHeight, int numTextLines, int numExtraLines) {

@@ -277,7 +277,7 @@ class Validator {
         }
     }
 
-    @SuppressWarnings("deprecation")
+    @SuppressWarnings("removal")
     private void emitErrorsForConflictingType(Address addressOut, String fieldRoot) {
         if (addressOut.getAddressLine1() != null)
             validationResult.addMessage(Type.ERROR, fieldRoot + ValidationConstants.SUBFIELD_ADDRESS_LINE_1, ValidationConstants.KEY_ADDRESS_TYPE_CONFLICT);
@@ -293,7 +293,7 @@ class Validator {
             validationResult.addMessage(Type.ERROR, fieldRoot + ValidationConstants.SUBFIELD_TOWN, ValidationConstants.KEY_ADDRESS_TYPE_CONFLICT);
     }
 
-    @SuppressWarnings("deprecation")
+    @SuppressWarnings("removal")
     private void checkMandatoryAddressFields(Address addressOut, String fieldRoot) {
         validateMandatory(addressOut.getName(), fieldRoot, ValidationConstants.SUBFIELD_NAME);
         if (addressOut.getType() == Address.Type.STRUCTURED || addressOut.getType() == Address.Type.UNDETERMINED) {
@@ -306,7 +306,7 @@ class Validator {
         validateMandatory(addressOut.getCountryCode(), fieldRoot, ValidationConstants.SUBFIELD_COUNTRY_CODE);
     }
 
-    @SuppressWarnings("deprecation")
+    @SuppressWarnings("removal")
     private void cleanAddressFields(Address addressOut, String fieldRoot) {
         addressOut.setName(clippedValue(addressOut.getName(), 70, fieldRoot, ValidationConstants.SUBFIELD_NAME));
         if (addressOut.getType() == Address.Type.STRUCTURED) {
@@ -331,30 +331,24 @@ class Validator {
         return true;
     }
 
-    @SuppressWarnings("deprecation")
+    @SuppressWarnings("removal")
     private Address cleanedPerson(Address addressIn, String fieldRoot) {
         if (addressIn == null)
             return null;
         var addressOut = new Address();
         addressOut.setName(cleanedValue(addressIn.getName(), fieldRoot, ValidationConstants.SUBFIELD_NAME));
-        String value = cleanedValue(addressIn.getAddressLine1(), fieldRoot, ValidationConstants.SUBFIELD_ADDRESS_LINE_1);
-        if (value != null)
-            addressOut.setAddressLine1(value);
-        value = cleanedValue(addressIn.getAddressLine2(), fieldRoot, ValidationConstants.SUBFIELD_ADDRESS_LINE_2);
-        if (value != null)
-            addressOut.setAddressLine2(value);
-        value = cleanedValue(addressIn.getStreet(), fieldRoot, ValidationConstants.SUBFIELD_STREET);
-        if (value != null)
-            addressOut.setStreet(value);
-        value = cleanedValue(addressIn.getHouseNo(), fieldRoot, ValidationConstants.SUBFIELD_HOUSE_NO);
-        if (value != null)
-            addressOut.setHouseNo(value);
-        value = cleanedValue(addressIn.getPostalCode(), fieldRoot, ValidationConstants.SUBFIELD_POSTAL_CODE);
-        if (value != null)
-            addressOut.setPostalCode(value);
-        value = cleanedValue(addressIn.getTown(), fieldRoot, ValidationConstants.SUBFIELD_TOWN);
-        if (value != null)
-            addressOut.setTown(value);
+        Address.setIfPresent(addressOut::setAddressLine1,
+                cleanedValue(addressIn.getAddressLine1(), fieldRoot, ValidationConstants.SUBFIELD_ADDRESS_LINE_1));
+        Address.setIfPresent(addressOut::setAddressLine2,
+                cleanedValue(addressIn.getAddressLine2(), fieldRoot, ValidationConstants.SUBFIELD_ADDRESS_LINE_2));
+        Address.setIfPresent(addressOut::setStreet,
+                cleanedValue(addressIn.getStreet(), fieldRoot, ValidationConstants.SUBFIELD_STREET));
+        Address.setIfPresent(addressOut::setHouseNo,
+                cleanedValue(addressIn.getHouseNo(), fieldRoot, ValidationConstants.SUBFIELD_HOUSE_NO));
+        Address.setIfPresent(addressOut::setPostalCode,
+                cleanedValue(addressIn.getPostalCode(), fieldRoot, ValidationConstants.SUBFIELD_POSTAL_CODE));
+        Address.setIfPresent(addressOut::setTown,
+                cleanedValue(addressIn.getTown(), fieldRoot, ValidationConstants.SUBFIELD_TOWN));
         addressOut.setCountryCode(trimmed(addressIn.getCountryCode()));
 
         if (addressOut.getName() == null && addressOut.getCountryCode() == null

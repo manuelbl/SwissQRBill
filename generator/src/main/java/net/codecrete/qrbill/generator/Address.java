@@ -9,6 +9,7 @@ package net.codecrete.qrbill.generator;
 import java.io.Serial;
 import java.io.Serializable;
 import java.util.Objects;
+import java.util.function.Consumer;
 
 /**
  * Address of creditor or debtor.
@@ -106,6 +107,21 @@ public class Address implements Serializable {
         return type;
     }
 
+    /**
+     * Calls the setter if the value is neither {@code null} nor empty.
+     * <p>
+     * As the setters update the address type, {@code null} and empty values are skipped
+     * to leave the address type unchanged.
+     * </p>
+     *
+     * @param setter setter of an address field, e.g. {@code address::setTown}
+     * @param value  value to set
+     */
+    static void setIfPresent(Consumer<String> setter, String value) {
+        if (value != null && !value.isEmpty())
+            setter.accept(value);
+    }
+
     private void changeType(Type desiredType) {
         if (type == desiredType)
             return;
@@ -153,7 +169,7 @@ public class Address implements Serializable {
      *
      * @return address line 1
      */
-    @Deprecated
+    @Deprecated(forRemoval = true)
     @SuppressWarnings({"DeprecatedIsStillUsed", "java:S1133"})
     public String getAddressLine1() {
         return addressLine1;
@@ -177,7 +193,7 @@ public class Address implements Serializable {
      *
      * @param addressLine1 address line 1
      */
-    @Deprecated
+    @Deprecated(forRemoval = true)
     @SuppressWarnings({"DeprecatedIsStillUsed", "java:S1133"})
     public void setAddressLine1(String addressLine1) {
         this.addressLine1 = addressLine1;
@@ -198,7 +214,7 @@ public class Address implements Serializable {
      *
      * @return address line 2
      */
-    @Deprecated
+    @Deprecated(forRemoval = true)
     @SuppressWarnings({"DeprecatedIsStillUsed", "java:S1133"})
     public String getAddressLine2() {
         return addressLine2;
@@ -222,7 +238,7 @@ public class Address implements Serializable {
      *
      * @param addressLine2 address line 2
      */
-    @Deprecated
+    @Deprecated(forRemoval = true)
     @SuppressWarnings({"DeprecatedIsStillUsed", "java:S1133"})
     public void setAddressLine2(String addressLine2) {
         this.addressLine2 = addressLine2;
