@@ -75,19 +75,19 @@ public class SwicoS1Decoder {
             return null;
 
         // Split text at slashes
-        var parts = split(billInfoText.substring(5));
+        List<String> parts = split(billInfoText.substring(5));
 
         // Process the pairs (tag, value) and assign them to bill information
         var billInformation = new SwicoBillInformation();
-        var len = parts.length;
+        var len = parts.size();
         for (int i = 0; i < len - 1; i += 2) {
             int tag;
             try {
-                tag = Integer.parseInt(parts[i]);
+                tag = Integer.parseInt(parts.get(i));
             } catch (NumberFormatException e) {
                 continue; // ignore invalid tags
             }
-            decodeElement(billInformation, tag, parts[i + 1]);
+            decodeElement(billInformation, tag, parts.get(i + 1));
         }
 
         return billInformation;
@@ -240,25 +240,30 @@ public class SwicoS1Decoder {
     /**
      * Splits the text at slash characters.
      * <p>
-     * Additionally, the escaping with backslashes is undone.
+     * Additionally, the escaping with backslashes is undone: {@code \\} becomes a backslash
+     * and {@code \/} a slash that does not split the text. Other backslashes are taken literally.
      * </p>
      *
      * @param text the text to split
-     * @return array of substrings
+     * @return list of substrings
      */
-    private static String[] split(String text) {
-        // Use placeholders for escaped characters (outside valid QR bill character set)
-        // and undo backslash escaping.
-        text = text.replace("\\\\", "☁").replace("\\/", "★");
-
-        // Split
-        var parts = text.split("/");
-
-        // Fix placeholders
-        for (var i = 0; i < parts.length; i++) {
-            parts[i] = parts[i].replace('★', '/').replace('☁', '\\');
+    private static List<String> split(String text) {
+        var parts = new ArrayList<String>();
+        var part = new StringBuilder();
+        var len = text.length();
+        for (var i = 0; i < len; i++) {
+            var ch = text.charAt(i);
+            if (ch == '\\' && i + 1 < len && (text.charAt(i + 1) == '\\' || text.charAt(i + 1) == '/')) {
+                part.append(text.charAt(i + 1));
+                i++;
+            } else if (ch == '/') {
+                parts.add(part.toString());
+                part.setLength(0);
+            } else {
+                part.append(ch);
+            }
         }
-
+        parts.add(part.toString());
         return parts;
     }
 }

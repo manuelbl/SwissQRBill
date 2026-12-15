@@ -51,7 +51,7 @@ class PaymentsCharacterSetTest {
 
     @ParameterizedTest
     @ValueSource(strings = { "ab\nc|ab c", "ȆȇȈȉ|EeIi", "Ǒ|O", "ǉǌﬃ|ljnjffi", "Ǽ|Æ", "ʷ|w", "⁵|5", "℁|a/s",
-            "Ⅶ|VII", "③|3", "xƉx|x.x", "x\uD83C\uDDE8\uD83C\uDDEDx|x.x", "Ǆ|DZ" })
+            "Ⅶ|VII", "③|3", "⅓|1/3", "xƉx|x.x", "x\uD83C\uDDE8\uD83C\uDDEDx|x.x", "Ǆ|DZ" })
     void invalidCharacters_areReplaced(String combinedText) {
         String[] textAndExpected = combinedText.split("\\|");
         assertEquals(textAndExpected[1], StringCleanup.cleanedAndTrimmedText(textAndExpected[0], EXTENDED_LATIN));

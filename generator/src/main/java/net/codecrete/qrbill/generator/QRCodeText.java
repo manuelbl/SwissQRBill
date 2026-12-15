@@ -178,13 +178,9 @@ public class QRCodeText {
         return bill;
     }
 
-    @SuppressWarnings("java:S1066")
     private static void validateHeader(String[] lines) {
-        if (lines.length < 31 || lines.length > 34) {
-            // A line feed at the end is illegal (cf 4.2.3) but found in practice. Don't be too strict.
-            if (!(lines.length == 35 && lines[34].isEmpty()))
-                throwSingleValidationError(ValidationConstants.FIELD_QR_TYPE, ValidationConstants.KEY_DATA_STRUCTURE_INVALID);
-        }
+        if (lines.length < 31 || lines.length > 34)
+            throwSingleValidationError(ValidationConstants.FIELD_QR_TYPE, ValidationConstants.KEY_DATA_STRUCTURE_INVALID);
         if (!"SPC".equals(lines[0]))
             throwSingleValidationError(ValidationConstants.FIELD_QR_TYPE, ValidationConstants.KEY_DATA_STRUCTURE_INVALID);
         if (!VALID_VERSION.matcher(lines[1]).matches())
@@ -196,9 +192,6 @@ public class QRCodeText {
     private static void decodeAlternativeSchemes(String[] lines, Bill bill) {
         AlternativeScheme[] alternativeSchemes = null;
         int numSchemes = lines.length - 32;
-        // skip empty schemes at end (due to invalid line feed at end)
-        if (numSchemes > 0 && lines[32 + numSchemes - 1].isEmpty())
-            numSchemes--;
         if (numSchemes > 0) {
             alternativeSchemes = new AlternativeScheme[numSchemes];
             for (int i = 0; i < numSchemes; i++) {
@@ -248,8 +241,11 @@ public class QRCodeText {
     }
 
     private static final Pattern NEWLINE_PATTERN = Pattern.compile("\r?\n|\r");
+    private static final Pattern TRAILING_NEWLINE_PATTERN = Pattern.compile("(\r?\n|\r)\\z");
 
     private static String[] splitLines(String text) {
+        // A line break at the end is illegal (cf 4.2.3) but found in practice. Don't be too strict.
+        text = TRAILING_NEWLINE_PATTERN.matcher(text).replaceFirst("");
         return NEWLINE_PATTERN.split(text, -1);
     }
 

@@ -279,32 +279,30 @@ class StringCleanup {
 
     private static String decomposedString(String codePointString, SPSCharacterSet characterSet, Normalizer.Form form) {
         // decompose string
-        String decomposedString = Normalizer.normalize(codePointString, form);
+        var decomposedString = Normalizer.normalize(codePointString, form);
 
-        var hasFractionSlash = false;
-
-        // check for valid characters
-        int len = decomposedString.length();
-        for (int i = 0; i < len; i += 1) {
-            if (!characterSet.contains(decomposedString.charAt(i))) {
-
-                // check if decomposition consists one or more valid characters
-                // and combining diacritical mark at the end
-                if (i == len - 1 && Character.UnicodeBlock.of(decomposedString.charAt(i)) == COMBINING_DIACRITICAL_MARKS) {
-                    return decomposedString.substring(0, i);
-                }
-
-                // check for fraction slash (U+2044)
-                if (decomposedString.charAt(i) == '⁄') {
-                    hasFractionSlash = true;
-                } else {
-                    // return null if no valid decomposition is available
-                    return null;
-                }
+        // check for valid characters and replace invalid ones using the additional replacements
+        var sb = new StringBuilder();
+        var len = decomposedString.length();
+        for (var i = 0; i < len; i += 1) {
+            var ch = decomposedString.charAt(i);
+            if (characterSet.contains(ch)) {
+                sb.append(ch);
+                continue;
             }
+
+            // a combining diacritical mark at the end is dropped
+            if (i == len - 1 && Character.UnicodeBlock.of(ch) == COMBINING_DIACRITICAL_MARKS)
+                break;
+
+            // return null if no valid decomposition is available
+            var replacement = additionalReplacements.get((int) ch);
+            if (replacement == null)
+                return null;
+            sb.append(replacement);
         }
 
-        return hasFractionSlash ? decomposedString.replace('⁄', '/') : decomposedString;
+        return sb.toString();
     }
 
     /**

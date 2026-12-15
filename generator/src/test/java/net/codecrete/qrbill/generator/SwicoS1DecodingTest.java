@@ -128,7 +128,8 @@ class SwicoS1DecodingTest {
             "//S1/10/X.66711/20/405\\\\1/40/0:30---405\\1",
             "//S1/10/X.66711/20/\\/405-1/40/0:30---/405-1",
             "//S1/10/X.66711/20/\\405-1/40/0:30---\\405-1",
-            "//S1/10/X.66711/20/405\\\\/40/0:30---405\\" })
+            "//S1/10/X.66711/20/405\\\\/40/0:30---405\\",
+            "//S1/10/X.66711/20/40☁5★1/40/0:30---40☁5★1" })
     void escapedCharacters_unescaped(String testData) {
         String[] parameters = testData.split("---");
         String rawBillInformation = parameters[0];
