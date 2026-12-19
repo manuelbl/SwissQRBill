@@ -8,6 +8,7 @@ package net.codecrete.qrbill.canvas;
 
 import net.codecrete.qrbill.generator.Bill;
 import org.apache.pdfbox.Loader;
+import org.apache.pdfbox.io.RandomAccessReadBuffer;
 import org.apache.pdfbox.pdmodel.PDDocument;
 import org.apache.pdfbox.pdmodel.PDPage;
 import org.apache.pdfbox.pdmodel.PDPageContentStream;
@@ -21,6 +22,7 @@ import org.apache.pdfbox.util.Matrix;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.OutputStream;
+import java.lang.ref.SoftReference;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
@@ -52,6 +54,17 @@ public class PDFCanvas extends AbstractCanvas implements ByteArrayResult {
     private int lastNonStrokingColor = 0;
     private double lastLineWidth = 1;
     private LineStyle lastLineStyle = LineStyle.SOLID;
+
+    /**
+     * Font files of the bundled Liberation Sans font.
+     */
+    private record LiberationSans(byte[] regular, byte[] bold) {}
+
+    /**
+     * Cache of the bundled font files, shared by all instances.
+     * The garbage collector may release it under memory pressure.
+     */
+    private static SoftReference<LiberationSans> liberationSansCache = new SoftReference<>(null);
 
     /**
      * Creates a new instance using the specified page size.
@@ -338,7 +351,6 @@ public class PDFCanvas extends AbstractCanvas implements ByteArrayResult {
         initGraphicsState();
     }
 
-    @SuppressWarnings("DataFlowIssue")
     private void configureFonts(PDDocument doc, PDFFontSettings fontSettings) throws IOException {
         setupFontMetrics(fontSettings.getFontFamily());
 
@@ -348,13 +360,34 @@ public class PDFCanvas extends AbstractCanvas implements ByteArrayResult {
                 boldFont = new PDType1Font(Standard14Fonts.FontName.HELVETICA_BOLD);
             }
             case EMBEDDED_LIBERATION_SANS -> {
-                regularFont = PDType0Font.load(doc, PDFCanvas.class.getResource("/fonts/LiberationSans-Regular.ttf").openStream());
-                boldFont = PDType0Font.load(doc, PDFCanvas.class.getResource("/fonts/LiberationSans-Bold.ttf").openStream());
+                var fonts = liberationSans();
+                regularFont = PDType0Font.load(doc, new RandomAccessReadBuffer(fonts.regular()), true, false);
+                boldFont = PDType0Font.load(doc, new RandomAccessReadBuffer(fonts.bold()), true, false);
             }
             case EMBEDDED_CUSTOM -> {
                 regularFont = PDType0Font.load(doc, Files.newInputStream(fontSettings.getRegularFontPath()));
                 boldFont = PDType0Font.load(doc, Files.newInputStream(fontSettings.getBoldFontPath()));
             }
+        }
+    }
+
+    /**
+     * Returns the bundled font files, reading them again if the garbage collector has released them.
+     */
+    private static synchronized LiberationSans liberationSans() throws IOException {
+        var fonts = liberationSansCache.get();
+        if (fonts == null) {
+            fonts = new LiberationSans(readResource("/fonts/LiberationSans-Regular.ttf"),
+                    readResource("/fonts/LiberationSans-Bold.ttf"));
+            liberationSansCache = new SoftReference<>(fonts);
+        }
+        return fonts;
+    }
+
+    @SuppressWarnings("DataFlowIssue")
+    private static byte[] readResource(String name) throws IOException {
+        try (var stream = PDFCanvas.class.getResourceAsStream(name)) {
+            return stream.readAllBytes();
         }
     }
 
