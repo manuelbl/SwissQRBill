@@ -46,6 +46,15 @@ public class PDFFontSettings {
 
     /**
      * Creates a font settings instance for the standard Helvetica font.
+     * <p>
+     * PDFBox looks up an installed font as a substitute for each non-embedded standard font.
+     * For this, it scans all font files installed on the system the first time a standard font is used
+     * in a JVM process. The first scan on a machine builds an on-disk font cache ({@code ~/.pdfbox.cache})
+     * and can be slow on systems with many fonts. Later runs read the cache but still scan the font
+     * directories. The substitute font is not needed for generating QR bills. To avoid the scan,
+     * register a custom font mapper with {@code org.apache.pdfbox.pdmodel.font.FontMappers.set(FontMapper)}
+     * before creating the first PDF. Note that the font mapper applies to all PDFBox usage in the JVM process.
+     * </p>
      * @return font settings instance
      */
     public static PDFFontSettings standardHelvetica() {
