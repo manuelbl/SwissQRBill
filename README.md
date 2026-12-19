@@ -129,6 +129,13 @@ To generate a QR bill, you first fill in the `Bill` data structure and then call
 More code examples can be found in the [examples](examples) directory.
 
 
+## GraalVM native image
+
+The library ships its GraalVM native-image configuration, including the configuration needed for PDFBox. No QR bill specific configuration is needed in the application.
+SVG output works without further setup. PDF and PNG output require AWT support in the native image (e.g. the `quarkus-awt` extension for Quarkus), as PNGs are rendered with AWT classes and PDFBox initializes AWT classes.
+Custom fonts embedded in PDF documents are read from the file system and need no configuration.
+
+
 ## API Documention
 
 [Javadoc API documentation](https://javadoc.io/doc/net.codecrete.qrbill/qrbill-generator):

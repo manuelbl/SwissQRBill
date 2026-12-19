@@ -1,0 +1,14 @@
+{
+  "resources": {
+    "includes": [
+      { "pattern": "qrbill_.*\\.properties" },
+      { "pattern": "fonts/LiberationSans-Regular\\.ttf" },
+      { "pattern": "fonts/LiberationSans-Bold\\.ttf" },
+      { "pattern": "org/apache/pdfbox/resources/afm/Helvetica\\.afm" },
+      { "pattern": "org/apache/pdfbox/resources/afm/Helvetica-Bold\\.afm" },
+      { "pattern": "org/apache/pdfbox/resources/glyphlist/glyphlist\\.txt" },
+      { "pattern": "org/apache/pdfbox/resources/glyphlist/zapfdingbats\\.txt" },
+      { "pattern": "org/apache/fontbox/cmap/Identity-H" }
+    ]
+  }
+}
