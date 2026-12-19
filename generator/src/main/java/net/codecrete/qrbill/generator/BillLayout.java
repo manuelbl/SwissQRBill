@@ -8,7 +8,6 @@ package net.codecrete.qrbill.generator;
 
 import net.codecrete.qrbill.canvas.Canvas;
 
-import java.awt.geom.AffineTransform;
 import java.io.IOException;
 
 /**
@@ -417,11 +416,11 @@ class BillLayout {
         var scale = size / 476.0;
         var xOffset = 0.36 * size;
         var yOffset = -1.05 * size;
-        var transform = new AffineTransform();
-        transform.translate(x, y);
-        transform.rotate(angle);
-        transform.translate(mirrored ? xOffset : -xOffset, yOffset);
-        graphics.setTransformation(transform.getTranslateX(), transform.getTranslateY(), angle, mirrored ? -scale : scale, scale);
+        // translation of translate(x, y) -> rotate(angle) -> translate(dx, yOffset)
+        var dx = mirrored ? xOffset : -xOffset;
+        var tx = x + dx * Math.cos(angle) - yOffset * Math.sin(angle);
+        var ty = y + dx * Math.sin(angle) + yOffset * Math.cos(angle);
+        graphics.setTransformation(tx, ty, angle, mirrored ? -scale : scale, scale);
 
         graphics.startPath();
         graphics.moveTo(46.48, 126.784);
