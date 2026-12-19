@@ -111,6 +111,20 @@ class PdfCanvasTest {
 
     @Test
     void addPageToOpenContentStream() throws IOException {
+        Bill bill = SampleData.getExample1();
+        addBillToOpenContentStream(bill, PDFFontSettings.standardHelvetica(), "pdfcanvas-openstream.pdf");
+    }
+
+    @Test
+    void addPageToOpenContentStreamWithExtendedLatin() throws IOException {
+        Bill bill = SampleData.getExample1();
+        bill.getCreditor().setName("Łukasz Čapek Ősz AG");
+        bill.getDebtor().setName("Ševčík & Żółtowski");
+        addBillToOpenContentStream(bill, PDFFontSettings.embeddedLiberationSans(), "pdfcanvas-openstream-extended.pdf");
+    }
+
+    private void addBillToOpenContentStream(Bill bill, PDFFontSettings fontSettings, String expectedFileName)
+            throws IOException {
         try (var document = new PDDocument()) {
             var page = new PDPage(new PDRectangle(210 * MM_TO_PT, 297 * MM_TO_PT));
             document.addPage(page);
@@ -119,9 +133,8 @@ class PdfCanvasTest {
                 stream.saveGraphicsState();
                 stream.transform(Matrix.getTranslateInstance(0, 20 * MM_TO_PT));
 
-                Bill bill = SampleData.getExample1();
                 bill.getFormat().setOutputSize(OutputSize.QR_BILL_EXTRA_SPACE);
-                try (var canvas = new PDFCanvas(stream)) {
+                try (var canvas = new PDFCanvas(document, stream, fontSettings)) {
                     QRBill.draw(bill, canvas);
                 }
 
@@ -137,7 +150,7 @@ class PdfCanvasTest {
             Path path = Files.createTempFile("pdfcanvas-", ".pdf");
             try {
                 document.save(path.toFile());
-                compareResult(path, "pdfcanvas-openstream.pdf");
+                compareResult(path, expectedFileName);
             } finally {
                 Files.deleteIfExists(path);
             }

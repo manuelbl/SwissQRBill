@@ -21,14 +21,14 @@ import org.apache.pdfbox.util.Matrix;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.OutputStream;
-import java.io.UncheckedIOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
 /**
  * Canvas for generating PDF files.
  * <p>
- * The PDF generator currently only supports the Helvetica font.
+ * Text is rendered with the embedded Liberation Sans font by default. Use a constructor with
+ * {@link PDFFontSettings} to select the PDF standard font Helvetica or a custom font instead.
  * </p>
  */
 public class PDFCanvas extends AbstractCanvas implements ByteArrayResult {
@@ -66,8 +66,8 @@ public class PDFCanvas extends AbstractCanvas implements ByteArrayResult {
      * i.e. the bottom left corner of the bill will be in the bottom left corner of the page.
      * </p>
      * <p>
-     * For text, the PDF standard font Helvetica will be used. It does not need to be embedded into
-     * the file and is available on all PDF viewers. But it is restricted to the WinANSI character set.
+     * For text, the Liberation Sans font included in this library will be used. The subset of used
+     * characters is embedded in the PDF file. It covers the <i>Extended Latin</i> character set.
      * </p>
      *
      * @param width  page width, in mm
@@ -75,7 +75,7 @@ public class PDFCanvas extends AbstractCanvas implements ByteArrayResult {
      * @throws IOException thrown if the creation fails
      */
     public PDFCanvas(double width, double height) throws IOException {
-        this(width, height, PDFFontSettings.standardHelvetica());
+        this(width, height, PDFFontSettings.embeddedLiberationSans());
     }
 
     /**
@@ -128,8 +128,8 @@ public class PDFCanvas extends AbstractCanvas implements ByteArrayResult {
      * or written to an output stream (see {@link #writeTo(OutputStream)}).
      * </p>
      * <p>
-     * For text, the PDF standard font Helvetica will be used. It does not need to be embedded into
-     * the file and is available on all PDF viewers. But it is restricted to the WinANSI character set.
+     * For text, the Liberation Sans font included in this library will be used. The subset of used
+     * characters is embedded in the PDF file. It covers the <i>Extended Latin</i> character set.
      * </p>
      *
      * @param path   path to existing PDF document
@@ -137,7 +137,7 @@ public class PDFCanvas extends AbstractCanvas implements ByteArrayResult {
      * @throws IOException thrown if the creation fails
      */
     public PDFCanvas(Path path, int pageNo) throws IOException {
-        this(path, pageNo, PDFFontSettings.standardHelvetica());
+        this(path, pageNo, PDFFontSettings.embeddedLiberationSans());
     }
 
     /**
@@ -192,8 +192,8 @@ public class PDFCanvas extends AbstractCanvas implements ByteArrayResult {
      * or written to an output stream (see {@link #writeTo(OutputStream)}).
      * </p>
      * <p>
-     * For text, the PDF standard font Helvetica will be used. It does not need to be embedded into
-     * the file and is available on all PDF viewers. But it is restricted to the WinANSI character set.
+     * For text, the Liberation Sans font included in this library will be used. The subset of used
+     * characters is embedded in the PDF file. It covers the <i>Extended Latin</i> character set.
      * </p>
      *
      * @param pdfDocument binary array containing PDF document
@@ -201,7 +201,7 @@ public class PDFCanvas extends AbstractCanvas implements ByteArrayResult {
      * @throws IOException thrown if the creation fails
      */
     public PDFCanvas(byte[] pdfDocument, int pageNo) throws IOException {
-        this(pdfDocument, pageNo, PDFFontSettings.standardHelvetica());
+        this(pdfDocument, pageNo, PDFFontSettings.embeddedLiberationSans());
     }
 
     /**
@@ -258,8 +258,8 @@ public class PDFCanvas extends AbstractCanvas implements ByteArrayResult {
      * and {@link #writeTo(OutputStream)} may not be used and will throw an exception.
      * </p>
      * <p>
-     * For text, the PDF standard font Helvetica will be used. It does not need to be embedded into
-     * the file and is available on all PDF viewers. But it is restricted to the WinANSI character set.
+     * For text, the Liberation Sans font included in this library will be used. The subset of used
+     * characters is embedded in the PDF file. It covers the <i>Extended Latin</i> character set.
      * </p>
      *
      * @param pdfDocument PDF document
@@ -267,7 +267,7 @@ public class PDFCanvas extends AbstractCanvas implements ByteArrayResult {
      * @throws IOException thrown if the creation fails
      */
     public PDFCanvas(PDDocument pdfDocument, int pageNo) throws IOException {
-        this(pdfDocument, pageNo, PDFFontSettings.standardHelvetica());
+        this(pdfDocument, pageNo, PDFFontSettings.embeddedLiberationSans());
     }
 
     /**
@@ -315,27 +315,27 @@ public class PDFCanvas extends AbstractCanvas implements ByteArrayResult {
      * </p>
      * <p>
      * The PDF document and PDF content stream must have been opened with the appropriate PDFBox method.
-     * Do not access the PDF document or page content stream until this instance has been closed.
-     * (see {@link #close()}). Closing it will also reset the graphics state to the state before
-     * creating this instance.
+     * The content stream must belong to a page of the specified document, as the fonts are added
+     * to this document. Do not access the PDF document or page content stream until this instance
+     * has been closed (see {@link #close()}). Closing it will also reset the graphics state to the
+     * state before creating this instance. Embedded fonts are written when the document is saved,
+     * so save it with a PDFBox method after closing this instance and the content stream.
      * </p>
      * <p>
-     * For text, the PDF standard font Helvetica will be used. It does not need to be embedded into
-     * the file and is available on all PDF viewers. But it is restricted to the WinANSI character set.
+     * Font settings specify what font to use and whether to embed the font in the PDF file.
      * </p>
      *
+     * @param pdfDocument   PDF document the content stream belongs to
      * @param contentStream PDF page content stream
+     * @param fontSettings  font settings
+     * @throws IOException thrown if the creation fails
      */
-    public PDFCanvas(PDPageContentStream contentStream) {
+    public PDFCanvas(PDDocument pdfDocument, PDPageContentStream contentStream, PDFFontSettings fontSettings)
+            throws IOException {
         this.contentStream = contentStream;
         isContentStreamOwned = false;
-        try {
-            configureFonts(null, PDFFontSettings.standardHelvetica());
-            initGraphicsState();
-        } catch (IOException e) {
-            // should add throws IOException to constructor in next major release
-            throw new UncheckedIOException(e);
-        }
+        configureFonts(pdfDocument, fontSettings);
+        initGraphicsState();
     }
 
     @SuppressWarnings("DataFlowIssue")
@@ -525,7 +525,7 @@ public class PDFCanvas extends AbstractCanvas implements ByteArrayResult {
      * <p>
      * This method may only be called if the PDF document has been opened or created by this instance.
      * It may not be called if this instance was created by {@link #PDFCanvas(PDDocument, int)}
-     * or {@link #PDFCanvas(PDPageContentStream)}.
+     * or {@link #PDFCanvas(PDDocument, PDPageContentStream, PDFFontSettings)}.
      * </p>
      *
      * @return the byte array
@@ -548,7 +548,7 @@ public class PDFCanvas extends AbstractCanvas implements ByteArrayResult {
      * <p>
      * This method may only be called if the PDF document has been opened or created by this instance.
      * It may not be called if this instance was created by {@link #PDFCanvas(PDDocument, int)}
-     * or {@link #PDFCanvas(PDPageContentStream)}.
+     * or {@link #PDFCanvas(PDDocument, PDPageContentStream, PDFFontSettings)}.
      * </p>
      *
      * @param os the output stream
@@ -567,7 +567,7 @@ public class PDFCanvas extends AbstractCanvas implements ByteArrayResult {
      * <p>
      * This method may only be called if the PDF document has been opened or created by this instance.
      * It may not be called if this instance was created by {@link #PDFCanvas(PDDocument, int)}
-     * or {@link #PDFCanvas(PDPageContentStream)}.
+     * or {@link #PDFCanvas(PDDocument, PDPageContentStream, PDFFontSettings)}.
      * </p>
      *
      * @param path the path to write to

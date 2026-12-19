@@ -455,7 +455,7 @@ public class Bill implements Serializable {
     /**
      * Sets the character set used for the QR bill data.
      * <p>
-     * Defaults to {@link SPSCharacterSet#LATIN_1_SUBSET}.
+     * Defaults to {@link SPSCharacterSet#EXTENDED_LATIN}.
      * </p>
      * @param characterSet  the character set used for the QR bill data.
      */

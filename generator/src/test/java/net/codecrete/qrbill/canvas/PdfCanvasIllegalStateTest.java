@@ -63,7 +63,7 @@ class PdfCanvasIllegalStateTest {
         try (var stream = new PDPageContentStream(document, page, PDPageContentStream.AppendMode.OVERWRITE, true)) {
             Bill bill = SampleData.getExample1();
             bill.getFormat().setOutputSize(OutputSize.QR_BILL_EXTRA_SPACE);
-            try (var canvas = new PDFCanvas(stream)) {
+            try (var canvas = new PDFCanvas(document, stream, PDFFontSettings.embeddedLiberationSans())) {
                 QRBill.draw(bill, canvas);
                 var os = new ByteArrayOutputStream();
                 assertThrows(IllegalStateException.class, () -> canvas.writeTo(os));
