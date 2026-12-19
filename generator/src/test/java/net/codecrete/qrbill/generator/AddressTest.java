@@ -32,7 +32,7 @@ class AddressTest {
     }
 
     @Test
-    @SuppressWarnings("deprecation")
+    @SuppressWarnings("removal")
     void setAddressLine1() {
         var address = new Address();
         address.setAddressLine1("TYUI");
@@ -41,7 +41,7 @@ class AddressTest {
     }
 
     @Test
-    @SuppressWarnings("deprecation")
+    @SuppressWarnings("removal")
     void setAddressLine2() {
         var address = new Address();
         address.setAddressLine2("vbnm");
@@ -89,7 +89,7 @@ class AddressTest {
     }
 
     @Test
-    @SuppressWarnings("deprecation")
+    @SuppressWarnings("removal")
     void conflictTest1() {
         var address = new Address();
         address.setStreet("XY");
@@ -98,7 +98,7 @@ class AddressTest {
     }
 
     @Test
-    @SuppressWarnings("deprecation")
+    @SuppressWarnings("removal")
     void conflictTest2() {
         var address = new Address();
         address.setHouseNo("XY");
@@ -107,7 +107,7 @@ class AddressTest {
     }
 
     @Test
-    @SuppressWarnings("deprecation")
+    @SuppressWarnings("removal")
     void conflictTest3() {
         var address = new Address();
         address.setPostalCode("XY");
@@ -116,7 +116,7 @@ class AddressTest {
     }
 
     @Test
-    @SuppressWarnings("deprecation")
+    @SuppressWarnings("removal")
     void conflictTest4() {
         var address = new Address();
         address.setTown("XY");
@@ -153,7 +153,7 @@ class AddressTest {
     }
 
     @Test
-    @SuppressWarnings("deprecation")
+    @SuppressWarnings("removal")
     void clearTestStructured() {
         Address address1 = createStructuredAddress();
         address1.clear();
@@ -169,7 +169,7 @@ class AddressTest {
     }
 
     @Test
-    @SuppressWarnings("deprecation")
+    @SuppressWarnings("removal")
     void clearTestCombined() {
         Address address1 = createCombinedElementAddress();
         address1.clear();
@@ -222,7 +222,7 @@ class AddressTest {
         return address;
     }
 
-    @SuppressWarnings("deprecation")
+    @SuppressWarnings("removal")
     private Address createCombinedElementAddress() {
         var address = new Address();
         address.setName("Cornelia Singer");

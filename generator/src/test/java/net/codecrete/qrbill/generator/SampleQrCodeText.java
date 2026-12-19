@@ -223,7 +223,7 @@ class SampleQrCodeText {
             "EPD"
     };
 
-    @SuppressWarnings("deprecation")
+    @SuppressWarnings("removal")
     static Bill getBillData4() {
         var bill = new Bill();
         bill.getFormat().setLanguage(Language.EN);
@@ -282,7 +282,7 @@ class SampleQrCodeText {
             "EPD"
     };
 
-    @SuppressWarnings("deprecation")
+    @SuppressWarnings("removal")
     static Bill getBillData5() {
         var bill = new Bill();
         bill.getFormat().setLanguage(Language.EN);

@@ -115,7 +115,7 @@ public class SampleData {
         return bill;
     }
 
-    @SuppressWarnings("deprecation")
+    @SuppressWarnings("removal")
     public static Bill getExample5() {
         var bill = new Bill();
         bill.getFormat().setLanguage(Language.RM);
@@ -140,7 +140,7 @@ public class SampleData {
         return bill;
     }
 
-    @SuppressWarnings("deprecation")
+    @SuppressWarnings("removal")
     public static Bill getExample6() {
         var bill = new Bill();
         bill.getFormat().setLanguage(Language.EN);
@@ -158,7 +158,7 @@ public class SampleData {
         return bill;
     }
 
-    @SuppressWarnings("deprecation")
+    @SuppressWarnings("removal")
     public static Bill getExample7() {
         var bill = new Bill();
         bill.getFormat().setLanguage(Language.DE);

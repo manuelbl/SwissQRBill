@@ -17,7 +17,7 @@ import java.util.Locale;
 /**
  * Canvas for generating SVG files.
  */
-@SuppressWarnings("java:S1192")
+@SuppressWarnings({"java:S1192", "RedundantThrows"})
 public class SVGCanvas extends AbstractCanvas implements ByteArrayResult {
 
     private final ByteArrayOutputStream buffer;
@@ -52,13 +52,12 @@ public class SVGCanvas extends AbstractCanvas implements ByteArrayResult {
         buffer = new ByteArrayOutputStream();
         stream = new OutputStreamWriter(buffer, StandardCharsets.UTF_8);
         stream.write("""
-                <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-                <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+                <?xml version="1.0" encoding="UTF-8"?>
                 <svg width=\"""");
         stream.write(formatNumber(width));
         stream.write("mm\" height=\"");
         stream.write(formatNumber(height));
-        stream.write("mm\" version=\"1.1\" viewBox=\"0 0 ");
+        stream.write("mm\" viewBox=\"0 0 ");
         stream.write(formatCoordinate(width));
         stream.write(" ");
         stream.write(formatCoordinate(height));

@@ -162,7 +162,7 @@ public class BillTextFormatter {
         return createAmountFormatter().format(amount);
     }
 
-    @SuppressWarnings("deprecation")
+    @SuppressWarnings("removal")
     private static String formatAddressForDisplay(Address address, boolean withCountryCode) {
         var sb = new StringBuilder();
         sb.append(address.getName());
@@ -229,7 +229,7 @@ public class BillTextFormatter {
         return address != null && !format.getLocalCountryCode().equals(address.getCountryCode());
     }
 
-    @SuppressWarnings("deprecation")
+    @SuppressWarnings("removal")
     private Address createReducedAddress(Address address) {
         // Address without street / house number
         var reducedAddress = new Address();

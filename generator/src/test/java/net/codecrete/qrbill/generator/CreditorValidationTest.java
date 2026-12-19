@@ -131,7 +131,7 @@ class CreditorValidationTest extends BillDataValidationBase {
     }
 
     @Test
-    @SuppressWarnings("deprecation")
+    @SuppressWarnings("removal")
     void creditorWithConflictingAddress() {
         bill = SampleData.getExample1();
         bill.getCreditor().setAddressLine1("Conflict");
