@@ -596,13 +596,12 @@ public class PDFCanvas extends AbstractCanvas implements ByteArrayResult {
 
     private void closeContentStream() throws IOException {
         if (contentStream != null) {
+            // restore to default state
             contentStream.restoreGraphicsState();
 
             if (isContentStreamOwned) {
                 contentStream.close();
             } else {
-                // restore to default state
-                contentStream.restoreGraphicsState();
                 // restore to state before creating this instance
                 contentStream.restoreGraphicsState();
             }

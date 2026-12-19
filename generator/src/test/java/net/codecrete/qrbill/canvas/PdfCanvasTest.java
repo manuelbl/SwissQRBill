@@ -11,6 +11,8 @@ import net.codecrete.qrbill.generator.OutputSize;
 import net.codecrete.qrbill.generator.QRBill;
 import net.codecrete.qrbill.testhelper.FileComparison;
 import net.codecrete.qrbill.testhelper.SampleData;
+import org.apache.pdfbox.contentstream.operator.Operator;
+import org.apache.pdfbox.pdfparser.PDFStreamParser;
 import org.apache.pdfbox.pdmodel.PDDocument;
 import org.apache.pdfbox.pdmodel.PDPage;
 import org.apache.pdfbox.pdmodel.PDPageContentStream;
@@ -27,6 +29,9 @@ import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * Unit tests for generating QR bills as PDF
@@ -147,6 +152,8 @@ class PdfCanvasTest {
                 stream.endText();
             }
 
+            assertGraphicsStateBalanced(page);
+
             Path path = Files.createTempFile("pdfcanvas-", ".pdf");
             try {
                 document.save(path.toFile());
@@ -155,6 +162,25 @@ class PdfCanvasTest {
                 Files.deleteIfExists(path);
             }
         }
+    }
+
+    /**
+     * Asserts that each restore graphics state operator (Q) has a matching save operator (q).
+     */
+    private static void assertGraphicsStateBalanced(PDPage page) throws IOException {
+        var parser = new PDFStreamParser(page);
+        var depth = 0;
+        for (Object token : parser.parse()) {
+            if (token instanceof Operator operator) {
+                if (operator.getName().equals("q")) {
+                    depth += 1;
+                } else if (operator.getName().equals("Q")) {
+                    depth -= 1;
+                    assertTrue(depth >= 0, "restore graphics state without matching save");
+                }
+            }
+        }
+        assertEquals(0, depth, "unbalanced save/restore graphics state");
     }
 
     @Test
