@@ -56,9 +56,9 @@ public class AppendToPDF {
 
         // Set debtor
         Address debtor = new Address();
-        debtor.setName("Machina Futura AG");
-        debtor.setStreet("Alte Fabrik");
-        debtor.setHouseNo("3A");
+        debtor.setName("Ioana Ștefănescu");
+        debtor.setStreet("Sägereistrasse");
+        debtor.setHouseNo("12");
         debtor.setPostalCode("8400");
         debtor.setTown("Winterthur");
         debtor.setCountryCode("CH");
