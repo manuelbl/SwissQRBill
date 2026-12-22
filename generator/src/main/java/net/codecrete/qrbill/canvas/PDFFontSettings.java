@@ -3,11 +3,10 @@ package net.codecrete.qrbill.canvas;
 import java.nio.file.Path;
 
 /**
- * Sets the font to use for a PDF canvas.
- *
+ * Font settings for a PDF canvas.
  * <p>
  * To render a QR bill to a PDF document, a regular and a bold font face are needed. According to the Swiss
- * QR bill specification, only the non-serif fonts Helvetica, Arial, Liberation Sans and Frutiger are allowed.
+ * QR bill specification, only the sans-serif fonts Helvetica, Arial, Liberation Sans and Frutiger are allowed.
  * </p>
  * <p>
  * There are three options for fonts:
@@ -15,18 +14,18 @@ import java.nio.file.Path;
  * <ul>
  *     <li>
  *     Use the standard Helvetica font. It does not need to be embedded in the PDF document
- *     as it is supported by all PDF viewers. However, it only covers the WinANSI character set.
- *     This is sufficient for the <i>Latin 1 Subset</i> character set but not for the
+ *     as it is supported by all PDF viewers. However, it only covers the WinAnsi character set.
+ *     This is sufficient for the <i>Latin-1 Subset</i> character set but not for the
  *     <i>Extended Latin</i> character set.
  *     </li>
  *     <li>
  *     Use the Liberation Sans font that comes with this library. It covers a wide range of characters and
  *     is sufficient for the <i>Extended Latin</i> character set. The subset of used characters will be
- *     embedded in the PDF document. The font has been published under SIL OPEN FONT LICENSE Version 1.1
- *     and is free for use.
+ *     embedded in the PDF document. The font has been published under the SIL Open Font License, Version 1.1,
+ *     and is free to use.
  *     </li>
  *     <li>
- *     Provide paths to a regular and bold font face in TrueType format. The subset of the used characters will be
+ *     Provide paths to a regular and a bold font face in TrueType format. The subset of used characters will be
  *     embedded in the PDF document.
  *     </li>
  * </ul>
@@ -55,7 +54,8 @@ public class PDFFontSettings {
      * register a custom font mapper with {@code org.apache.pdfbox.pdmodel.font.FontMappers.set(FontMapper)}
      * before creating the first PDF. Note that the font mapper applies to all PDFBox usage in the JVM process.
      * </p>
-     * @return font settings instance
+     *
+     * @return the font settings instance
      */
     public static PDFFontSettings standardHelvetica() {
         return new PDFFontSettings(FontEmbedding.STANDARD_HELVETICA, "Helvetica", null, null);
@@ -63,7 +63,8 @@ public class PDFFontSettings {
 
     /**
      * Creates a font settings instance for the Liberation Sans font.
-     * @return font settings instance
+     *
+     * @return the font settings instance
      */
     public static PDFFontSettings embeddedLiberationSans() {
         return new PDFFontSettings(FontEmbedding.EMBEDDED_LIBERATION_SANS, "Liberation Sans", null, null);
@@ -72,28 +73,31 @@ public class PDFFontSettings {
     /**
      * Creates a font settings instance for a custom font.
      * <p>
-     * The font family name is used to determine what font information to use for calculating line breaks.
+     * The font family name determines which font metrics are used for calculating line breaks.
      * </p>
-     * @param fontFamily font family name
-     * @param regularFontPath path to the regular font face in TrueType format
-     * @param boldFontPath path to the bold font face in TrueType format
-     * @return font settings instance
+     *
+     * @param fontFamily      the font family name
+     * @param regularFontPath the path to the regular font face in TrueType format
+     * @param boldFontPath    the path to the bold font face in TrueType format
+     * @return the font settings instance
      */
     public static PDFFontSettings embeddedCustomFont(String fontFamily, Path regularFontPath, Path boldFontPath) {
         return new PDFFontSettings(FontEmbedding.EMBEDDED_CUSTOM, fontFamily, regularFontPath, boldFontPath);
     }
 
     /**
-     * Gets the font embedding.
-     * @return font embedding option
+     * Gets the font embedding option.
+     *
+     * @return the font embedding option
      */
     public FontEmbedding getFontEmbedding() {
         return fontEmbedding;
     }
 
     /**
-     * Gets the font family name relevant for calculating line breaks.
-     * @return font family name
+     * Gets the font family name used for calculating line breaks.
+     *
+     * @return the font family name
      */
     public String getFontFamily() {
         return fontFamily;
@@ -101,7 +105,8 @@ public class PDFFontSettings {
 
     /**
      * Gets the path to the regular font face in TrueType format.
-     * @return font path
+     *
+     * @return the font path
      */
     public Path getRegularFontPath() {
         return regularFontPath;
@@ -109,7 +114,8 @@ public class PDFFontSettings {
 
     /**
      * Gets the path to the bold font face in TrueType format.
-     * @return font path
+     *
+     * @return the font path
      */
     public Path getBoldFontPath() {
         return boldFontPath;
@@ -128,7 +134,7 @@ public class PDFFontSettings {
          */
         EMBEDDED_LIBERATION_SANS,
         /**
-         * Custom font provided by caller, with embedding.
+         * Custom font provided by the caller, with embedding.
          */
         EMBEDDED_CUSTOM
     }

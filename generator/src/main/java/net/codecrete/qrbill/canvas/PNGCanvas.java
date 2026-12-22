@@ -24,8 +24,8 @@ import java.util.Iterator;
 /**
  * Canvas for generating PNG files.
  * <p>
- * PNGs are not an optimal file format for QR bills. Vector formats such as SVG
- * or PDF are of better quality and use far less processing power to generate.
+ * PNG is not an optimal file format for QR bills. Vector formats such as SVG
+ * or PDF provide better quality and need far less processing power to generate.
  * </p>
  */
 public class PNGCanvas extends Graphics2DCanvas implements ByteArrayResult {
@@ -46,10 +46,10 @@ public class PNGCanvas extends Graphics2DCanvas implements ByteArrayResult {
      * The first font family in the list is used.
      * </p>
      *
-     * @param width          image width, in mm
-     * @param height         image height, in mm
-     * @param resolution     resolution of the result (in dpi)
-     * @param fontFamilyList list of font families (comma separated, CSS syntax)
+     * @param width          the image width, in mm
+     * @param height         the image height, in mm
+     * @param resolution     the resolution of the result (in dpi)
+     * @param fontFamilyList the list of font families (comma-separated, CSS syntax)
      */
     public PNGCanvas(double width, double height, int resolution, String fontFamilyList) {
         super(fontFamilyList);
@@ -89,7 +89,7 @@ public class PNGCanvas extends Graphics2DCanvas implements ByteArrayResult {
      * Writes the resulting PNG image to the specified output stream.
      *
      * @param os the output stream
-     * @throws IOException thrown if the image cannot be written
+     * @throws IOException if the image cannot be written
      */
     public void writeTo(OutputStream os) throws IOException {
         graphics.dispose();
@@ -103,7 +103,7 @@ public class PNGCanvas extends Graphics2DCanvas implements ByteArrayResult {
      * Saves the resulting PNG image to the specified path.
      *
      * @param path the path to write to
-     * @throws IOException thrown if the image cannot be written
+     * @throws IOException if the image cannot be written
      */
     public void saveAs(Path path) throws IOException {
         graphics.dispose();

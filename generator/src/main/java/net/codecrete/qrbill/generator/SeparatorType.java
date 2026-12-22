@@ -7,35 +7,35 @@
 package net.codecrete.qrbill.generator;
 
 /**
- * Separator type above and between payment part and receipt
+ * Type of separator lines drawn above and between the payment part and the receipt.
  */
 public enum SeparatorType {
     /**
-     * No separators are drawn (because paper has perforation)
+     * No separators are drawn (e.g., because the paper is perforated).
      */
     NONE,
     /**
-     * Solid lines are drawn
+     * Solid lines are drawn.
      */
     SOLID_LINE,
     /**
-     * Solid lines with a scissor symbol are drawn
+     * Solid lines with a scissors symbol are drawn.
      */
     SOLID_LINE_WITH_SCISSORS,
     /**
-     * Dashed lines are drawn
+     * Dashed lines are drawn.
      */
     DASHED_LINE,
     /**
-     * Dashed lines with a scissor symbol are drawn
+     * Dashed lines with a scissors symbol are drawn.
      */
     DASHED_LINE_WITH_SCISSORS,
     /**
-     * Dotted lines are drawn
+     * Dotted lines are drawn.
      */
     DOTTED_LINE,
     /**
-     * Dotted lines with a scissor symbol are drawn
+     * Dotted lines with a scissors symbol are drawn.
      */
     DOTTED_LINE_WITH_SCISSORS,
 }

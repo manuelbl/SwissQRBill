@@ -36,12 +36,12 @@ import java.nio.file.Path;
 public class PDFCanvas extends AbstractCanvas implements ByteArrayResult {
 
     /**
-     * Add the QR bill on the last page of the PDF document.
+     * Page number for adding the QR bill to the last page of the PDF document.
      */
     public static final int LAST_PAGE = -1;
 
     /**
-     * Add the QR bill on a new page at the end of the PDF document.
+     * Page number for adding the QR bill to a new page at the end of the PDF document.
      */
     public static final int NEW_PAGE_AT_END = -2;
 
@@ -76,16 +76,16 @@ public class PDFCanvas extends AbstractCanvas implements ByteArrayResult {
      * <p>
      * Call {@link net.codecrete.qrbill.generator.QRBill#draw(Bill, Canvas)} to draw
      * the QR bill to this canvas. It will be drawn at the origin of the page,
-     * i.e. the bottom left corner of the bill will be in the bottom left corner of the page.
+     * i.e., the bottom left corner of the bill will be in the bottom left corner of the page.
      * </p>
      * <p>
      * For text, the Liberation Sans font included in this library will be used. The subset of used
      * characters is embedded in the PDF file. It covers the <i>Extended Latin</i> character set.
      * </p>
      *
-     * @param width  page width, in mm
-     * @param height page height, in mm
-     * @throws IOException thrown if the creation fails
+     * @param width  the page width, in mm
+     * @param height the page height, in mm
+     * @throws IOException if the creation fails
      */
     public PDFCanvas(double width, double height) throws IOException {
         this(width, height, PDFFontSettings.embeddedLiberationSans());
@@ -101,16 +101,16 @@ public class PDFCanvas extends AbstractCanvas implements ByteArrayResult {
      * <p>
      * Call {@link net.codecrete.qrbill.generator.QRBill#draw(Bill, Canvas)} to draw
      * the QR bill to this canvas. It will be drawn at the origin of the page,
-     * i.e. the bottom left corner of the bill will be in the bottom left corner of the page.
+     * i.e., the bottom left corner of the bill will be in the bottom left corner of the page.
      * </p>
      * <p>
-     * Font settings specify what font to use and whether to embed the font in the PDF file.
+     * The font settings specify which font to use and whether to embed the font in the PDF file.
      * </p>
      *
-     * @param width  page width, in mm
-     * @param height page height, in mm
-     * @param fontSettings font settings
-     * @throws IOException thrown if the creation fails
+     * @param width  the page width, in mm
+     * @param height the page height, in mm
+     * @param fontSettings the font settings
+     * @throws IOException if the creation fails
      */
     public PDFCanvas(double width, double height, PDFFontSettings fontSettings) throws IOException {
         document = new PDDocument();
@@ -129,12 +129,12 @@ public class PDFCanvas extends AbstractCanvas implements ByteArrayResult {
      * The QR bill can either be added to an existing page by specifying the page number
      * of an existing page (or {@link #LAST_PAGE}), or it can be added to a new page
      * at the end of the document (see {@link #NEW_PAGE_AT_END}). If a new page is added,
-     * it will have A4 portrait format.
+     * it will be A4 in portrait orientation.
      * </p>
      * <p>
      * Call {@link net.codecrete.qrbill.generator.QRBill#draw(Bill, Canvas)} to draw
      * the QR bill to this canvas. It will be drawn at the origin of the page,
-     * i.e. the bottom left corner of the bill will be in the bottom left corner of the page.
+     * i.e., the bottom left corner of the bill will be in the bottom left corner of the page.
      * </p>
      * <p>
      * The new PDF file can later be retrieved as a byte array (see {@link #toByteArray()})
@@ -145,9 +145,9 @@ public class PDFCanvas extends AbstractCanvas implements ByteArrayResult {
      * characters is embedded in the PDF file. It covers the <i>Extended Latin</i> character set.
      * </p>
      *
-     * @param path   path to existing PDF document
+     * @param path   the path to the existing PDF document
      * @param pageNo the zero-based number of the page the QR bill should be added to
-     * @throws IOException thrown if the creation fails
+     * @throws IOException if the creation fails
      */
     public PDFCanvas(Path path, int pageNo) throws IOException {
         this(path, pageNo, PDFFontSettings.embeddedLiberationSans());
@@ -159,25 +159,25 @@ public class PDFCanvas extends AbstractCanvas implements ByteArrayResult {
      * The QR bill can either be added to an existing page by specifying the page number
      * of an existing page (or {@link #LAST_PAGE}), or it can be added to a new page
      * at the end of the document (see {@link #NEW_PAGE_AT_END}). If a new page is added,
-     * it will have A4 portrait format.
+     * it will be A4 in portrait orientation.
      * </p>
      * <p>
      * Call {@link net.codecrete.qrbill.generator.QRBill#draw(Bill, Canvas)} to draw
      * the QR bill to this canvas. It will be drawn at the origin of the page,
-     * i.e. the bottom left corner of the bill will be in the bottom left corner of the page.
+     * i.e., the bottom left corner of the bill will be in the bottom left corner of the page.
      * </p>
      * <p>
      * The new PDF file can later be retrieved as a byte array (see {@link #toByteArray()})
      * or written to an output stream (see {@link #writeTo(OutputStream)}).
      * </p>
      * <p>
-     * Font settings specify what font to use and whether to embed the font in the PDF file.
+     * The font settings specify which font to use and whether to embed the font in the PDF file.
      * </p>
      *
-     * @param path   path to existing PDF document
+     * @param path   the path to the existing PDF document
      * @param pageNo the zero-based number of the page the QR bill should be added to
-     * @param fontSettings font settings
-     * @throws IOException thrown if the creation fails
+     * @param fontSettings the font settings
+     * @throws IOException if the creation fails
      */
     public PDFCanvas(Path path, int pageNo, PDFFontSettings fontSettings) throws IOException {
         document = Loader.loadPDF(path.toFile());
@@ -193,12 +193,12 @@ public class PDFCanvas extends AbstractCanvas implements ByteArrayResult {
      * The QR bill can either be added to an existing page by specifying the page number
      * of an existing page (or {@link #LAST_PAGE}), or it can be added to a new page
      * at the end of the document (see {@link #NEW_PAGE_AT_END}). If a new page is added,
-     * it will have A4 portrait format.
+     * it will be A4 in portrait orientation.
      * </p>
      * <p>
      * Call {@link net.codecrete.qrbill.generator.QRBill#draw(Bill, Canvas)} to draw
      * the QR bill to this canvas. It will be drawn at the origin of the page,
-     * i.e. the bottom left corner of the bill will be in the bottom left corner of the page.
+     * i.e., the bottom left corner of the bill will be in the bottom left corner of the page.
      * </p>
      * <p>
      * The new PDF file can later be retrieved as a byte array (see {@link #toByteArray()})
@@ -209,9 +209,9 @@ public class PDFCanvas extends AbstractCanvas implements ByteArrayResult {
      * characters is embedded in the PDF file. It covers the <i>Extended Latin</i> character set.
      * </p>
      *
-     * @param pdfDocument binary array containing PDF document
+     * @param pdfDocument the byte array containing the PDF document
      * @param pageNo      the zero-based number of the page the QR bill should be added to
-     * @throws IOException thrown if the creation fails
+     * @throws IOException if the creation fails
      */
     public PDFCanvas(byte[] pdfDocument, int pageNo) throws IOException {
         this(pdfDocument, pageNo, PDFFontSettings.embeddedLiberationSans());
@@ -223,25 +223,25 @@ public class PDFCanvas extends AbstractCanvas implements ByteArrayResult {
      * The QR bill can either be added to an existing page by specifying the page number
      * of an existing page (or {@link #LAST_PAGE}), or it can be added to a new page
      * at the end of the document (see {@link #NEW_PAGE_AT_END}). If a new page is added,
-     * it will have A4 portrait format.
+     * it will be A4 in portrait orientation.
      * </p>
      * <p>
      * Call {@link net.codecrete.qrbill.generator.QRBill#draw(Bill, Canvas)} to draw
      * the QR bill to this canvas. It will be drawn at the origin of the page,
-     * i.e. the bottom left corner of the bill will be in the bottom left corner of the page.
+     * i.e., the bottom left corner of the bill will be in the bottom left corner of the page.
      * </p>
      * <p>
      * The new PDF file can later be retrieved as a byte array (see {@link #toByteArray()})
      * or written to an output stream (see {@link #writeTo(OutputStream)}).
      * </p>
      * <p>
-     * Font settings specify what font to use and whether to embed the font in the PDF file.
+     * The font settings specify which font to use and whether to embed the font in the PDF file.
      * </p>
      *
-     * @param pdfDocument binary array containing PDF document
+     * @param pdfDocument the byte array containing the PDF document
      * @param pageNo      the zero-based number of the page the QR bill should be added to
-     * @param fontSettings font settings
-     * @throws IOException thrown if the creation fails
+     * @param fontSettings the font settings
+     * @throws IOException if the creation fails
      */
     public PDFCanvas(byte[] pdfDocument, int pageNo, PDFFontSettings fontSettings) throws IOException {
         document = Loader.loadPDF(pdfDocument);
@@ -257,27 +257,27 @@ public class PDFCanvas extends AbstractCanvas implements ByteArrayResult {
      * The QR bill can either be added to an existing page by specifying the page number
      * of an existing page (or {@link #LAST_PAGE}), or it can be added to a new page
      * at the end of the document (see {@link #NEW_PAGE_AT_END}). If a new page is added,
-     * it will have A4 portrait format.
+     * it will be A4 in portrait orientation.
      * </p>
      * <p>
      * Call {@link net.codecrete.qrbill.generator.QRBill#draw(Bill, Canvas)} to draw
      * the QR bill to this canvas. It will be drawn at the origin of the page,
-     * i.e. the bottom left corner of the bill will be in the bottom left corner of the page.
+     * i.e., the bottom left corner of the bill will be in the bottom left corner of the page.
      * </p>
      * <p>
      * The PDF document must have been opened with the appropriate PDFBox method,
      * and it must be saved with a PDFBox method. Before saving it, this instance must
      * be closed (see {@link #close()}). The instance methods {@link #toByteArray()}
-     * and {@link #writeTo(OutputStream)} may not be used and will throw an exception.
+     * and {@link #writeTo(OutputStream)} must not be used, as they throw an exception.
      * </p>
      * <p>
      * For text, the Liberation Sans font included in this library will be used. The subset of used
      * characters is embedded in the PDF file. It covers the <i>Extended Latin</i> character set.
      * </p>
      *
-     * @param pdfDocument PDF document
+     * @param pdfDocument the PDF document
      * @param pageNo      the zero-based number of the page the QR bill should be added to
-     * @throws IOException thrown if the creation fails
+     * @throws IOException if the creation fails
      */
     public PDFCanvas(PDDocument pdfDocument, int pageNo) throws IOException {
         this(pdfDocument, pageNo, PDFFontSettings.embeddedLiberationSans());
@@ -289,27 +289,27 @@ public class PDFCanvas extends AbstractCanvas implements ByteArrayResult {
      * The QR bill can either be added to an existing page by specifying the page number
      * of an existing page (or {@link #LAST_PAGE}), or it can be added to a new page
      * at the end of the document (see {@link #NEW_PAGE_AT_END}). If a new page is added,
-     * it will have A4 portrait format.
+     * it will be A4 in portrait orientation.
      * </p>
      * <p>
      * Call {@link net.codecrete.qrbill.generator.QRBill#draw(Bill, Canvas)} to draw
      * the QR bill to this canvas. It will be drawn at the origin of the page,
-     * i.e. the bottom left corner of the bill will be in the bottom left corner of the page.
+     * i.e., the bottom left corner of the bill will be in the bottom left corner of the page.
      * </p>
      * <p>
      * The PDF document must have been opened with the appropriate PDFBox method,
      * and it must be saved with a PDFBox method. Before saving it, this instance must
      * be closed (see {@link #close()}). The instance methods {@link #toByteArray()}
-     * and {@link #writeTo(OutputStream)} may not be used and will throw an exception.
+     * and {@link #writeTo(OutputStream)} must not be used, as they throw an exception.
      * </p>
      * <p>
-     * Font settings specify what font to use and whether to embed the font in the PDF file.
+     * The font settings specify which font to use and whether to embed the font in the PDF file.
      * </p>
      *
-     * @param pdfDocument PDF document
+     * @param pdfDocument the PDF document
      * @param pageNo      the zero-based number of the page the QR bill should be added to
-     * @param fontSettings font settings
-     * @throws IOException thrown if the creation fails
+     * @param fontSettings the font settings
+     * @throws IOException if the creation fails
      */
     public PDFCanvas(PDDocument pdfDocument, int pageNo, PDFFontSettings fontSettings) throws IOException {
         configureFonts(pdfDocument, fontSettings);
@@ -323,11 +323,11 @@ public class PDFCanvas extends AbstractCanvas implements ByteArrayResult {
      * <p>
      * Call {@link net.codecrete.qrbill.generator.QRBill#draw(Bill, Canvas)} to draw
      * the QR bill to this canvas. It will be drawn at the current origin of the page,
-     * i.e. the bottom left corner of the bill will be at the origin. The current
+     * i.e., the bottom left corner of the bill will be at the origin. The current
      * transformation matrix (CTM) is also applied.
      * </p>
      * <p>
-     * The PDF document and PDF content stream must have been opened with the appropriate PDFBox method.
+     * The PDF document and the PDF content stream must have been opened with the appropriate PDFBox method.
      * The content stream must belong to a page of the specified document, as the fonts are added
      * to this document. Do not access the PDF document or page content stream until this instance
      * has been closed (see {@link #close()}). Closing it will also reset the graphics state to the
@@ -335,13 +335,13 @@ public class PDFCanvas extends AbstractCanvas implements ByteArrayResult {
      * so save it with a PDFBox method after closing this instance and the content stream.
      * </p>
      * <p>
-     * Font settings specify what font to use and whether to embed the font in the PDF file.
+     * The font settings specify which font to use and whether to embed the font in the PDF file.
      * </p>
      *
-     * @param pdfDocument   PDF document the content stream belongs to
-     * @param contentStream PDF page content stream
-     * @param fontSettings  font settings
-     * @throws IOException thrown if the creation fails
+     * @param pdfDocument   the PDF document the content stream belongs to
+     * @param contentStream the PDF page content stream
+     * @param fontSettings  the font settings
+     * @throws IOException if the creation fails
      */
     public PDFCanvas(PDDocument pdfDocument, PDPageContentStream contentStream, PDFFontSettings fontSettings)
             throws IOException {
@@ -557,12 +557,12 @@ public class PDFCanvas extends AbstractCanvas implements ByteArrayResult {
      * Gets the resulting graphics as a byte array.
      * <p>
      * This method may only be called if the PDF document has been opened or created by this instance.
-     * It may not be called if this instance was created by {@link #PDFCanvas(PDDocument, int)}
+     * It must not be called if this instance was created by {@link #PDFCanvas(PDDocument, int)}
      * or {@link #PDFCanvas(PDDocument, PDPageContentStream, PDFFontSettings)}.
      * </p>
      *
      * @return the byte array
-     * @throws IOException thrown if the construction of the byte array fails
+     * @throws IOException if the construction of the byte array fails
      */
     @Override
     public byte[] toByteArray() throws IOException {
@@ -580,12 +580,12 @@ public class PDFCanvas extends AbstractCanvas implements ByteArrayResult {
      * Writes the resulting PDF document to the specified output stream.
      * <p>
      * This method may only be called if the PDF document has been opened or created by this instance.
-     * It may not be called if this instance was created by {@link #PDFCanvas(PDDocument, int)}
+     * It must not be called if this instance was created by {@link #PDFCanvas(PDDocument, int)}
      * or {@link #PDFCanvas(PDDocument, PDPageContentStream, PDFFontSettings)}.
      * </p>
      *
      * @param os the output stream
-     * @throws IOException thrown if the image cannot be written
+     * @throws IOException if the PDF document cannot be written
      */
     public void writeTo(OutputStream os) throws IOException {
         if (document == null)
@@ -599,12 +599,12 @@ public class PDFCanvas extends AbstractCanvas implements ByteArrayResult {
      * Saves the resulting PDF document to the specified path.
      * <p>
      * This method may only be called if the PDF document has been opened or created by this instance.
-     * It may not be called if this instance was created by {@link #PDFCanvas(PDDocument, int)}
+     * It must not be called if this instance was created by {@link #PDFCanvas(PDDocument, int)}
      * or {@link #PDFCanvas(PDDocument, PDPageContentStream, PDFFontSettings)}.
      * </p>
      *
      * @param path the path to write to
-     * @throws IOException thrown if the image cannot be written
+     * @throws IOException if the PDF document cannot be written
      */
     public void saveAs(Path path) throws IOException {
         if (document == null)

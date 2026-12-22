@@ -12,7 +12,7 @@ import java.util.Locale;
 import static net.codecrete.qrbill.generator.Strings.whiteSpaceRemoved;
 
 /**
- * Field validations related to Swiss Payment standards
+ * Field validations related to the Swiss Payment Standards.
  */
 public class Payments {
 
@@ -26,8 +26,9 @@ public class Payments {
      * This method does not attempt to deal with accents and umlauts built from two code points. It will
      * return {@code false} if the text contains such characters.
      * </p>
-     * @param text text to check, possibly {@code null}
-     * @param characterSet character set specifying valid characters
+     *
+     * @param text         the text to check, possibly {@code null}
+     * @param characterSet the character set specifying the valid characters
      * @return {@code true} if the text is valid, {@code false} otherwise
      */
     public static boolean isValidText(String text, SPSCharacterSet characterSet) {
@@ -35,13 +36,13 @@ public class Payments {
     }
 
     /**
-     * Validates if the string is a valid IBAN number
+     * Checks if the string is a valid IBAN.
      * <p>
-     * The string is checked for valid characters, valid length and for a valid
-     * check digit. White space is ignored.
+     * The string is checked for valid characters, a valid length and a valid
+     * check digit. Whitespace is ignored.
      * </p>
      *
-     * @param iban IBAN to validate
+     * @param iban the IBAN to validate
      * @return {@code true} if the IBAN is valid, {@code false} otherwise
      */
     public static boolean isValidIBAN(String iban) {
@@ -78,7 +79,7 @@ public class Payments {
      * Thus, they must have the format "CH..30...", "CH..31...", "LI..30..." or "LI..31...".
      * </p>
      *
-     * @param iban account number to check
+     * @param iban the account number to check
      * @return {@code true} for valid QR-IBANs, {@code false} otherwise
      */
     public static boolean isQRIBAN(String iban) {
@@ -92,12 +93,12 @@ public class Payments {
     /**
      * Formats an IBAN or creditor reference by inserting spaces.
      * <p>
-     * Spaces are inserted to form groups of 4 letters/digits. If a group of less
+     * Spaces are inserted to form groups of 4 letters/digits. If a group of fewer
      * than 4 letters/digits is needed, it appears at the end.
      * </p>
      *
-     * @param iban IBAN or creditor reference without spaces
-     * @return formatted IBAN or creditor reference
+     * @param iban the IBAN or creditor reference without spaces
+     * @return the formatted IBAN or creditor reference
      */
     public static String formatIBAN(String iban) {
         var sb = new StringBuilder(25);
@@ -115,13 +116,13 @@ public class Payments {
     }
 
     /**
-     * Validates if the string is a valid ISO 11649 reference number.
+     * Checks if the string is a valid ISO 11649 reference number.
      * <p>
-     * The string is checked for valid characters, valid length and a valid check
-     * digit. White space is ignored.
+     * The string is checked for valid characters, a valid length and a valid check
+     * digit. Whitespace is ignored.
      * </p>
      *
-     * @param reference ISO 11649 creditor reference to validate
+     * @param reference the ISO 11649 creditor reference to validate
      * @return {@code true} if the creditor reference is valid, {@code false}
      * otherwise
      */
@@ -145,14 +146,14 @@ public class Payments {
     }
 
     /**
-     * Creates a ISO11649 creditor reference from a raw string by prefixing the
+     * Creates an ISO 11649 creditor reference from a raw string by prefixing the
      * string with "RF" and the modulo 97 checksum.
      * <p>
-     * Whitespace is removed from the reference
+     * Whitespace is removed from the reference.
      * </p>
      *
-     * @param rawReference The raw string
-     * @return ISO11649 creditor reference
+     * @param rawReference the raw string
+     * @return the ISO 11649 creditor reference
      * @throws IllegalArgumentException if {@code rawReference} contains invalid
      *                                  characters
      */
@@ -208,16 +209,16 @@ public class Payments {
     private static final int[] MOD_10 = { 0, 9, 4, 6, 8, 2, 7, 1, 3, 5 };
 
     /**
-     * Validates if the string is a valid QR reference.
+     * Checks if the string is a valid QR reference.
      * <p>
      * A valid QR reference is a valid ISR reference.
      * </p>
      * <p>
-     * The string is checked for valid characters, valid length and a valid check
-     * digit. White space is ignored.
+     * The string is checked for valid characters, a valid length and a valid check
+     * digit. Whitespace is ignored.
      * </p>
      *
-     * @param reference QR reference number to validate
+     * @param reference the QR reference number to validate
      * @return {@code true} if the reference number is valid, {@code false}
      * otherwise
      */
@@ -239,14 +240,14 @@ public class Payments {
     }
 
     /**
-     * Creates a QR reference from a raw string by appending the checksum digit
-     * and prepending zeros to make it the correct length.
+     * Creates a QR reference from a raw string by appending the check digit
+     * and prepending zeros to give it the correct length.
      * <p>
-     * Whitespace is removed from the reference
+     * Whitespace is removed from the reference.
      * </p>
      *
-     * @param rawReference The raw string (digits and whitespace only)
-     * @return QR reference
+     * @param rawReference the raw string (digits and whitespace only)
+     * @return the QR reference
      * @throws IllegalArgumentException if {@code rawReference} contains invalid
      *                                  characters
      */
@@ -274,12 +275,12 @@ public class Payments {
     /**
      * Formats a QR reference number by inserting spaces.
      * <p>
-     * Spaces are inserted to create groups of 5 digits. If a group of less than 5
+     * Spaces are inserted to create groups of 5 digits. If a group of fewer than 5
      * digits is needed, it appears at the start of the formatted reference number.
      * </p>
      *
-     * @param refNo reference number without white space
-     * @return formatted reference number
+     * @param refNo the reference number without whitespace
+     * @return the formatted reference number
      */
     public static String formatQRReferenceNumber(String refNo) {
         var len = refNo.length();

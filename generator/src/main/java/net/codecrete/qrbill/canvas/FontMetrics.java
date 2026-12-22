@@ -12,9 +12,8 @@ import java.util.Locale;
 /**
  * Simple font metrics class, independent of graphics subsystems and
  * installed fonts.
- *
  * <p>
- * It supports Helvetica, Arial, Frutiger, Liberation Sans. Kerning and ligatures are not supported.
+ * It supports Helvetica, Arial, Frutiger and Liberation Sans. Kerning and ligatures are not supported.
  * </p>
  */
 public class FontMetrics {
@@ -34,7 +33,7 @@ public class FontMetrics {
     /**
      * Creates a new instance for the first supported font in the specified list.
      *
-     * @param fontFamilyList list of font families
+     * @param fontFamilyList the list of font families (comma-separated)
      */
     public FontMetrics(String fontFamilyList) {
         this.fontFamilyList = fontFamilyList;
@@ -120,7 +119,7 @@ public class FontMetrics {
     /**
      * Gets the font family list.
      *
-     * @return font family list (comma separated)
+     * @return the font family list (comma-separated)
      */
     public String getFontFamilyList() {
         return fontFamilyList;
@@ -129,14 +128,14 @@ public class FontMetrics {
     /**
      * Gets the first font family (from the font family list).
      *
-     * @return first font family
+     * @return the first font family
      */
     public String getFirstFontFamily() {
         return firstFontFamily;
     }
 
     /**
-     * Distance between baseline and top of the highest letter.
+     * Gets the distance between the baseline and the top of the highest letter.
      *
      * @param fontSize the font size (in pt)
      * @return the distance (in mm)
@@ -146,7 +145,7 @@ public class FontMetrics {
     }
 
     /**
-     * Distance between baseline and bottom of letter extending the farthest below the
+     * Gets the distance between the baseline and the bottom of the letter extending the farthest below the
      * baseline.
      *
      * @param fontSize the font size (in pt)
@@ -157,7 +156,7 @@ public class FontMetrics {
     }
 
     /**
-     * Distance between the baselines of two consecutive text lines.
+     * Gets the distance between the baselines of two consecutive text lines.
      *
      * @param fontSize the font size (in pt)
      * @return the distance (in mm)
@@ -286,12 +285,12 @@ public class FontMetrics {
     }
 
     /**
-     * Returns the width of the specified text for the specified font size
+     * Gets the width of the specified text for the specified font size.
      *
-     * @param text     text
-     * @param fontSize font size (in pt)
+     * @param text     the text
+     * @param fontSize the font size (in pt)
      * @param isBold   indicates if the text is in bold or regular weight
-     * @return width (in mm)
+     * @return the width (in mm)
      */
     public double getTextWidth(CharSequence text, int fontSize, boolean isBold) {
         if (isBold)

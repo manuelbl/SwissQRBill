@@ -17,7 +17,7 @@ public interface ByteArrayResult {
      * Gets the resulting graphics as a byte array.
      *
      * @return the byte array
-     * @throws IOException thrown if the construction of the byte array fails
+     * @throws IOException if the construction of the byte array fails
      */
     byte[] toByteArray() throws IOException;
 }

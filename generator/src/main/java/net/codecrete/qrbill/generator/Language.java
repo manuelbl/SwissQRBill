@@ -7,36 +7,31 @@
 package net.codecrete.qrbill.generator;
 
 /**
- * QR bill language
+ * Language of the QR bill.
  * <p>
- * The constant names are the ISO 639-1 language codes (in upper case).
+ * The constant names are the ISO 639-1 language codes (in uppercase).
  * They are used to look up the localized texts.
  * </p>
  */
 public enum Language {
     /**
-     * German
+     * German.
      */
     DE,
     /**
-     * French
+     * French.
      */
     FR,
     /**
-     * Italian
+     * Italian.
      */
     IT,
     /**
      * Romansh.
-     * <p>
-     *     Romansh is not covered by the standard. However, processing problems are unlikely.
-     *     The language only applies to the human-readable part. The QR code and its data are
-     *     language independent.
-     * </p>
      */
     RM,
     /**
-     * English
+     * English.
      */
     EN
 }

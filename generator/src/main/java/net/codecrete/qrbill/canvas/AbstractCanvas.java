@@ -9,7 +9,7 @@ package net.codecrete.qrbill.canvas;
 import java.io.IOException;
 
 /**
- * Abstract base class for simplified implementation of {@code Canvas} classes.
+ * Abstract base class that simplifies the implementation of {@code Canvas} classes.
  * <p>
  * The class mainly implements text measurement and a helper for multi-line text.
  * </p>
@@ -17,7 +17,7 @@ import java.io.IOException;
 public abstract class AbstractCanvas implements Canvas {
 
     /**
-     * Factor for converting mm to points (1/72in)
+     * Factor for converting mm to points (1/72 in).
      */
     protected static final double MM_TO_PT = 72 / 25.4;
 
@@ -38,9 +38,10 @@ public abstract class AbstractCanvas implements Canvas {
     /**
      * Initializes the font metrics information for the specified font.
      * <p>
-     * The first font in the specified list of fonts is used.
+     * The first supported font in the specified list of fonts is used.
      * </p>
-     * @param fontFamilyList list of font families
+     *
+     * @param fontFamilyList the list of font families (comma-separated)
      */
     protected void setupFontMetrics(String fontFamilyList) {
         fontMetrics = new FontMetrics(fontFamilyList);

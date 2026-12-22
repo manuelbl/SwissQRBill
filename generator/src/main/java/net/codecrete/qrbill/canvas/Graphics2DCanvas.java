@@ -15,7 +15,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * Canvas for drawing to a Graphics2D instance.
+ * Canvas for drawing to a {@code Graphics2D} instance.
  */
 public class Graphics2DCanvas extends AbstractCanvas {
 
@@ -34,7 +34,7 @@ public class Graphics2DCanvas extends AbstractCanvas {
      * to initialize it.
      * </p>
      *
-     * @param fontFamily a list of font family names, separated by comma (same syntax as for CSS). The first installed font family will be used.
+     * @param fontFamily a list of font family names, separated by commas (same syntax as in CSS); the first installed font family is used
      */
     public Graphics2DCanvas(String fontFamily) {
         setupFontMetrics(findFontFamily(fontFamily));
@@ -43,17 +43,17 @@ public class Graphics2DCanvas extends AbstractCanvas {
     /**
      * Creates a new instance for the given graphics context.
      * <p>
-     * The offset is specified in the graphics context's coordinate system. Positive y coordinates point downwards.
+     * The offset is specified in the graphics context's coordinate system, where positive y coordinates point downward.
      * </p>
      * <p>
-     * The graphics context is neither owned nor disposed.
+     * The graphics context is not owned by this instance and is not disposed of.
      * </p>
      *
-     * @param graphics graphics context
-     * @param offsetX the x-offset to the bottom left corner of the drawing area, in the graphics context's coordinate system.
-     * @param offsetY the y-offset to the bottom left corner of the drawing area, in the graphics context's coordinate system.
-     * @param scale the conversion factor from mm to the drawing surface coordinate system.
-     * @param fontFamily a list of font family names, separated by comma (same syntax as for CSS). The first installed font family will be used.
+     * @param graphics the graphics context
+     * @param offsetX the x-offset to the bottom left corner of the drawing area, in the graphics context's coordinate system
+     * @param offsetY the y-offset to the bottom left corner of the drawing area, in the graphics context's coordinate system
+     * @param scale the conversion factor from mm to the drawing surface coordinate system
+     * @param fontFamily a list of font family names, separated by commas (same syntax as in CSS); the first installed font family is used
      */
     public Graphics2DCanvas(Graphics2D graphics, float offsetX, float offsetY, float scale, String fontFamily) {
         setupFontMetrics(fontFamily);
@@ -64,9 +64,9 @@ public class Graphics2DCanvas extends AbstractCanvas {
     /**
      * Initializes the canvas with the given graphics context.
      *
-     * @param graphics graphics context
-     * @param ownsGraphics if {@code true}, this instance will own the graphics surface and dispose it on closing
-     * @param scale the conversion factor from mm to the drawing surface coordinate system.
+     * @param graphics the graphics context
+     * @param ownsGraphics if {@code true}, this instance owns the graphics context and disposes of it when it is closed
+     * @param scale the conversion factor from mm to the drawing surface coordinate system
      */
     protected void initGraphics(Graphics2D graphics, boolean ownsGraphics, float scale) {
         this.graphics = graphics;
@@ -92,8 +92,8 @@ public class Graphics2DCanvas extends AbstractCanvas {
      * This method must be called before calling {@link #initGraphics(Graphics2D, boolean, float)}.
      * </p>
      *
-     * @param x the x-offset to the bottom left corner of the drawing area, in the graphics context's coordinate system.
-     * @param y the y-offset to the bottom left corner of the drawing area, in the graphics context's coordinate system.
+     * @param x the x-offset to the bottom left corner of the drawing area, in the graphics context's coordinate system
+     * @param y the y-offset to the bottom left corner of the drawing area, in the graphics context's coordinate system
      */
     protected void setOffset(float x, float y) {
         offsetX = x;

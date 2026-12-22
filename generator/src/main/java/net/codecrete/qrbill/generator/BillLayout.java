@@ -72,7 +72,7 @@ class BillLayout {
         this.graphics = graphics;
         this.formatter = new BillTextFormatter(bill, true);
         this.receiptLeftMargin = Math.min(Math.max(bill.getFormat().getMarginLeft(), MARGIN), 12.0);
-        double ppRightMargin = Math.min(Math.max(bill.getFormat().getMarginRight(), MARGIN), 12.0);
+        var ppRightMargin = Math.min(Math.max(bill.getFormat().getMarginRight(), MARGIN), 12.0);
         this.receiptTextWidth = RECEIPT_TEXT_WIDTH - (receiptLeftMargin - MARGIN);
         this.ppInfoSectionWidth = PP_INFO_SECTION_WIDTH - (ppRightMargin - MARGIN);
         this.paymentPartHoriOffset = bill.getFormat().getOutputSize() == OutputSize.PAYMENT_PART_ONLY ? 0 : RECEIPT_WIDTH;

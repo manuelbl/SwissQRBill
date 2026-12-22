@@ -31,10 +31,10 @@ public class QRCodeText {
 
     /**
      * Gets the text embedded in the QR code (according to the data structure
-     * defined by SIX)
+     * defined by SIX).
      *
-     * @param bill bill data
-     * @return QR code text
+     * @param bill the bill data
+     * @return the QR code text
      */
     public static String create(Bill bill) {
         var qrCodeText = new QRCodeText(bill);
@@ -124,12 +124,12 @@ public class QRCodeText {
     /**
      * Decodes the specified text and returns the bill data.
      * <p>
-     * The Text is assumed to be in the data structured for the QR code defined by
+     * The text is assumed to use the QR code data structure defined by
      * SIX.
      * </p>
      * <p>
      * The returned data is only minimally validated. The format and the header are
-     * checked. Amount and date must be parsable.
+     * checked. The amount and date must be parsable.
      * </p>
      *
      * @param text the text to decode

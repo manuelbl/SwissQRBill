@@ -16,7 +16,7 @@ import java.util.Objects;
 import static net.codecrete.qrbill.generator.Strings.trimmed;
 
 /**
- * QR bill data
+ * QR bill data.
  */
 public class Bill implements Serializable {
 
@@ -33,16 +33,16 @@ public class Bill implements Serializable {
      */
     public static final String REFERENCE_TYPE_QR_REF = "QRR";
     /**
-     * Reference type: creditor reference (ISO 11649)
+     * Reference type: creditor reference (ISO 11649).
      */
     public static final String REFERENCE_TYPE_CRED_REF = "SCOR";
 
     /**
-     * QR bill version
+     * Version of the QR bill standard.
      */
     public enum Version {
         /**
-         * Version 2.0
+         * Version 2.0.
          */
         V2_0
     }
@@ -102,7 +102,7 @@ public class Bill implements Serializable {
     }
 
     /**
-     * Gets the payment amount
+     * Gets the payment amount.
      *
      * @return the amount
      */
@@ -111,7 +111,7 @@ public class Bill implements Serializable {
     }
 
     /**
-     * Gets the payment amount as a {@code Double} instance
+     * Gets the payment amount as a {@code Double} instance.
      *
      * @return the amount
      */
@@ -125,7 +125,7 @@ public class Bill implements Serializable {
     /**
      * Sets the payment amount.
      * <p>
-     * Valid values are between 0.01 and 999,999,999.99
+     * Valid values are between 0.01 and 999,999,999.99.
      * </p>
      *
      * @param amount the amount
@@ -135,7 +135,7 @@ public class Bill implements Serializable {
     }
 
     /**
-     * Sets the payment amount from a {@code Double} solid-line-with_scissors
+     * Sets the payment amount from a {@code Double} instance.
      * <p>
      * The value is saved with a scale of 2.
      * </p>
@@ -182,7 +182,7 @@ public class Bill implements Serializable {
     /**
      * Sets the creditor's account number.
      * <p>
-     * Account numbers must be valid IBANs of a bank of Switzerland or
+     * The account number must be a valid IBAN of a bank in Switzerland or
      * Liechtenstein. Spaces are allowed in the account number.
      * </p>
      *
@@ -204,7 +204,7 @@ public class Bill implements Serializable {
     /**
      * Sets the creditor address.
      *
-     * @param creditor the creditor address.
+     * @param creditor the creditor address
      */
     public void setCreditor(Address creditor) {
         this.creditor = creditor;
@@ -216,7 +216,7 @@ public class Bill implements Serializable {
      * The reference type is automatically set when a payment reference is set.
      * </p>
      *
-     * @return one of the constants REFERENCE_TYPE_xxx.
+     * @return one of the constants {@code REFERENCE_TYPE_xxx}
      * @see #REFERENCE_TYPE_QR_REF
      * @see #REFERENCE_TYPE_CRED_REF
      * @see #REFERENCE_TYPE_NO_REF
@@ -228,11 +228,11 @@ public class Bill implements Serializable {
     /**
      * Sets the type of payment reference.
      * <p>
-     * Usually there is no need to set the reference type as it is
+     * Usually, there is no need to set the reference type, as it is
      * automatically set when a payment reference is set.
      * </p>
      *
-     * @param referenceType one of the constants {@code REFERENCE_TYPE_xx}
+     * @param referenceType one of the constants {@code REFERENCE_TYPE_xxx}
      * @see #REFERENCE_TYPE_QR_REF
      * @see #REFERENCE_TYPE_CRED_REF
      * @see #REFERENCE_TYPE_NO_REF
@@ -255,7 +255,7 @@ public class Bill implements Serializable {
     }
 
     /**
-     * Gets the payment reference
+     * Gets the payment reference.
      *
      * @return the reference
      */
@@ -272,7 +272,7 @@ public class Bill implements Serializable {
      * </p>
      * <p>
      * For non-QR IBANs, the reference is optional. If it is provided,
-     * it must be valid creditor reference according to ISO 11649 ("RFxxxx").
+     * it must be a valid creditor reference according to ISO 11649 ("RFxxxx").
      * </p>
      * <p>
      * Both types of references may contain spaces for formatting.
@@ -288,13 +288,13 @@ public class Bill implements Serializable {
     }
 
     /**
-     * Creates and sets a ISO11649 creditor reference from a raw string by prefixing
-     * the String with "RF" and the modulo 97 checksum.
+     * Creates and sets an ISO 11649 creditor reference from a raw string by prefixing
+     * the string with "RF" and the modulo 97 checksum.
      * <p>
-     * Whitespace is removed from the reference
+     * Whitespace is removed from the reference.
      * </p>
      *
-     * @param rawReference The raw string
+     * @param rawReference the raw string
      * @throws IllegalArgumentException if {@code rawReference} contains invalid characters
      */
     public void createAndSetCreditorReference(String rawReference) {
@@ -302,14 +302,14 @@ public class Bill implements Serializable {
     }
 
     /**
-     * Creates and sets a QR reference from a raw string by appending the checksum digit
-     * and prepending zeros to make it the correct length.
+     * Creates and sets a QR reference from a raw string by appending the check digit
+     * and prepending zeros to give it the correct length.
      * <p>
      * As the QR reference is numeric, the raw string must consist of digits and
      * whitespace only. Whitespace is removed from the reference.
      * </p>
      *
-     * @param rawReference The raw string
+     * @param rawReference the raw string
      * @throws IllegalArgumentException if {@code rawReference} contains invalid characters
      */
     public void createAndSetQRReference(String rawReference) {
@@ -328,9 +328,8 @@ public class Bill implements Serializable {
     /**
      * Sets the debtor's address.
      * <p>
-     * The debtor is optional. If it is omitted, both setting this field to
-     * {@code null} or setting an address with all {@code null} or empty values is
-     * ok.
+     * The debtor is optional. To omit it, either set this field to
+     * {@code null} or set an address with all fields {@code null} or empty.
      * </p>
      *
      * @param debtor the debtor address
@@ -360,40 +359,40 @@ public class Bill implements Serializable {
     /**
      * Gets the additional bill information.
      *
-     * @return bill information
+     * @return the bill information
      */
     public String getBillInformation() {
         return billInformation;
     }
 
     /**
-     * Sets the additional bill information
+     * Sets the additional bill information.
      *
-     * @param billInformation bill information
+     * @param billInformation the bill information
      */
     public void setBillInformation(String billInformation) {
         this.billInformation = billInformation;
     }
 
     /**
-     * Get the alternative schemes.
+     * Gets the alternative schemes.
      * <p>
-     * A maximum of two schemes are allowed.
+     * A maximum of two schemes is allowed.
      * </p>
      *
-     * @return alternative schemes
+     * @return the alternative schemes
      */
     public AlternativeScheme[] getAlternativeSchemes() {
         return alternativeSchemes;
     }
 
     /**
-     * Sets the alternative scheme parameters.
+     * Sets the alternative schemes.
      * <p>
-     * A maximum of two schemes with parameters are allowed.
+     * A maximum of two schemes is allowed.
      * </p>
      *
-     * @param alternativeSchemes alternative payment scheme information
+     * @param alternativeSchemes the alternative payment schemes
      */
     public void setAlternativeSchemes(AlternativeScheme[] alternativeSchemes) {
         this.alternativeSchemes = alternativeSchemes;
@@ -402,7 +401,7 @@ public class Bill implements Serializable {
     /**
      * Gets the bill format.
      *
-     * @return bill format
+     * @return the bill format
      */
     public BillFormat getFormat() {
         return format;
@@ -411,7 +410,7 @@ public class Bill implements Serializable {
     /**
      * Sets the bill format.
      *
-     * @param format bill format
+     * @param format the bill format
      */
     public void setFormat(BillFormat format) {
         this.format = format;
@@ -420,10 +419,11 @@ public class Bill implements Serializable {
     /**
      * Gets the line separator for the QR code data fields.
      * <p>
-     * The default is {@link QrDataSeparator#LF}. There is no need to change it except
-     * for improving compatibility with a non-compliant software processing the QR code data.
+     * The default is {@link QrDataSeparator#LF}. There is no need to change it, except
+     * to improve compatibility with non-compliant software processing the QR code data.
      * </p>
-     * @return the line separator for the QR code data fields.
+     *
+     * @return the line separator for the QR code data fields
      */
     public QrDataSeparator getSeparator() {
         return separator;
@@ -432,10 +432,11 @@ public class Bill implements Serializable {
     /**
      * Sets the line separator for the QR code data fields.
      * <p>
-     * The default is {@link QrDataSeparator#LF}. There is no need to change it except
-     * for improving compatibility with a non-compliant software processing the QR code data.
+     * The default is {@link QrDataSeparator#LF}. There is no need to change it, except
+     * to improve compatibility with non-compliant software processing the QR code data.
      * </p>
-     * @param separator  the line separator for the QR code data fields.
+     *
+     * @param separator the line separator for the QR code data fields
      */
     public void setSeparator(QrDataSeparator separator) {
         this.separator = separator;
@@ -446,7 +447,8 @@ public class Bill implements Serializable {
      * <p>
      * Defaults to {@link SPSCharacterSet#EXTENDED_LATIN}.
      * </p>
-     * @return the character set used for the QR bill data.
+     *
+     * @return the character set used for the QR bill data
      */
     public SPSCharacterSet getCharacterSet() {
         return characterSet;
@@ -457,7 +459,8 @@ public class Bill implements Serializable {
      * <p>
      * Defaults to {@link SPSCharacterSet#EXTENDED_LATIN}.
      * </p>
-     * @param characterSet  the character set used for the QR bill data.
+     *
+     * @param characterSet the character set used for the QR bill data
      */
     public void setCharacterSet(SPSCharacterSet characterSet) {
         this.characterSet = characterSet;

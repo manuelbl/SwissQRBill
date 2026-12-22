@@ -89,12 +89,39 @@ class RemoveWhitespaceTest {
     }
 
     @Test
+    void tabsAndLineBreaks() {
+        assertEquals("abcdef", Strings.whiteSpaceRemoved("\tab\ncd\r\nef\t"));
+    }
+
+    @Test
+    void formFeedAndVerticalTab() {
+        assertEquals("abc", Strings.whiteSpaceRemoved("a\fb\u000bc"));
+    }
+
+    @Test
+    void unicodeSpacesOnly() {
+        assertEquals("", Strings.whiteSpaceRemoved("\u00a0\u2009\u202f\u3000"));
+    }
+
+    @Test
+    void nonWhitespaceUnicodeKept() {
+        // accented letters and zero-width space (format character, not a space separator)
+        var value = "äöü\u200bé";
+        assertSame(value, Strings.whiteSpaceRemoved(value));
+    }
+
+    @Test
+    void unicodeSpaces() {
+        // no-break space, narrow no-break space, thin space, ideographic space
+        assertEquals("CH4431999123000889012", Strings.whiteSpaceRemoved("CH44\u00a03199\u202f9123\u20090008\u300089012"));
+    }
+
+    @Test
     void copyAvoidance() {
         var value = "qwerty";
         assertSame(value, Strings.whiteSpaceRemoved(value));
     }
 
-    @SuppressWarnings("DataFlowIssue")
     @Test
     void nullString() {
         assertThrows(NullPointerException.class, () -> Strings.whiteSpaceRemoved(null));

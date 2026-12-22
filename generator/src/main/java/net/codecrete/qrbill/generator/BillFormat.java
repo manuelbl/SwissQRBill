@@ -12,12 +12,12 @@ import java.io.Serializable;
 import java.util.Objects;
 
 /**
- * Formatting properties for QR bill
+ * Formatting properties for the QR bill.
  */
 public class BillFormat implements Serializable {
 
     /**
-     * Default width for left and right margin, in mm.
+     * Default width of the left and right margins, in mm.
      */
     public static final double DEFAULT_MARGIN_WIDTH = 5.0;
 
@@ -44,16 +44,16 @@ public class BillFormat implements Serializable {
     private String localCountryCode = "CH";
 
     /**
-     * Creates a new instance with default values
+     * Creates a new instance with default values.
      */
     public BillFormat() {
         // default constructor
     }
 
     /**
-     * Copy constructor: creates a copy of the specified format
+     * Copy constructor: creates a copy of the specified format.
      *
-     * @param format format to copy
+     * @param format the format to copy
      */
     public BillFormat(BillFormat format) {
         outputSize = format.outputSize;
@@ -68,12 +68,12 @@ public class BillFormat implements Serializable {
     }
 
     /**
-     * Gets the output size for the generated QR bill
+     * Gets the output size of the generated QR bill.
      * <p>
-     * Defaults to {@link OutputSize#QR_BILL_ONLY}, i.e. the QR bill only (about 105 by 210 mm)
+     * Defaults to {@link OutputSize#QR_BILL_ONLY}, i.e., the QR bill only (about 210 by 105 mm).
      * </p>
      *
-     * @return output size
+     * @return the output size
      * @see <a href="https://github.com/manuelbl/SwissQRBill/wiki/Output-Sizes">Output Sizes (in Wiki)</a>
      */
     public OutputSize getOutputSize() {
@@ -81,9 +81,9 @@ public class BillFormat implements Serializable {
     }
 
     /**
-     * Sets the output size for the generated QR bill
+     * Sets the output size of the generated QR bill.
      *
-     * @param outputSize output size
+     * @param outputSize the output size
      * @see <a href="https://github.com/manuelbl/SwissQRBill/wiki/Output-Sizes">Output Sizes (in Wiki)</a>
      */
     public void setOutputSize(OutputSize outputSize) {
@@ -103,7 +103,7 @@ public class BillFormat implements Serializable {
     }
 
     /**
-     * Sets the bill language
+     * Sets the bill language.
      *
      * @param language the language
      */
@@ -112,30 +112,30 @@ public class BillFormat implements Serializable {
     }
 
     /**
-     * Gets the type of separator drawn above and between the payment part and the receipt
+     * Gets the type of separator drawn above and between the payment part and the receipt.
      * <p>
-     * Defaults to {@link SeparatorType#DASHED_LINE_WITH_SCISSORS}
+     * Defaults to {@link SeparatorType#DASHED_LINE_WITH_SCISSORS}.
      * </p>
      *
-     * @return separator type
+     * @return the separator type
      */
     public SeparatorType getSeparatorType() {
         return separatorType;
     }
 
     /**
-     * Sets the type of separator drawn above and between the payment part and the receipt
+     * Sets the type of separator drawn above and between the payment part and the receipt.
      *
-     * @param separatorType separator type
+     * @param separatorType the separator type
      */
     public void setSeparatorType(SeparatorType separatorType) {
         this.separatorType = separatorType;
     }
 
     /**
-     * Gets the font family to be used for text
+     * Gets the font family used for the text.
      * <p>
-     * According to the implementation guidelines Arial, Frutiger, Helvetica and Liberation Sans
+     * According to the implementation guidelines, Arial, Frutiger, Helvetica and Liberation Sans
      * are the only permitted fonts.
      * </p>
      * <p>
@@ -145,18 +145,18 @@ public class BillFormat implements Serializable {
      * Defaults to "Helvetica".
      * </p>
      *
-     * @return font family name
+     * @return the font family name
      */
     public String getFontFamily() {
         return fontFamily;
     }
 
     /**
-     * Sets the font family to be used for text
+     * Sets the font family used for the text.
      * <p>
-     * According to the implementation guidelines Arial, Frutiger, Helvetica and Liberation Sans
-     * are the only permitted fonts. However, any string is accepted as the font name might be
-     * more elaborate such as "Frutiger 55 Regular".
+     * According to the implementation guidelines, Arial, Frutiger, Helvetica and Liberation Sans
+     * are the only permitted fonts. However, any string is accepted, as the font name might be
+     * more elaborate, such as "Frutiger 55 Regular".
      * </p>
      * <p>
      * Two styles of the font are used: normal/regular and bold.
@@ -165,28 +165,28 @@ public class BillFormat implements Serializable {
      * Defaults to "Helvetica".
      * </p>
      *
-     * @param fontFamily font family name
+     * @param fontFamily the font family name
      */
     public void setFontFamily(String fontFamily) {
         this.fontFamily = fontFamily;
     }
 
     /**
-     * Gets the graphics format for the generated QR bill
+     * Gets the graphics format of the generated QR bill.
      * <p>
      * Defaults to SVG.
      * </p>
      *
-     * @return graphics format
+     * @return the graphics format
      */
     public GraphicsFormat getGraphicsFormat() {
         return graphicsFormat;
     }
 
     /**
-     * Sets the graphics format for the generated QR bill
+     * Sets the graphics format of the generated QR bill.
      *
-     * @param graphicsFormat graphics format
+     * @param graphicsFormat the graphics format
      */
     public void setGraphicsFormat(GraphicsFormat graphicsFormat) {
         this.graphicsFormat = graphicsFormat;
@@ -194,12 +194,11 @@ public class BillFormat implements Serializable {
 
     /**
      * Gets the resolution for pixel graphics formats.
-     *
      * <p>
      * Defaults to 144 dpi.
      * </p>
      *
-     * @return graphics resolution, in dpi
+     * @return the graphics resolution, in dpi
      */
     public int getResolution() {
         return resolution;
@@ -208,81 +207,77 @@ public class BillFormat implements Serializable {
     /**
      * Sets the resolution for pixel graphics formats.
      *
-     * @param resolution graphics resolution, in dpi
+     * @param resolution the graphics resolution, in dpi
      */
     public void setResolution(int resolution) {
         this.resolution = resolution;
     }
 
     /**
-     * Gets the left margin width (from edge of paper to start of text).
-     *
+     * Gets the width of the left margin (from the edge of the paper to the start of the text).
      * <p>
-     * Valid values are between 5mm and 12mm. The default is 5mm.
+     * Valid values are between 5 mm and 12 mm. The default is 5 mm.
      * </p>
      * <p>
-     * Values other than 5mm are not fully standard compliant as the fields in the receipt on the left-hand side
-     * become narrower. It is especially obvious if <i>Payable by</i> or <i>Amount</i> are not pre-filled
-     * so that the black corners are printed instead of text. Yet values higher than 5mm are more compatible
+     * Values other than 5 mm are not fully standard-compliant, as the fields in the receipt on the left-hand side
+     * become narrower. This is especially obvious if <i>Payable by</i> or <i>Amount</i> are not pre-filled,
+     * so that the black corner marks are printed instead of text. Yet values higher than 5 mm are more compatible
      * with typical office and home printers, which are not capable of printing up to the edge of the paper and
-     * require a margin wider than 5mm.
+     * require a margin wider than 5 mm.
      * </p>
      *
-     * @return margin width, in mm
+     * @return the margin width, in mm
      */
     public double getMarginLeft() {
         return marginLeft;
     }
 
     /**
-     * Sets the left margin width (from edge of paper to start of text).
-     *
+     * Sets the width of the left margin (from the edge of the paper to the start of the text).
      * <p>
-     * Valid values are between 5mm and 12mm. The default is 5mm.
+     * Valid values are between 5 mm and 12 mm. The default is 5 mm.
      * </p>
      * <p>
-     * Values other than 5mm are not fully standard compliant as the fields in the receipt on the left-hand side
-     * become narrower. It is especially obvious if <i>Payable by</i> or <i>Amount</i> are not pre-filled
-     * so that the black corners are printed instead of text. Yet values higher than 5mm are more compatible
+     * Values other than 5 mm are not fully standard-compliant, as the fields in the receipt on the left-hand side
+     * become narrower. This is especially obvious if <i>Payable by</i> or <i>Amount</i> are not pre-filled,
+     * so that the black corner marks are printed instead of text. Yet values higher than 5 mm are more compatible
      * with typical office and home printers, which are not capable of printing up to the edge of the paper and
-     * require a margin wider than 5mm.
+     * require a margin wider than 5 mm.
      * </p>
      *
-     * @param marginLeft margin width, in mm
+     * @param marginLeft the margin width, in mm
      */
     public void setMarginLeft(double marginLeft) {
         this.marginLeft = marginLeft;
     }
 
     /**
-     * Gets the right margin width (from the end of the text to the edge of the paper).
-     *
+     * Gets the width of the right margin (from the end of the text to the edge of the paper).
      * <p>
-     * Valid values are between 5mm and 12mm. The default is 5m.
+     * Valid values are between 5 mm and 12 mm. The default is 5 mm.
      * </p>
      * <p>
-     * Values other than 5mm are not fully standard compliant but are more compatible with typical office and home
-     * printers, which are not capable of printing up to the edge of the paper and require a margin wider than 5mm.
+     * Values other than 5 mm are not fully standard-compliant, but are more compatible with typical office and home
+     * printers, which are not capable of printing up to the edge of the paper and require a margin wider than 5 mm.
      * </p>
      *
-     * @return width, in mm
+     * @return the margin width, in mm
      */
     public double getMarginRight() {
         return marginRight;
     }
 
     /**
-     * Gets the right margin width (from the end of the text to the edge of the paper).
-     *
+     * Sets the width of the right margin (from the end of the text to the edge of the paper).
      * <p>
-     * Valid values are between 5mm and 12mm. The default is 5m.
+     * Valid values are between 5 mm and 12 mm. The default is 5 mm.
      * </p>
      * <p>
-     * Values other than 5mm are not fully standard compliant but are more compatible with typical office and home
-     * printers, which are not capable of printing up to the edge of the paper and require a margin wider than 5mm.
+     * Values other than 5 mm are not fully standard-compliant, but are more compatible with typical office and home
+     * printers, which are not capable of printing up to the edge of the paper and require a margin wider than 5 mm.
      * </p>
      *
-     * @param marginRight margin width, in mm
+     * @param marginRight the margin width, in mm
      */
     public void setMarginRight(double marginRight) {
         this.marginRight = marginRight;
@@ -292,12 +287,13 @@ public class BillFormat implements Serializable {
      * Gets the local country code.
      * <p>
      * For postal addresses of this country, the country code is omitted. For all other
-     * countries, the country is prepended to the postal code and town.
+     * countries, the country code is prepended to the postal code and town.
      * </p>
      * <p>
      * Defaults to "CH".
      * </p>
-     * @return country code (ISO 3166, two uppercase letters).
+     *
+     * @return the country code (ISO 3166, two uppercase letters)
      */
     public String getLocalCountryCode() {
         return localCountryCode;
@@ -307,12 +303,13 @@ public class BillFormat implements Serializable {
      * Sets the local country code.
      * <p>
      * For postal addresses of this country, the country code is omitted. For all other
-     * countries, the country is prepended to the postal code and town.
+     * countries, the country code is prepended to the postal code and town.
      * </p>
      * <p>
      * Defaults to "CH".
      * </p>
-     * @param localCountryCode country code (ISO 3166, two uppercase letters).
+     *
+     * @param localCountryCode the country code (ISO 3166, two uppercase letters)
      */
     public void setLocalCountryCode(String localCountryCode) {
         this.localCountryCode = localCountryCode;

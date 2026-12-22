@@ -38,13 +38,13 @@ public class SVGCanvas extends AbstractCanvas implements ByteArrayResult {
     /**
      * Creates a new instance of the specified size.
      * <p>
-     * For all text, the specified font family list will be used.
+     * The specified font family list is used for all text.
      * </p>
      *
-     * @param width          width of image, in mm
-     * @param height         height of image, in mm
-     * @param fontFamilyList font family list (comma separated list, CSS syntax)
-     * @throws IOException thrown if the instance cannot be created
+     * @param width          the image width, in mm
+     * @param height         the image height, in mm
+     * @param fontFamilyList the font family list (comma-separated, CSS syntax)
+     * @throws IOException if the instance cannot be created
      */
     public SVGCanvas(double width, double height, String fontFamilyList) throws IOException {
         setupFontMetrics(fontFamilyList);
@@ -280,7 +280,7 @@ public class SVGCanvas extends AbstractCanvas implements ByteArrayResult {
      * Writes the resulting SVG image to the specified output stream.
      *
      * @param os the output stream
-     * @throws IOException thrown if the image cannot be written
+     * @throws IOException if the image cannot be written
      */
     public void writeTo(OutputStream os) throws IOException {
         close();
@@ -291,7 +291,7 @@ public class SVGCanvas extends AbstractCanvas implements ByteArrayResult {
      * Saves the resulting SVG image to the specified path.
      *
      * @param path the path to write to
-     * @throws IOException thrown if the image cannot be written
+     * @throws IOException if the image cannot be written
      */
     public void saveAs(Path path) throws IOException {
         close();

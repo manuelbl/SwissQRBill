@@ -29,6 +29,11 @@ class IBANTest {
     }
 
     @Test
+    void validWithNoBreakSpacesAndTabs() {
+        assertTrue(Payments.isValidIBAN("FR76\u00a03006\u00a06100\t4100 0105\u202f7380 116"));
+    }
+
+    @Test
     void validWithTrailingAndLeadingSpaces() {
         assertTrue(Payments.isValidIBAN(" DE12500105170648489890 "));
     }

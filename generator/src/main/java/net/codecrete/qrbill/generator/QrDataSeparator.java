@@ -7,8 +7,8 @@
 package net.codecrete.qrbill.generator;
 
 /**
- * Allowed line separators for separating the data fields in the text represented by the QR code
- * (according to the Swiss Implementation Guidelines for the QR-bill, § 4.1.4 Separator element)
+ * Line separators allowed between the data fields of the text encoded in the QR code
+ * (according to the Swiss Implementation Guidelines for the QR-bill, § 4.1.4 Separator element).
  */
 public enum QrDataSeparator {
     /**
@@ -16,7 +16,7 @@ public enum QrDataSeparator {
      */
     LF,
     /**
-     * Separate lines with the carriage return (␍) character and line feed (␊) characters, i.e. Unicode U+000D and U+000A.
+     * Separate lines with the carriage return (␍) and line feed (␊) characters, i.e. Unicode U+000D and U+000A.
      */
     CR_LF
 }

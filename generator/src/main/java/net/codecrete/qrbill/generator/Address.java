@@ -12,17 +12,21 @@ import java.util.Objects;
 import java.util.function.Consumer;
 
 /**
- * Address of creditor or debtor.
+ * Address of the creditor or debtor.
  * <p>
- * You can either set street, house number, postal code and town (type <i>structured address</i>)
- * or address line 1 and 2 (type <i>combined address elements</i>). The type is automatically set
- * once any of these fields is set. Before setting the fields, the address type is <i>undetermined</i>.
- * If fields of both types are set, the address type becomes <i>conflicting</i>.
- * Name and country code must always be set unless all fields are empty.
+ * You should set the street, house number, postal code and town, resulting in a <i>structured address</i>.
+ * If you set address lines 1 and 2 instead, the result is a <i>combined address</i>
+ * (called <i>combined address elements</i> in the Swiss Implementation Guidelines).
  * </p>
  * <p>
- * Since November 21, 2025, banks no longer accept payments using the combined address elements.
- * Use structured addresses instead. Version 4 of this library will remove support for combined address elements.
+ * The address type is set automatically once any of these fields is set. Before any of the fields is set, the address
+ * type is <i>undetermined</i>. If fields of both types are set, the address type becomes <i>conflicting</i>.
+ * The name and country code must always be set unless all fields are empty.
+ * </p>
+ * <p>
+ * Since November 21, 2025, combined addresses are no longer allowed. A bank will either reject such
+ * a QR bill, or it will ask the payer to fill in the address manually. Version 5 of this library will remove support
+ * for combined addresses.
  * </p>
  */
 public class Address implements Serializable {
@@ -30,32 +34,32 @@ public class Address implements Serializable {
     /**
      * Address type.
      * <p>
-     * Since November 21, 2025, combined address elements are no longer accepted.
+     * Since November 21, 2025, combined addresses are no longer accepted by banks.
      * </p>
      */
     public enum Type {
         /**
-         * Undetermined
+         * Undetermined.
          * <p>
          * This is a temporary state and not suitable for a valid payment.
          * </p>
          */
         UNDETERMINED,
         /**
-         * Structured address
+         * Structured address.
          */
         STRUCTURED,
         /**
-         * Combined address elements
+         * Combined address.
          * <p>
          * No longer accepted by banks.
          * </p>
          */
         COMBINED_ELEMENTS,
         /**
-         * Conflicting
+         * Conflicting.
          * <p>
-         * This an invalid state and will prevent the generation of a QR bill.
+         * This is an invalid state and prevents the generation of a QR bill.
          * </p>
          */
         CONFLICTING
@@ -93,15 +97,15 @@ public class Address implements Serializable {
     /**
      * Gets the address type.
      * <p>
-     * The address type is automatically set by either setting street / house number
-     * or address line 1 and 2. Before setting the fields, the address type is <i>undetermined</i>.
+     * The address type is set automatically when either the street, house number, postal code or town,
+     * or address lines 1 and 2 are set. Before any of the fields is set, the address type is <i>undetermined</i>.
      * If fields of both types are set, the address type becomes <i>conflicting</i>.
      * </p>
      * <p>
      * The address type can be reset by calling {@link #clear}.
      * </p>
      *
-     * @return address type
+     * @return the address type
      */
     public Type getType() {
         return type;
@@ -156,18 +160,17 @@ public class Address implements Serializable {
     }
 
     /**
-     * Gets the address line 1
+     * Gets address line 1.
      * <p>
-     * Address line 1 contains street name, house number or P.O. box.
+     * Address line 1 contains the street name and house number, or the P.O. box.
      * </p>
      * <p>
-     * This field is only used for combined address elements and is optional.
-     * Since November 25, 2025, banks no longer accept payments using combined address elements.
+     * This field is only used for combined addresses and is optional.
+     * Since November 21, 2025, combined addresses are no longer accepted by banks.
      * </p>
-     *
-     * @deprecated Use a structured address instead. Will be removed in release 4.
      *
      * @return address line 1
+     * @deprecated Use a structured address instead. Will be removed in release 5.
      */
     @Deprecated(forRemoval = true)
     @SuppressWarnings({"DeprecatedIsStillUsed", "java:S1133"})
@@ -176,22 +179,21 @@ public class Address implements Serializable {
     }
 
     /**
-     * Sets the address line 1.
+     * Sets address line 1.
      * <p>
-     * Address line 1 contains street name, house number or P.O. box.
+     * Address line 1 contains the street name and house number, or the P.O. box.
      * </p>
      * <p>
-     * Setting this field sets the address type to {@link Type#COMBINED_ELEMENTS} unless it's already
+     * Setting this field sets the address type to {@link Type#COMBINED_ELEMENTS} unless it is already
      * {@link Type#STRUCTURED}, in which case it becomes {@link Type#CONFLICTING}.
      * </p>
      * <p>
-     * This field is only used for combined address elements and is optional.
-     * Since November 25, 2025, banks no longer accept payments using combined address elements.
+     * This field is only used for combined addresses and is optional.
+     * Since November 21, 2025, combined addresses are no longer accepted by banks.
      * </p>
      *
-     * @deprecated Use a structured address instead. Will be removed in release 4.
-     *
      * @param addressLine1 address line 1
+     * @deprecated Use a structured address instead. Will be removed in release 5.
      */
     @Deprecated(forRemoval = true)
     @SuppressWarnings({"DeprecatedIsStillUsed", "java:S1133"})
@@ -201,18 +203,17 @@ public class Address implements Serializable {
     }
 
     /**
-     * Gets the address line 2
+     * Gets address line 2.
      * <p>
-     * Address line 2 contains postal code and town.
+     * Address line 2 contains the postal code and town.
      * </p>
      * <p>
-     * This field is only used for combined address elements. For this type, it's mandatory.
-     * Since November 25, 2025, banks no longer accept payments using combined address elements.
+     * This field is only used for combined addresses. For this type, it is mandatory.
+     * Since November 21, 2025, combined addresses are no longer accepted by banks.
      * </p>
-     *
-     * @deprecated Use a structured address instead. Will be removed in release 4.
      *
      * @return address line 2
+     * @deprecated Use a structured address instead. Will be removed in release 5.
      */
     @Deprecated(forRemoval = true)
     @SuppressWarnings({"DeprecatedIsStillUsed", "java:S1133"})
@@ -221,22 +222,21 @@ public class Address implements Serializable {
     }
 
     /**
-     * Sets the address line 2.
+     * Sets address line 2.
      * <p>
-     * Address line 2 contains postal code and town
+     * Address line 2 contains the postal code and town.
      * </p>
      * <p>
-     * Setting this field sets the address type to {@link Type#COMBINED_ELEMENTS} unless it's already
+     * Setting this field sets the address type to {@link Type#COMBINED_ELEMENTS} unless it is already
      * {@link Type#STRUCTURED}, in which case it becomes {@link Type#CONFLICTING}.
      * </p>
      * <p>
-     * This field is only used for combined address elements. For this type, it's mandatory.
-     * Since November 25, 2025, banks no longer accept payments using combined address elements.
+     * This field is only used for combined addresses. For this type, it is mandatory.
+     * Since November 21, 2025, combined addresses are no longer accepted by banks.
      * </p>
      *
-     * @deprecated Use a structured address instead. Will be removed in release 4.
-     *
      * @param addressLine2 address line 2
+     * @deprecated Use a structured address instead. Will be removed in release 5.
      */
     @Deprecated(forRemoval = true)
     @SuppressWarnings({"DeprecatedIsStillUsed", "java:S1133"})
@@ -263,7 +263,7 @@ public class Address implements Serializable {
      * This field must not contain the house or building number.
      * </p>
      * <p>
-     * Setting this field sets the address type to {@link Type#STRUCTURED} unless it's already
+     * Setting this field sets the address type to {@link Type#STRUCTURED} unless it is already
      * {@link Type#COMBINED_ELEMENTS}, in which case it becomes {@link Type#CONFLICTING}.
      * </p>
      * <p>
@@ -292,7 +292,7 @@ public class Address implements Serializable {
     /**
      * Sets the house or building number.
      * <p>
-     * Setting this field sets the address type to {@link Type#STRUCTURED} unless it's already
+     * Setting this field sets the address type to {@link Type#STRUCTURED} unless it is already
      * {@link Type#COMBINED_ELEMENTS}, in which case it becomes {@link Type#CONFLICTING}.
      * </p>
      * <p>
@@ -307,9 +307,9 @@ public class Address implements Serializable {
     }
 
     /**
-     * Gets the postal code
+     * Gets the postal code.
      * <p>
-     * This field is only used for structured addresses. For this type, it's mandatory.
+     * This field is only used for structured addresses. For this type, it is mandatory.
      * </p>
      *
      * @return the postal code
@@ -319,13 +319,13 @@ public class Address implements Serializable {
     }
 
     /**
-     * Sets the postal code
+     * Sets the postal code.
      * <p>
-     * Setting this field sets the address type to {@link Type#STRUCTURED} unless it's already
+     * Setting this field sets the address type to {@link Type#STRUCTURED} unless it is already
      * {@link Type#COMBINED_ELEMENTS}, in which case it becomes {@link Type#CONFLICTING}.
      * </p>
      * <p>
-     * This field is only used for structured addresses. For this type, it's mandatory.
+     * This field is only used for structured addresses. For this type, it is mandatory.
      * </p>
      *
      * @param postalCode the postal code
@@ -338,7 +338,7 @@ public class Address implements Serializable {
     /**
      * Gets the town.
      * <p>
-     * This field is only used for structured addresses. For this type, it's mandatory.
+     * This field is only used for structured addresses. For this type, it is mandatory.
      * </p>
      *
      * @return the town
@@ -348,13 +348,13 @@ public class Address implements Serializable {
     }
 
     /**
-     * Sets the town
+     * Sets the town.
      * <p>
-     * Setting this field sets the address type to {@link Type#STRUCTURED} unless it's already
+     * Setting this field sets the address type to {@link Type#STRUCTURED} unless it is already
      * {@link Type#COMBINED_ELEMENTS}, in which case it becomes {@link Type#CONFLICTING}.
      * </p>
      * <p>
-     * This field is only used for structured addresses. For this type, it's mandatory.
+     * This field is only used for structured addresses. For this type, it is mandatory.
      * </p>
      *
      * @param town the town
@@ -374,7 +374,7 @@ public class Address implements Serializable {
     }
 
     /**
-     * Sets the two-letter ISO country code
+     * Sets the two-letter ISO country code.
      * <p>
      * The country code is mandatory unless the entire address contains {@code null}
      * or empty values.
@@ -387,7 +387,7 @@ public class Address implements Serializable {
     }
 
     /**
-     * Clears all fields and set the type to {@link Type#UNDETERMINED}.
+     * Clears all fields and sets the address type to {@link Type#UNDETERMINED}.
      */
     public void clear() {
         type = Type.UNDETERMINED;

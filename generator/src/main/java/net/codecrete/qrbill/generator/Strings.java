@@ -7,23 +7,28 @@
 
 package net.codecrete.qrbill.generator;
 
+import java.util.regex.Pattern;
+
 /**
- * Helper function for processing strings.
+ * Helper functions for processing strings.
  */
 class Strings {
+
+    /** Whitespace: ASCII whitespace and Unicode space separators (incl. no-break space) */
+    private static final Pattern WHITESPACE = Pattern.compile("[\\s\\p{Z}]+");
 
     private Strings() {
         // Do not create instances
     }
 
     /**
-     * Returns string with leading and trailing whitespace removed
+     * Returns the string with leading and trailing whitespace removed.
      * <p>
-     * For empty strings or {@code null}, {@code null} is returned.
+     * For empty strings and {@code null}, {@code null} is returned.
      * </p>
      *
-     * @param value string to trim or {@code null}
-     * @return trimmed string
+     * @param value the string to trim, or {@code null}
+     * @return the trimmed string
      */
     public static String trimmed(String value) {
         if (value == null)
@@ -35,23 +40,28 @@ class Strings {
     }
 
     /**
-     * Returns string without white space
+     * Returns the string without whitespace.
+     * <p>
+     * Whitespace includes ASCII whitespace (such as spaces, tabs and line breaks) and
+     * Unicode space separators (such as the no-break space). If the string contains
+     * no whitespace, the same instance is returned.
+     * </p>
      *
-     * @param value string to process (non-null)
-     * @return resulting string with all whitespace removed
+     * @param value the string to process (non-null)
+     * @return the resulting string with all whitespace removed
      */
     public static String whiteSpaceRemoved(String value) {
-        return value.replace(" ", "");
+        return WHITESPACE.matcher(value).replaceAll("");
     }
 
     /**
-     * Tests if a string is null or empty
+     * Tests if a string is {@code null} or empty.
      * <p>
      * A string consisting of whitespace only (see {@link String#isBlank()}) is considered empty.
      * </p>
      *
-     * @param value string to test
-     * @return boolean indicating if string is null or empty
+     * @param value the string to test
+     * @return {@code true} if the string is {@code null} or empty, {@code false} otherwise
      */
     public static boolean isNullOrEmpty(String value) {
         return value == null || value.isBlank();
@@ -61,11 +71,11 @@ class Strings {
      * Returns a string without leading and trailing spaces and with all
      * consecutive space characters replaced by a single space.
      * <p>
-     * Whitespace other than space characters are not cleaned.
+     * Whitespace other than space characters is not cleaned.
      * </p>
      *
-     * @param value string to clean (non-null)
-     * @return cleaned string
+     * @param value the string to clean (non-null)
+     * @return the cleaned string
      */
     public static String spacesCleaned(String value) {
         value = value.trim();

@@ -13,7 +13,7 @@ import java.util.List;
 import java.util.Objects;
 
 /**
- * Bill information (according to Swico S1) for automated processing of invoices.
+ * Bill information (according to Swico S1) for the automated processing of invoices.
  * <p>
  * Swico S1 (see <a href="http://swiss-qr-invoice.org/downloads/qr-bill-s1-syntax-de.pdf">Syntaxdefinition S1</a>)
  * is one of the supported standards for adding structured billing information to a QR bill
@@ -101,8 +101,8 @@ public class SwicoBillInformation {
     /**
      * Gets the invoicing party's VAT number.
      * <p>
-     * The number is supplied without any prefix, white space, separator or suffix,
-     * i.e. "106017086" instead of "CHE-106.017.086 MWST".
+     * The number is supplied without any prefix, whitespace, separator or suffix,
+     * e.g., "106017086" instead of "CHE-106.017.086 MWST".
      * </p>
      *
      * @return the VAT number
@@ -114,8 +114,8 @@ public class SwicoBillInformation {
     /**
      * Sets the invoicing party's VAT number.
      * <p>
-     * The number is supplied without any prefix, white space, separator or suffix,
-     * i.e. "106017086" instead of "CHE-106.017.086 MWST".
+     * The number is supplied without any prefix, whitespace, separator or suffix,
+     * e.g., "106017086" instead of "CHE-106.017.086 MWST".
      * </p>
      *
      * @param vatNumber the VAT number
@@ -125,9 +125,9 @@ public class SwicoBillInformation {
     }
 
     /**
-     * Gets the date when the goods or service were supplied.
+     * Gets the date when the goods or services were supplied.
      * <p>
-     * If this VAT date is given, VAT start and end date must be {@code null}.
+     * If this VAT date is given, the VAT start and end dates must be {@code null}.
      * </p>
      *
      * @return the VAT date
@@ -137,9 +137,9 @@ public class SwicoBillInformation {
     }
 
     /**
-     * Sets the date when the goods or service were supplied.
+     * Sets the date when the goods or services were supplied.
      * <p>
-     * If this VAT date is set, VAT start and end date must be {@code null}.
+     * If this VAT date is set, the VAT start and end dates must be {@code null}.
      * </p>
      *
      * @param vatDate the VAT date
@@ -149,9 +149,9 @@ public class SwicoBillInformation {
     }
 
     /**
-     * Gets the start date of the period when the service was supplied (e.g. a subscription).
+     * Gets the start date of the period when the service was supplied (e.g., a subscription).
      * <p>
-     * If this VAT start date is given, the VAT end date must all be given
+     * If this VAT start date is given, the VAT end date must also be given
      * and the VAT date must be {@code null}.
      * </p>
      *
@@ -162,7 +162,7 @@ public class SwicoBillInformation {
     }
 
     /**
-     * Sets the start date of the period when the service was supplied (e.g. a subscription).
+     * Sets the start date of the period when the service was supplied (e.g., a subscription).
      * <p>
      * If this VAT start date is given, the VAT end date must also be given
      * and the VAT date must be {@code null}.
@@ -175,7 +175,7 @@ public class SwicoBillInformation {
     }
 
     /**
-     * Gets the end date of the period when the service was supplied (e.g. a subscription).
+     * Gets the end date of the period when the service was supplied (e.g., a subscription).
      * <p>
      * If this VAT end date is given, the VAT start date must also be given
      * and the VAT date must be {@code null}.
@@ -188,7 +188,7 @@ public class SwicoBillInformation {
     }
 
     /**
-     * Sets the end date of the period when the service was supplied (e.g. a subscription).
+     * Sets the end date of the period when the service was supplied (e.g., a subscription).
      * <p>
      * If this VAT end date is given, the VAT start date must also be given
      * and the VAT date must be {@code null}.
@@ -203,7 +203,7 @@ public class SwicoBillInformation {
     /**
      * Gets the VAT rate in case the same rate applies to the entire invoice.
      * <p>
-     * If different rates apply to invoice line items, this property is {@code null}
+     * If different rates apply to the invoice line items, this property is {@code null}
      * and {@link #getVatRateDetails()} is used instead.
      * </p>
      *
@@ -216,7 +216,7 @@ public class SwicoBillInformation {
     /**
      * Sets the VAT rate in case the same rate applies to the entire invoice.
      * <p>
-     * If different rates apply to invoice line items, this property is {@code null}
+     * If different rates apply to the invoice line items, this property is {@code null}
      * and {@link #setVatRateDetails(List)} is used instead.
      * </p>
      *
@@ -238,7 +238,7 @@ public class SwicoBillInformation {
      * </p>
      * <p>
      * Example: If the list contained (8, 1000), (2.5, 51.8), (7.7, 250) for an invoice in CHF,
-     * a VAT rate of 8% would apply to CHF 1000.00, 2.5% for CHF 51.80 and 7.7% for CHF 250.00.
+     * a VAT rate of 8% would apply to CHF 1000.00, 2.5% to CHF 51.80 and 7.7% to CHF 250.00.
      * </p>
      *
      * @return the list of VAT rate/amount tuples
@@ -259,7 +259,7 @@ public class SwicoBillInformation {
      * </p>
      * <p>
      * Example: If the list contained (8, 1000), (2.5, 51.8), (7.7, 250) for an invoice in CHF,
-     * a VAT rate of 8% would apply to CHF 1000.00, 2.5% for CHF 51.80 and 7.7% for CHF 250.00.
+     * a VAT rate of 8% would apply to CHF 1000.00, 2.5% to CHF 51.80 and 7.7% to CHF 250.00.
      * </p>
      *
      * @param vatRateDetails the list of VAT rate/amount tuples
@@ -276,8 +276,8 @@ public class SwicoBillInformation {
      * </p>
      * <p>
      * Example: If the list contained (7.7, 48.37), (2.5, 12.4) for an invoice in CHF, a VAT rate of 7.7% has
-     * been applied to a part of the items resulting in CHF 48.37 in tax and a rate of 2.5% has been
-     * applied to another part of the items resulting in CHF 12.40 in tax.
+     * been applied to some of the items, resulting in CHF 48.37 in tax, and a rate of 2.5% has been
+     * applied to other items, resulting in CHF 12.40 in tax.
      * </p>
      *
      * @return the list of VAT rate/amount tuples
@@ -294,8 +294,8 @@ public class SwicoBillInformation {
      * </p>
      * <p>
      * Example: If the list contained (7.7, 48.37), (2.5, 12.4) for an invoice in CHF, a VAT rate of 7.7% has
-     * been applied to a part of the items resulting in CHF 48.37 in tax and a rate of 2.5% has been
-     * applied to another part of the items resulting in CHF 12.40 in tax.
+     * been applied to some of the items, resulting in CHF 48.37 in tax, and a rate of 2.5% has been
+     * applied to other items, resulting in CHF 12.40 in tax.
      * </p>
      *
      * @param vatImportTaxes the list of VAT rate/amount tuples
@@ -312,7 +312,7 @@ public class SwicoBillInformation {
      * </p>
      * <p>
      * If the list contained (2, 10), (0, 60), a discount of 2% applies if the payment is made
-     * by 10 days after invoice data. The payment is due 60 days after invoice date.
+     * within 10 days of the invoice date. The payment is due 60 days after the invoice date.
      * </p>
      *
      * @return the list of discount/days tuples
@@ -329,7 +329,7 @@ public class SwicoBillInformation {
      * </p>
      * <p>
      * If the list contained (2, 10), (0, 60), a discount of 2% applies if the payment is made
-     * by 10 days after invoice data. The payment is due 60 days after invoice date.
+     * within 10 days of the invoice date. The payment is due 60 days after the invoice date.
      * </p>
      *
      * @param paymentConditions the list of discount/days tuples
@@ -372,7 +372,7 @@ public class SwicoBillInformation {
      * Decodes the text of structured billing information and
      * creates a {@link SwicoBillInformation} instance.
      *
-     * @param text he structured billing information encoded according to Swico S1 syntax.
+     * @param text the structured billing information encoded according to the Swico S1 syntax
      * @return the decoded billing information
      */
     public static SwicoBillInformation decodeText(String text) {
@@ -471,7 +471,7 @@ public class SwicoBillInformation {
         /**
          * Gets the amount.
          *
-         * @return the amount (in bill currency)
+         * @return the amount (in the bill currency)
          */
         public BigDecimal getAmount() {
             return amount;
@@ -480,7 +480,7 @@ public class SwicoBillInformation {
         /**
          * Sets the amount.
          *
-         * @param amount the amount (in bill currency)
+         * @param amount the amount (in the bill currency)
          */
         public void setAmount(BigDecimal amount) {
             this.amount = amount;
@@ -559,7 +559,7 @@ public class SwicoBillInformation {
         }
 
         /**
-         * Gts the number of days the discount is valid.
+         * Gets the number of days the discount is valid.
          *
          * @return the number of days
          */

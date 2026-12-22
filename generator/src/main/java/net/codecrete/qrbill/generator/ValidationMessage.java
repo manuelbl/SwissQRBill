@@ -18,7 +18,7 @@ public class ValidationMessage implements Serializable {
     private static final long serialVersionUID = -243381506848710081L;
 
     /**
-     * Type of validation message
+     * Type of validation message.
      */
     public enum Type {
         /**
@@ -57,7 +57,7 @@ public class ValidationMessage implements Serializable {
      * Constructs a new validation message with the given values.
      *
      * @param type       the message type
-     * @param field      the affect field
+     * @param field      the affected field
      * @param messageKey the language-neutral key of the message
      */
     public ValidationMessage(Type type, String field, String messageKey) {
@@ -70,7 +70,7 @@ public class ValidationMessage implements Serializable {
      * Constructs a new validation message with the given values.
      *
      * @param type              the message type
-     * @param field             the affect field
+     * @param field             the affected field
      * @param messageKey        the language-neutral key of the message
      * @param messageParameters variable text parts that will be inserted into the
      *                          localized message
@@ -83,7 +83,7 @@ public class ValidationMessage implements Serializable {
     }
 
     /**
-     * Gets the type of message
+     * Gets the message type.
      *
      * @return the message type
      */
@@ -92,9 +92,9 @@ public class ValidationMessage implements Serializable {
     }
 
     /**
-     * Sets the type of message
+     * Sets the message type.
      *
-     * @param type message type
+     * @param type the message type
      */
     public void setType(Type type) {
         this.type = type;
@@ -103,8 +103,8 @@ public class ValidationMessage implements Serializable {
     /**
      * Gets the name of the affected field.
      * <p>
-     * All field names are available as constants in {@link Bill}. Examples are:
-     * "account", "creditor.street"
+     * All field names are available as constants in {@link ValidationConstants}, for example,
+     * "account" or "creditor.street".
      * </p>
      *
      * @return the field name
@@ -116,8 +116,8 @@ public class ValidationMessage implements Serializable {
     /**
      * Sets the name of the affected field.
      * <p>
-     * All field names are available as constants in {@link Bill}. Examples are:
-     * "account", "creditor.street"
+     * All field names are available as constants in {@link ValidationConstants}, for example,
+     * "account" or "creditor.street".
      * </p>
      *
      * @param field the field name
@@ -127,7 +127,7 @@ public class ValidationMessage implements Serializable {
     }
 
     /**
-     * Gets the language neutral key of the message.
+     * Gets the language-neutral key of the message.
      *
      * @return the message key
      */
@@ -136,7 +136,7 @@ public class ValidationMessage implements Serializable {
     }
 
     /**
-     * Sets the language neutral key of the message.
+     * Sets the language-neutral key of the message.
      *
      * @param messageKey the message key
      */

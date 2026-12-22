@@ -8,7 +8,7 @@ import java.util.Locale;
 /**
  * Formats text on a QR bill.
  * <p>
- * The resulting text often contains multiple lines, e.g. for addresses. These line breaks a represented
+ * The resulting text often contains multiple lines, e.g., for addresses. These line breaks are represented
  * by a line feed character (U+000A). Long lines might require additional line breaks to fit into the
  * given text boxes. These additional line breaks are not included in the resulting text.
  * </p>
@@ -20,8 +20,8 @@ public class BillTextFormatter {
     /**
      * Creates a new instance for the specified bill.
      *
-     * @param bill QR bill data
-     * @throws QRBillValidationError if the bill cannot be validated without errors
+     * @param bill the QR bill data
+     * @throws QRBillValidationError if the bill data is not valid
      */
     public BillTextFormatter(Bill bill) {
         this(bill, false);
@@ -30,7 +30,7 @@ public class BillTextFormatter {
     /**
      * Creates a new instance for the given bill.
      *
-     * @param bill QR bill data
+     * @param bill        the QR bill data
      * @param isValidated indicates if the bill has already been validated
      */
     public BillTextFormatter(Bill bill, boolean isValidated) {
@@ -45,7 +45,7 @@ public class BillTextFormatter {
     /**
      * Gets the "payable to" text (account number and creditor address).
      *
-     * @return "payable to" text
+     * @return the "payable to" text
      */
     public String getPayableTo() {
         return  getAccount() + "\n" + getCreditorAddress();
@@ -54,10 +54,10 @@ public class BillTextFormatter {
     /**
      * Gets the "payable to" text (account number and creditor address) with a reduced address.
      * <p>
-     * If space is very tight, an address without street and house number can be used.
+     * If space is very tight, this address without the street and house number can be used.
      * </p>
      *
-     * @return "payable to" text
+     * @return the "payable to" text
      */
     public String getPayableToReduced() {
         return  getAccount() + "\n" + getCreditorAddressReduced();
@@ -66,7 +66,7 @@ public class BillTextFormatter {
     /**
      * Gets the formatted account number.
      *
-     * @return account number
+     * @return the account number
      */
     public String getAccount() {
         return Payments.formatIBAN(bill.getAccount());
@@ -75,7 +75,7 @@ public class BillTextFormatter {
     /**
      * Gets the formatted creditor address.
      *
-     * @return formatted address
+     * @return the formatted address
      */
     public String getCreditorAddress() {
         return formatAddressForDisplay(bill.getCreditor(), isCreditorWithCountryCode());
@@ -84,10 +84,10 @@ public class BillTextFormatter {
     /**
      * Gets the reduced formatted creditor address.
      * <p>
-     * If space is very tight, a reduced address without street and house number can be used.
+     * If space is very tight, this reduced address without the street and house number can be used.
      * </p>
      *
-     * @return formatted address
+     * @return the formatted address
      */
     public String getCreditorAddressReduced() {
         return formatAddressForDisplay(createReducedAddress(bill.getCreditor()), isCreditorWithCountryCode());
@@ -96,7 +96,7 @@ public class BillTextFormatter {
     /**
      * Gets the formatted reference number.
      *
-     * @return reference number, or {@code null} if no reference number has been specified
+     * @return the reference number, or {@code null} if no reference number has been specified
      */
     public String getReference() {
         return formatReferenceNumber(bill.getReference());
@@ -116,7 +116,7 @@ public class BillTextFormatter {
     /**
      * Gets the "payable by" text (debtor address).
      *
-     * @return formatted address, or {@code null} if no debtor address has been specified
+     * @return the formatted address, or {@code null} if no debtor address has been specified
      */
     public String getPayableBy() {
         if (bill.getDebtor() == null)
@@ -127,10 +127,10 @@ public class BillTextFormatter {
     /**
      * Gets the "payable by" text with a reduced debtor address.
      * <p>
-     * If space is very tight, a reduced address without street and house number can be used.
+     * If space is very tight, this reduced address without the street and house number can be used.
      * </p>
      *
-     * @return formatted address, or {@code null} if no debtor address has been specified
+     * @return the formatted address, or {@code null} if no debtor address has been specified
      */
     public String getPayableByReduced() {
         if (bill.getDebtor() == null)
@@ -139,13 +139,13 @@ public class BillTextFormatter {
     }
 
     /**
-     * Returns the additional information.
+     * Gets the additional information.
      * <p>
-     * It consists of the unstructured message, the bill information, both or none,
+     * It consists of the unstructured message, the bill information, both or neither,
      * depending on what has been specified. Lines are separated by a line feed character.
      * </p>
      *
-     * @return additional information, or {@code null} if neither an unstructured message nor bill information has been specified
+     * @return the additional information, or {@code null} if neither an unstructured message nor bill information has been specified
      */
     public String getAdditionalInformation() {
         String info = bill.getUnstructuredMessage();

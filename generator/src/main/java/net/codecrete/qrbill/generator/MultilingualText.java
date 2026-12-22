@@ -15,47 +15,47 @@ import java.util.ResourceBundle;
 public class MultilingualText {
 
     /**
-     * Text key for "Payment part"
+     * Text key for "Payment part".
      */
     public static final String KEY_PAYMENT_PART = "payment_part";
     /**
-     * Text key for "Account / payable to"
+     * Text key for "Account / payable to".
      */
     public static final String KEY_ACCOUNT_PAYABLE_TO = "account_payable_to";
     /**
-     * Text key for "Reference"
+     * Text key for "Reference".
      */
     public static final String KEY_REFERENCE = "reference";
     /**
-     * Text key for "Additional information"
+     * Text key for "Additional information".
      */
     public static final String KEY_ADDITIONAL_INFORMATION = "additional_info";
     /**
-     * Text key for "Currency"
+     * Text key for "Currency".
      */
     public static final String KEY_CURRENCY = "currency";
     /**
-     * Text key for "Amount"
+     * Text key for "Amount".
      */
     public static final String KEY_AMOUNT = "amount";
     /**
-     * Text key for "Receipt"
+     * Text key for "Receipt".
      */
     public static final String KEY_RECEIPT = "receipt";
     /**
-     * Text key for "Acceptance point"
+     * Text key for "Acceptance point".
      */
     public static final String KEY_ACCEPTANCE_POINT = "acceptance_point";
     /**
-     * Text key for "Payable by"
+     * Text key for "Payable by".
      */
     public static final String KEY_PAYABLE_BY = "payable_by";
     /**
-     * Text key for "Payable by (name / address)"
+     * Text key for "Payable by (name / address)".
      */
     public static final String KEY_PAYABLE_BY_NAME_ADDRESS = "payable_by_name_addr";
     /**
-     * Text key for "DO NOT USE FOR PAYMENT"
+     * Text key for "DO NOT USE FOR PAYMENT".
      */
     public static final String KEY_DO_NOT_USE_FOR_PAYMENT = "do_not_use_for_payment";
 
@@ -65,11 +65,11 @@ public class MultilingualText {
     }
 
     /**
-     * Gets the text for the specified text key in the specified language
+     * Gets the text for the specified text key in the specified language.
      *
-     * @param key      text key
-     * @param language language
-     * @return text
+     * @param key      the text key
+     * @param language the language
+     * @return the text
      */
     public static String getText(String key, Language language) {
         // The enum constant names are ISO 639-1 language codes; ResourceBundle caches the bundles.

@@ -20,7 +20,7 @@ public class QRBillGenerationException extends RuntimeException {
     private static final long serialVersionUID = 6512029854952325813L;
 
     /**
-     * Constructs a new runtime exception with the specified detail message.
+     * Constructs a new instance with the specified detail message.
      *
      * @param message detail message
      */
@@ -29,7 +29,7 @@ public class QRBillGenerationException extends RuntimeException {
     }
 
     /**
-     * Constructs a new runtime exception with the specified cause.
+     * Constructs a new instance with the specified cause.
      *
      * @param cause cause
      */
@@ -38,8 +38,7 @@ public class QRBillGenerationException extends RuntimeException {
     }
 
     /**
-     * Constructs a new runtime exception with the specified detail message and
-     * cause.
+     * Constructs a new instance with the specified detail message and cause.
      *
      * @param message detail message
      * @param cause   cause

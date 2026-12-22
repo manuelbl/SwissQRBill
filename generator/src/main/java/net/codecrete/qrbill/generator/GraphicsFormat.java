@@ -7,19 +7,19 @@
 package net.codecrete.qrbill.generator;
 
 /**
- * Graphics format of generated QR bill.
+ * Graphics format of the generated QR bill.
  */
 public enum GraphicsFormat {
     /**
-     * PDF
+     * PDF.
      */
     PDF,
     /**
-     * SVG
+     * SVG.
      */
     SVG,
     /**
-     * PNG
+     * PNG.
      */
     PNG
 }

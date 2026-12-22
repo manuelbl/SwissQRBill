@@ -10,14 +10,13 @@ import java.util.function.IntPredicate;
 
 /**
  * Swiss Payment Standard character set.
- *
  * <p>
- * The character set defines the allowed characters in the various payment fields.
+ * The character set defines the characters allowed in the various payment fields.
  * </p>
  */
 public enum SPSCharacterSet {
     /**
-     * Restrictive character set from the original Swiss Payment Standard and original QR bill specification.
+     * Restrictive character set from the original Swiss Payment Standard and the original QR bill specification.
      * <p>
      * Valid characters consist of a subset of the printable Latin-1 characters in the Unicode blocks <i>Basic Latin</i>
      * and <i>Latin-1 Supplement</i>.
@@ -28,9 +27,9 @@ public enum SPSCharacterSet {
     /**
      * Extended Latin character set.
      * <p>
-     * Valid characters are all printable characters from the Unicode blocks <i>Basic Latin</i> (Unicode codePoints
-     * U+0020 to U+007E), <i>Latin-1 Supplement</i> (Unicode codePoints U+00A0 to U+00FF) and <i>Latin Extended A</i>
-     * (Unicode codePoints U+0100 to U+017F) plus a few additional characters (such as the Euro sign).
+     * Valid characters are all printable characters from the Unicode blocks <i>Basic Latin</i> (Unicode code points
+     * U+0020 to U+007E), <i>Latin-1 Supplement</i> (Unicode code points U+00A0 to U+00FF) and <i>Latin Extended-A</i>
+     * (Unicode code points U+0100 to U+017F), plus a few additional characters (such as the euro sign).
      * </p>
      */
     EXTENDED_LATIN(SPSCharacterSet::isInExtendedLatin),
@@ -51,8 +50,9 @@ public enum SPSCharacterSet {
     }
 
     /**
-     * Returns if this characters set contains the specified character.
-     * @param ch character
+     * Indicates if this character set contains the specified character.
+     *
+     * @param ch the character
      * @return {@code true} if the character is in this character set, {@code false} otherwise
      */
     public boolean contains(char ch) {
@@ -60,8 +60,9 @@ public enum SPSCharacterSet {
     }
 
     /**
-     * Returns if this characters set contains the specified Unicode code point.
-     * @param codePoint Unicode code point
+     * Indicates if this character set contains the specified Unicode code point.
+     *
+     * @param codePoint the Unicode code point
      * @return {@code true} if the code point is in this character set, {@code false} otherwise
      */
     public boolean contains(int codePoint) {

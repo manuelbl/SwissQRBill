@@ -16,7 +16,7 @@ import java.util.regex.Pattern;
 /**
  * Alternative payment scheme instructions.
  * <p>
- * The first word of the instruction is used as the scheme name.
+ * The first word of the instruction is used as the scheme name (e.g., "UV" for {@code "UV;UltraPay005;12345"}).
  * </p>
  */
 public class AlternativeScheme implements Serializable {
@@ -30,7 +30,7 @@ public class AlternativeScheme implements Serializable {
     private String instruction;
 
     /**
-     * Creates a new instance
+     * Creates a new instance.
      */
     public AlternativeScheme() {
 
@@ -39,42 +39,46 @@ public class AlternativeScheme implements Serializable {
     /**
      * Creates an instance and sets the instruction.
      *
-     * @param instruction payment instruction
+     * @param instruction the payment instruction
      */
     public AlternativeScheme(String instruction) {
         setInstruction(instruction);
     }
 
     /**
-     * Gets the payment scheme name
+     * Gets the payment scheme name.
      *
-     * @return scheme name
+     * @return the scheme name
      */
     public String getName() {
         return instruction != null ? instruction.substring(0, nameLength) : null;
     }
 
     /**
-     * Gets the payment instruction for a given bill.
+     * Gets the payment instruction.
      * <p>
-     * The instruction consists of a two letter abbreviation for the scheme, a separator characters
-     * and a sequence of parameters (separated by the character at index 2).
+     * The instruction starts with the scheme name, followed by a separator character
+     * and a sequence of parameters separated by the same character, e.g., {@code "UV;UltraPay005;12345"}.
+     * The scheme name is the first word of the instruction, i.e., everything up to the first character
+     * that is not a letter, digit or underscore.
      * </p>
      *
-     * @return instruction
+     * @return the instruction
      */
     public String getInstruction() {
         return instruction;
     }
 
     /**
-     * Gets the payment instruction for a given bill
+     * Sets the payment instruction.
      * <p>
-     * The instruction consists of a two letter abbreviation for the scheme, a separator characters
-     * and a sequence of parameters (separated by the character at index 2).
+     * The instruction starts with the scheme name, followed by a separator character
+     * and a sequence of parameters separated by the same character, e.g., {@code "UV;UltraPay005;12345"}.
+     * The scheme name is the first word of the instruction, i.e., everything up to the first character
+     * that is not a letter, digit or underscore.
      * </p>
      *
-     * @param instruction instruction, or {@code null} for none
+     * @param instruction the instruction, or {@code null} for none
      */
     public void setInstruction(String instruction) {
         this.instruction = instruction;
@@ -82,9 +86,9 @@ public class AlternativeScheme implements Serializable {
     }
 
     /**
-     * Gets instruction without the leading scheme name.
+     * Gets the instruction without the leading scheme name.
      *
-     * @return Instruction, starting at the scheme name separator
+     * @return the instruction, starting at the separator after the scheme name
      */
     public String getInstructionWithoutName() {
         return instruction.substring(nameLength);

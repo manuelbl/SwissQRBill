@@ -17,7 +17,7 @@ import static java.util.Map.entry;
 import static net.codecrete.qrbill.generator.ValidationMessage.Type;
 
 /**
- * Container for validation results
+ * Container for validation results.
  */
 public class ValidationResult implements Serializable {
 
@@ -30,14 +30,14 @@ public class ValidationResult implements Serializable {
     private Bill cleanedBill;
 
     /**
-     * Creates a new validation result instance
+     * Creates a new validation result instance.
      */
     public ValidationResult() {
         // default constructor, for JavaDoc documentation
     }
 
     /**
-     * Gets the list of validation messages
+     * Gets the list of validation messages.
      *
      * @return the validation messages
      */
@@ -48,7 +48,7 @@ public class ValidationResult implements Serializable {
     }
 
     /**
-     * Gets if this validation result contains any messages
+     * Indicates if this validation result contains any messages.
      *
      * @return {@code true} if there are validation messages, {@code false}
      * otherwise
@@ -58,7 +58,7 @@ public class ValidationResult implements Serializable {
     }
 
     /**
-     * Gets if this validation result contains any warning messages
+     * Indicates if this validation result contains any warning messages.
      *
      * @return {@code true} if there are any warning messages, {@code false}
      * otherwise
@@ -73,7 +73,7 @@ public class ValidationResult implements Serializable {
     }
 
     /**
-     * Gets if this validation result contains any error messages
+     * Indicates if this validation result contains any error messages.
      *
      * @return {@code true} if there are any error messages, {@code false} otherwise
      */
@@ -87,16 +87,16 @@ public class ValidationResult implements Serializable {
     }
 
     /**
-     * Gets if the bill data is valid and the validation therefore has succeeded
+     * Indicates if the bill data is valid, i.e., if the validation has succeeded.
      *
-     * @return {@code true} if the bill data was valid, {@code false} otherwise
+     * @return {@code true} if the bill data is valid, {@code false} otherwise
      */
     public boolean isValid() {
         return !hasErrors();
     }
 
     /**
-     * Adds a validation message to this validation result
+     * Adds a validation message to this validation result.
      *
      * @param type       the message type
      * @param field      the name of the affected field
@@ -107,7 +107,7 @@ public class ValidationResult implements Serializable {
     }
 
     /**
-     * Adds a validation message to this validation result
+     * Adds a validation message to this validation result.
      *
      * @param type              the message type
      * @param field             the name of the affected field
@@ -123,7 +123,7 @@ public class ValidationResult implements Serializable {
     }
 
     /**
-     * Gets the cleaned bill data
+     * Gets the cleaned bill data.
      *
      * @return the cleaned bill data
      */
@@ -132,7 +132,7 @@ public class ValidationResult implements Serializable {
     }
 
     /**
-     * Sets the cleaned bill data
+     * Sets the cleaned bill data.
      *
      * @param cleanedBill the cleaned bill data
      */
@@ -143,7 +143,7 @@ public class ValidationResult implements Serializable {
     /**
      * Gets a human-readable description of the validation problems.
      *
-     * @return description
+     * @return the description
      */
     public String getDescription() {
         if (!hasErrors())

@@ -24,12 +24,12 @@ import java.util.Locale;
 import java.util.function.BiFunction;
 
 /**
- * Decodes structured bill information according to Swico S1 syntax.
+ * Decodes structured bill information according to the Swico S1 syntax.
  * <p>
- * The encoded bill information can be found in a Swiss QR bill in th field {@code StrdBkgInf}.
+ * The encoded bill information can be found in a Swiss QR bill in the field {@code StrdBkgInf}.
  * </p>
  * <p>
- * Also see <a href="http://swiss-qr-invoice.org/downloads/qr-bill-s1-syntax-de.pdf">Syntaxdefinition S1</a>
+ * Also see <a href="http://swiss-qr-invoice.org/downloads/qr-bill-s1-syntax-de.pdf">Syntaxdefinition S1</a>.
  * </p>
  */
 public class SwicoS1Decoder {

@@ -31,6 +31,7 @@ class QRReferenceTest {
     @Test
     void validQRReferenceWithSpaces() {
         assertTrue(Payments.isValidQRReference("21 00000 00003 13947 14300 09017"));
+        assertTrue(Payments.isValidQRReference("21\u00a000000\u00a000003\t13947\n14300 09017"));
     }
 
     @Test
