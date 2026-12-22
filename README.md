@@ -139,15 +139,6 @@ public class QRBillExample {
 More code examples can be found in the [examples](examples) directory.
 
 
-## GraalVM native image
-
-The library ships with its GraalVM native-image configuration, including the configuration needed for PDFBox. Applications need no QR bill–specific configuration.
-
-- SVG output works without further setup.
-- PDF and PNG output require AWT support in the native image (e.g. the `quarkus-awt` extension for Quarkus): PNGs are rendered with AWT classes, and PDFBox initializes AWT classes.
-- Custom fonts embedded in PDF documents are read from the file system and need no configuration.
-
-
 ## API documentation
 
 [Javadoc API documentation](https://javadoc.io/doc/net.codecrete.qrbill/qrbill-generator):
@@ -157,6 +148,36 @@ The library ships with its GraalVM native-image configuration, including the con
 - [Address](https://javadoc.io/doc/net.codecrete.qrbill/qrbill-generator/latest/net/codecrete/qrbill/generator/Address.html) class – holds address data
 - [BillFormat](https://javadoc.io/doc/net.codecrete.qrbill/qrbill-generator/latest/net/codecrete/qrbill/generator/BillFormat.html) class – controls QR bill formatting
 - and many more
+
+
+## Migrating from version 3.x to 4.x
+
+Version 4 requires Java 17 or later. Most applications only need to update the version number of the dependency. Code changes are needed if you use any of the following:
+
+| Version 3.x | Version 4.x |
+|---|---|
+| `new AlternativeScheme(name, instruction)` | `new AlternativeScheme(instruction)` |
+| `AlternativeScheme.setName(name)` | Removed. The name is the first word of the instruction. |
+| `new PDFCanvas(contentStream)` | `new PDFCanvas(document, contentStream, fontSettings)`, throws `IOException` |
+| `LineStyle.Solid`, `LineStyle.Dashed`, `LineStyle.Dotted` | `LineStyle.SOLID`, `LineStyle.DASHED`, `LineStyle.DOTTED` |
+| `QRBill.PAYMENT_PART_WDITH` | `QRBill.PAYMENT_PART_WIDTH` |
+
+The generated output changes as well:
+
+- SVGs no longer start with a `DOCTYPE` line.
+- `PDFCanvas` constructors without font settings use the embedded *Liberation Sans* font instead of *Helvetica*. To continue using *Helvetica*, pass `PDFFontSettings.standardHelvetica()`.
+- The generated files are not byte-identical to those of version 3.x. If your tests compare them with reference files, regenerate the reference files.
+
+If you are upgrading from a version before 3.4, also see [Swiss Payment Standards 2025](#swiss-payment-standards-2025).
+
+
+## GraalVM native image
+
+The library ships with its GraalVM native-image configuration, including the configuration needed for PDFBox. Applications need no QR bill–specific configuration.
+
+- SVG output works without further setup.
+- PDF and PNG output require AWT support in the native image (e.g. the `quarkus-awt` extension for Quarkus): PNGs are rendered with AWT classes, and PDFBox initializes AWT classes.
+- Custom fonts embedded in PDF documents are read from the file system and need no configuration.
 
 
 ## More information
