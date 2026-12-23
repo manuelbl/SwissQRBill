@@ -129,7 +129,7 @@ public class QRBill {
     }
 
     /**
-     * Generates a QR bill (payment part and receipt) or QR code as an SVG image or PDF document.
+     * Generates a QR bill (payment part and receipt) or QR code as a PDF document, SVG image or PNG image.
      * <p>
      * If the bill data is not valid, a {@link QRBillValidationError} is
      * thrown, which contains the validation result. For details about the
@@ -139,8 +139,8 @@ public class QRBill {
      * </p>
      * <p>
      * The graphics format is specified with {@code bill.getFormat().setGraphicsFormat(...)}.
-     * This method only supports the generation of SVG images and PDF files. For other graphics
-     * formats (in particular PNG), use {@link #draw}.
+     * For PNG images, the resolution is specified with {@code bill.getFormat().setResolution(...)}.
+     * To draw to a custom canvas or to add the QR bill to an existing PDF document, use {@link #draw}.
      * </p>
      *
      * @param bill the bill data
