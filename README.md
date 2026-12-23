@@ -57,14 +57,14 @@ For *Maven*, add the following dependency to your `pom.xml`:
 <dependency>
     <groupId>net.codecrete.qrbill</groupId>
     <artifactId>qrbill-generator</artifactId>
-    <version>[3.4.0,3.999999]</version>
+    <version>[4.0.0,3.999999]</version>
 </dependency>
 ```
 
 For *Gradle*, add the following dependency to your `build.gradle` file:
 
 ```groovy
-implementation "net.codecrete.qrbill:qrbill-generator:3.4.0+"
+implementation "net.codecrete.qrbill:qrbill-generator:4.0.0+"
 ```
 
 To generate a QR bill, fill in the `Bill` data structure and then call `QRBill.generate`:

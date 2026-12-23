@@ -9,7 +9,7 @@ repositories {
 }
 
 dependencies {
-    implementation("net.codecrete.qrbill:qrbill-generator:3.4.0")
+    implementation("net.codecrete.qrbill:qrbill-generator:4.0.0")
 }
 
 java {
