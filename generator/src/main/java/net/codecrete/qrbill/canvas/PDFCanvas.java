@@ -58,6 +58,7 @@ public class PDFCanvas extends AbstractCanvas implements ByteArrayResult {
     /**
      * Font files of the bundled Liberation Sans font.
      */
+    @SuppressWarnings("java:S6218")
     private record LiberationSans(byte[] regular, byte[] bold) {}
 
     /**

@@ -288,18 +288,14 @@ class StringCleanup {
             var ch = decomposedString.charAt(i);
             if (characterSet.contains(ch)) {
                 sb.append(ch);
-                continue;
+            } else if (i < len - 1 || Character.UnicodeBlock.of(ch) != COMBINING_DIACRITICAL_MARKS) {
+                // invalid character, except for a combining diacritical mark at the end, which is dropped
+                var replacement = additionalReplacements.get((int) ch);
+                // return null if no valid decomposition is available
+                if (replacement == null)
+                    return null;
+                sb.append(replacement);
             }
-
-            // a combining diacritical mark at the end is dropped
-            if (i == len - 1 && Character.UnicodeBlock.of(ch) == COMBINING_DIACRITICAL_MARKS)
-                break;
-
-            // return null if no valid decomposition is available
-            var replacement = additionalReplacements.get((int) ch);
-            if (replacement == null)
-                return null;
-            sb.append(replacement);
         }
 
         return sb.toString();

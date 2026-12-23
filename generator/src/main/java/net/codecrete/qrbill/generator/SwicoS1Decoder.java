@@ -251,10 +251,12 @@ public class SwicoS1Decoder {
         var parts = new ArrayList<String>();
         var part = new StringBuilder();
         var len = text.length();
-        for (var i = 0; i < len; i++) {
+        var i = 0;
+        while (i < len) {
             var ch = text.charAt(i);
-            if (ch == '\\' && i + 1 < len && (text.charAt(i + 1) == '\\' || text.charAt(i + 1) == '/')) {
-                part.append(text.charAt(i + 1));
+            i++;
+            if (ch == '\\' && i < len && (text.charAt(i) == '\\' || text.charAt(i) == '/')) {
+                part.append(text.charAt(i));
                 i++;
             } else if (ch == '/') {
                 parts.add(part.toString());
