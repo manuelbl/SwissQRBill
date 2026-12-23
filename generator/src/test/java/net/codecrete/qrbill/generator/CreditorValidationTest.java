@@ -147,6 +147,32 @@ class CreditorValidationTest extends BillDataValidationBase {
         }
     }
 
+    @Test
+    void creditorWithCombinedAddress() {
+        bill = SampleData.getExample1();
+        bill.setCreditor(createCombinedAddress());
+        validate();
+        assertSingleWarningMessage("creditor.addressLine2", ValidationConstants.KEY_ADDRESS_TYPE_COMBINED);
+        assertEquals(createCombinedAddress(), validatedBill.getCreditor());
+    }
+
+    @Test
+    void creditorAndDebtorWithCombinedAddress() {
+        bill = SampleData.getExample1();
+        bill.setCreditor(createCombinedAddress());
+        bill.setDebtor(createCombinedAddress());
+        validate();
+        assertTrue(result.isValid());
+        var messages = result.getValidationMessages();
+        assertEquals(2, messages.size());
+        assertEquals("creditor.addressLine2", messages.get(0).getField());
+        assertEquals("debtor.addressLine2", messages.get(1).getField());
+        for (ValidationMessage msg : messages) {
+            assertEquals(ValidationMessage.Type.WARNING, msg.getType());
+            assertEquals(ValidationConstants.KEY_ADDRESS_TYPE_COMBINED, msg.getMessageKey());
+        }
+    }
+
     private void assertMandatoryPersonMessages() {
         assertTrue(result.hasErrors());
         assertFalse(result.hasWarnings());

@@ -85,4 +85,19 @@ class BillDataValidationBase {
         address.setCountryCode("CH");
         return address;
     }
+
+    /**
+     * Creates a valid combined address
+     *
+     * @return the address
+     */
+    @SuppressWarnings("removal")
+    Address createCombinedAddress() {
+        var address = new Address();
+        address.setName("Zuppinger AG");
+        address.setAddressLine1("Industriestrasse 34a");
+        address.setAddressLine2("9548 Matzingen");
+        address.setCountryCode("CH");
+        return address;
+    }
 }

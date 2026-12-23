@@ -181,6 +181,7 @@ public class ValidationResult implements Serializable {
             entry(ValidationConstants.KEY_REF_TYPE_INVALID, "reference type should be one of \"QRR\", \"SCOR\" and \"NON\" and match the reference"),
             entry(ValidationConstants.KEY_FIELD_VALUE_MISSING, "field \"%s\" may not be empty"),
             entry(ValidationConstants.KEY_ADDRESS_TYPE_CONFLICT, "fields for either structured address or combined elements address may be filled but not both"),
+            entry(ValidationConstants.KEY_ADDRESS_TYPE_COMBINED, "combined address elements are no longer accepted by banks; use a structured address instead"),
             entry(ValidationConstants.KEY_COUNTRY_CODE_INVALID, "country code is invalid; it should consist of two letters"),
             entry(ValidationConstants.KEY_FIELD_VALUE_CLIPPED, "the value for field \"%s\" has been clipped to not exceed the maximum length of %s characters"),
             entry(ValidationConstants.KEY_FIELD_VALUE_TOO_LONG, "the value for field \"%s\" should not exceed a length of %s characters"),

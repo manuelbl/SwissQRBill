@@ -251,6 +251,9 @@ class Validator {
 
         if (addressOut.getType() == Address.Type.CONFLICTING)
             emitErrorsForConflictingType(addressOut, fieldRoot);
+        else if (addressOut.getType() == Address.Type.COMBINED_ELEMENTS)
+            validationResult.addMessage(Type.WARNING, fieldRoot + ValidationConstants.SUBFIELD_ADDRESS_LINE_2,
+                    ValidationConstants.KEY_ADDRESS_TYPE_COMBINED);
 
         checkMandatoryAddressFields(addressOut, fieldRoot);
 

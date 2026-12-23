@@ -98,6 +98,15 @@ class DebtorValidationTest extends BillDataValidationBase {
     }
 
     @Test
+    void debtorWithCombinedAddress() {
+        bill = SampleData.getExample1();
+        bill.setDebtor(createCombinedAddress());
+        validate();
+        assertSingleWarningMessage("debtor.addressLine2", ValidationConstants.KEY_ADDRESS_TYPE_COMBINED);
+        assertEquals(createCombinedAddress(), validatedBill.getDebtor());
+    }
+
+    @Test
     void creditorWithInvalidCountryCode2() {
         bill = SampleData.getExample1();
         Address address = createValidPerson();

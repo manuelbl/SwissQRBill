@@ -25,7 +25,8 @@ import java.util.function.Consumer;
  * </p>
  * <p>
  * Since November 21, 2025, combined addresses are no longer allowed. A bank will either reject such
- * a QR bill, or it will ask the payer to fill in the address manually. Version 5 of this library will remove support
+ * a QR bill, or it will ask the payer to fill in the address manually. Validating a bill
+ * with a combined address results in a warning. Version 5 of this library will remove support
  * for combined addresses.
  * </p>
  */

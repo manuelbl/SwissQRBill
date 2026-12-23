@@ -189,6 +189,7 @@ class BasicBillValidationTest extends BillDataValidationBase {
     @Test
     void tooLongUnstrMessageBillInfo() {
         bill = SampleData.getExample6();
+        bill.setCreditor(createValidPerson());
         assertEquals(140, bill.getUnstructuredMessage().length() + bill.getBillInformation().length());
         bill.setUnstructuredMessage(bill.getUnstructuredMessage() + "A");
         validate();

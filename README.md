@@ -15,7 +15,7 @@ This library implements:
 > With the decommissioning of euroSIC by the end of 2027, a QR-IBAN (and thus a QR reference) can no
 > longer be combined with the currency EUR. EUR payments must use a regular IBAN with either a
 > creditor reference (ISO 11649 / SCOR) or no reference at all.
-> This library cannot validate this restriction yet, as the bill data does not include the payment date.
+> This library cannot validate this restriction, as the bill data does not include the payment date.
 
 ## Introduction
 
@@ -164,9 +164,13 @@ Version 4 requires Java 17 or later. Most applications only need to update the v
 
 The generated output changes as well:
 
-- SVGs no longer start with a `DOCTYPE` line.
+- SVG output no longer starts with a `DOCTYPE` line.
 - `PDFCanvas` constructors without font settings use the embedded *Liberation Sans* font instead of *Helvetica*. To continue using *Helvetica*, pass `PDFFontSettings.standardHelvetica()`.
 - The generated files are not byte-identical to those of version 3.x. If your tests compare them with reference files, regenerate the reference files.
+
+Validation is stricter:
+
+- If a combined address is used, any bill validation returns a warning for each combined address. To get rid of the warning, use a structured address instead.
 
 If you are upgrading from a version before 3.4, also see [Swiss Payment Standards 2025](#swiss-payment-standards-2025).
 
@@ -190,9 +194,10 @@ More information can be found in the [Wiki](https://github.com/manuelbl/SwissQRB
 The Swiss Payment Standards 2025 and the associated QR bill specification, effective 21 November 2025,
 introduced two changes relevant to QR bills:
 
-- Payments may no longer use *combined address elements* (aka unstructured addresses).
+- Payments may no longer use *combined address elements* .
   If they do, the bank may reject the payment or require the payer to enter the address manually.
   The related methods in the library are deprecated but still work. They will be removed in release 5.0.
+  `QRBill.validate()` returns a warning for each address using them.
 
 - QR bills now support an extended character set (*Extended Latin* instead of a subset of *Latin-1*).
   Since version 3.4 of the library, this is the default. To switch back to the more limited

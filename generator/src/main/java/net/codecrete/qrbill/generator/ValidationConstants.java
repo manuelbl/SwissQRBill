@@ -58,6 +58,10 @@ public class ValidationConstants {
      */
     public static final String KEY_ADDRESS_TYPE_CONFLICT = "address_type_conflict";
     /**
+     * Validation message key: a combined address is used. Banks no longer accept combined addresses.
+     */
+    public static final String KEY_ADDRESS_TYPE_COMBINED = "address_type_combined";
+    /**
      * Validation message key: country code must consist of two letters.
      */
     public static final String KEY_COUNTRY_CODE_INVALID = "country_code_invalid";
